@@ -1,0 +1,30 @@
+﻿@using SHI.UI.Pages;
+@inject IConfiguration _config
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor httpContextAccessor
+@inject NavigationManager navManager
+
+
+<h3>SharedNavigation</h3>
+
+<div class="col-11">
+    <div class="col-3">
+        <a href="/Modules/Modules">
+            Modules/Questions
+        </a>
+    </div>
+    <div class="col-3">
+        <a href="/Overall/Overall">
+            Overall Scorecard
+        </a>
+    </div>
+    <div class="col-3">
+        <a href="/Plan/Plan">
+            Plan for Improvement
+        </a>
+    </div>
+</div>
+
+@code {
+
+}

@@ -1,0 +1,39 @@
+﻿@page "/Admin/QuestionDetailsEdit/{questionID:int}/{EditionId:int}"
+@layout NoTopNavLayout
+@using SHI.UI.Services.Base;
+@using SHI.UI.Data;
+@inject IClient httpClient;
+@inject AuthenticationStateProvider AuthenticationStateProvider
+@inject NavigationManager navManager
+@inject IConfiguration Configuration
+@inject IHttpContextAccessor httpContextAccessor
+@inject IToastService toastService
+@inject Blazored.SessionStorage.ISessionStorageService sessionStorage
+
+
+<PageTitle>@title</PageTitle>
+<link href="_content/Radzen.Blazor/css/material-base.css" rel="stylesheet" />
+<script src="_content/Radzen.Blazor/Radzen.Blazor.js"></script>
+
+<div class="row">
+    <div class="card-header h4 bg-primary">Edit Question</div>
+    <div class="card-body px-3 bg-white border">
+        <EditForm Model="editQuestionViewModel">
+            <div class="form-group form-inline">
+                <label for="Title" class="col-4 ps-0 justify-content-start font-weight-bold">Title</label>
+                <RadzenHtmlEditor id="title" @bind-Value=@editQuestionViewModel.QuestionTytle />
+            </div>
+            <div class="form-group form-inline">
+                <label for="Question" class="col-4 ps-0 justify-content-start font-weight-bold">Question</label>
+                <RadzenHtmlEditor id="Question" @bind-Value=@editQuestionViewModel.QuestionText />
+            </div>
+        </EditForm>
+    </div>
+</div>
+
+
+@code
+{
+    [Parameter] public int questionID { get; set; }
+    [Parameter] public int EditionId { get; set; }
+}

@@ -1,0 +1,259 @@
+﻿@page "/Modules/Questions/{TeamIndexID:int}/{ModuleID:int}/{QestionId:int}"
+@using SHI.UI.Services.Base;
+@using SHI.UI.Data;
+@inject AuthenticationStateProvider AuthenticationStateProvider
+@inject NavigationManager navManager
+@inject IConfiguration Configuration
+@inject IClient httpClient
+@inject IHttpContextAccessor httpContextAccessor
+@inject Blazored.SessionStorage.ISessionStorageService sessionStorage
+@inject IJSRuntime JSRuntime
+
+
+<style>
+    .btnPrimarySelect,
+    .btnPrimarySelect span,
+    .btnPrimarySelect:hover,
+    .btnOutlineUnselect:hover span,
+    .btnOutlineUnselect:hover {
+        color: white !important;
+        text-decoration: none;
+    }
+
+    form span, span font, div {
+        font-family: "Open Sans", apple-system, blinkmacsystemfont, "Segoe UI", "Helvetica Neue", arial, sans-serif !important;
+        font-size: 17px !important;
+    }
+
+    /*styling due to bad formatted html from DB*/
+    .modal-body {
+        max-height: 300px;
+        height: auto; /* Automatically adjust to content height */
+    }
+
+    /* ul, ul li span {
+        font-weight: bold;
+    }*/
+
+    .MsoListParagraphCxSpFirst {
+        clear: both;
+    }
+
+    #unique-p-7511097, #unique-span-4111097, #unique-p-7611097 {
+        display: none !important;
+    }
+
+    p.MsoListParagraphCxSpFirst,
+    p.MsoListParagraphCxSpMiddle,
+    p.MsoListParagraphCxSpLast {
+        margin-left: 40px;
+    }
+
+    b table {
+        margin-left: 10px;
+        clear: both;
+    }
+
+    table#unique-table-8311097 tr:last-of-type td {
+        border-bottom: 1px solid white !important;
+    }
+
+    table#unique-table-8411097 {
+        border: 1px solid;
+        border-top: 1px solid white !important;
+        margin-top: 1px;
+        width: 590px;
+    }
+
+    table[id^="unique"] {
+        margin-left: 10px;
+        border: none;
+    }
+
+    span#unique-span-2 {
+        float: left;
+        margin-right: 5px;
+    }
+
+    #unique-p-4410937, #unique-span-411076,
+    #unique-div-1, #unique-table-7311035,
+    #unique-p-1011054, #unique-span-1811062 {
+        display: block !important;
+        margin-left: 20px !important;
+    }
+
+    #MsoListParagraphCxSpFirst {
+        font-size: 20px !important;
+    }
+
+    b ul, b ol {
+        margin-left: 10px !important;
+    }
+
+    b[id^="unique"] > p:not(:first-of-type), b[id^="unique"] > span:not(:first-of-type),
+    b[id^="unique"] > * + span:first-of-type, div[id^="unique"] > p,
+    b[id^="unique"] > em {
+        margin-left: 20px !important;
+        display: block !important;
+    }
+
+    .mainWrapper + * {
+        margin-bottom: 15px;
+    }
+
+    .btnAnswer p {
+        margin-bottom: 0px;
+    }
+
+    .btnAnswer {
+        margin-left: 30px !important;
+    }
+
+    .btnAnswer, .questionNavPrevExitBtn {
+        margin-left: 50px !important;
+    }
+
+    b#unique-b-5210938 p {
+        margin-bottom: 0px;
+    }
+
+    #unique-div-6-10932 {
+        margin-top: 10px !important;
+    }
+
+    .popover {
+        max-width: 400px;
+    }
+
+    .popover-body {
+        border-top: 5px solid #005091;
+    }
+</style>
+
+
+<PageTitle>@title</PageTitle>
+<LoadingSpinner IsVisible="@isUpdatingQuestion" loaderMsg="@loaderMsg"></LoadingSpinner>
+
+@if (string.IsNullOrEmpty(message) == false)
+{
+    <div class="alert alert-danger">
+        @((MarkupString)message)
+    </div>
+}
+
+<div class="row">
+    <ModuleNavigation indexID="@TeamIndexID" isQuestionPage="true"></ModuleNavigation>
+    <SubModuleNav indexID="@TeamIndexID" QuestionId="@QestionId" ModuleID="@ModuleID" @ref="subModuleNavRef"></SubModuleNav>
+</div>
+<div class="row mt-4 mb-5 ps-0">
+    <div class="col-4 ps-0">
+        @qProgressFraction <a href="#" class="x20 cdc-icon-question-circle-light text-decoration-none" aria-label="Module progress note" data-bs-toggle="popover" title="" data-content='To view which questions remain unanswered, click the "Scorecard and Planning Questions" link above and review the Scorecard table.' @onclick:preventDefault="true"></a>
+    </div>
+    <div class="progress col-8 px-0">
+        <div class="progress-bar" role="progressbar" aria-label="progress bar" aria-valuenow="@qProgress"
+             aria-valuemin="0" aria-valuemax="100" style="width:@qProgress%">
+            @qProgress%
+        </div>
+    </div>
+</div>
+
+<EditForm Model="questionViewModel">
+    <div class="row pt-4">
+        <div class="col-9 ps-0">
+            @{
+                string moduleString = @Module ?? "";
+                string modifiedText = moduleString.Replace(":", ": "); //adding spaces to Module 1:      text text text
+            }
+            <h3 class="h4 fw-bold mb-1 ps-0 mt-0">
+                @((MarkupString)@modifiedText)
+            </h3>
+
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-10 ps-0">
+            @{
+                string QuestionString = @Question ?? "";
+                string QuestionModifiedText = QuestionString.Replace("(", " ("); //adding spaces after (
+            }
+            <p class="mb-1">@QuestionModifiedText</p>
+        </div>
+    </div>
+    @if (questionViewModel.vMimages != null && questionViewModel.vMimages.Any())
+    {
+        <div class="mb-3" style="margin-left: -13px;">
+            <span class="fw-bold healthTopics float-start me-3">Health Topics: </span>
+            @foreach (VMimage vMimage in questionViewModel.vMimages)
+            {
+                <span class="me-3"><img src="@vMimage.ImagePatch" class="me-1" alt="@vMimage.ImageTitle" /> @vMimage.ImageTitle</span>
+            }
+        </div>
+    }
+
+    @if (!String.IsNullOrEmpty(@QuestionDescription) & @QuestionDescription != null)
+    {
+        <div class="row mainQuestionWrapper">
+            <div class="ps-0 d-flex questionWrapper">
+                @((MarkupString)processedContent)
+            </div>
+        </div>
+    }
+
+    @if (questionViewModel.QuestionPageResponses != null && questionViewModel.QuestionPageResponses.Any())
+    {
+        @foreach (var answer in questionViewModel.QuestionPageResponses)
+        {
+            var cleanedResponseText = ProcessContent(answer.ResponseText, 0);
+            <div class="row questionSelectionWrapper">
+                <button type="button" class="btnAnswer col-8 me-4 ms-3 mb-3 btn text-start text-black @(@answer.SelectedResponse == 1 ? "btn-primary btnPrimarySelect" : "btn-outline-secondary btnOutlineUnselect")" @onclick="(() => SaveResponce(answer.QuestionId, answer.QuestionResponseID))">@((MarkupString)cleanedResponseText)</button>
+            </div>
+        }
+    }
+
+    <div class="me-0 row my-3" style="text-align: end;">
+        <div class="col-7 me-3 p-0 questionNavPrevExitBtn text-start @QestionId">
+            @if (!IsLastItem)
+            {
+                <button class="btn btn-outline-primary me-4" type="button" @onclick="@(() => DoNavigate("Prev"))" disabled="@PrevDisabled">Previous Item</button>
+            }
+            <button class="btn btn-outline-primary me-4" type="button" @onclick="@(() => DoNavigate("Exit"))">Save and Exit</button>
+        </div>
+
+        <div class="col-4 text-end">
+            <button class="btn btn-primary me-4" type="button" @onclick="@(() => DoNavigate("Next"))" disabled="@NextDisabled">@NextButtonText</button>
+        </div>
+
+    </div>
+</EditForm>
+@* question*@
+
+@code {
+    [Parameter]
+    public int TeamIndexID { get; set; }
+    [Parameter]
+    public int ModuleID { get; set; }
+    [Parameter]
+    public int QestionId { get; set; }
+    [Parameter] public string? qProgressFraction { get; set; }
+    [Parameter] public int qProgress { get; set; }
+    [Parameter] public bool IsLastItem { get; set; }
+    [Parameter] public bool? PrevDisabled { get; set; }
+    [Parameter] public bool? ExitDisabled { get; set; }
+    [Parameter] public bool? NextDisabled { get; set; }
+    [Parameter] public string? Module { get; set; }
+    [Parameter] public int EditionID { get; set; }
+    [Parameter] public string? Question { get; set; }
+    [Parameter] public string? QuestionDescription { get; set; }
+    [Parameter] public string? Explanation { get; set; }
+    [Parameter] public string? NextButtonText { get; set; }
+
+
+    [Parameter]
+    public string TeamId { get; set; }
+    protected bool isUpdatingQuestion = true;
+    protected string loaderMsg = "Loading";
+    private SubModuleNav subModuleNavRef;
+
+}
+

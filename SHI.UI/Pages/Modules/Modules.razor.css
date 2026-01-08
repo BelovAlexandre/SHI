@@ -1,0 +1,51 @@
+﻿/* Base component styles */
+.healthTopics {
+    height: 55px;
+}
+
+.btn-primary {
+    width: 150px;
+}
+
+/* Color utilities */
+.text-amber-b {
+    color: #764C04 !important;
+}
+
+/* Icon base styles */
+.fa-solid {
+    font-size: 25px;
+    padding: 5px;
+    position: relative;
+    top: 5px;
+}
+
+/* Icon color variants */
+.fa-clock {
+    color: #fbab18 !important;
+}
+
+.fa-circle-check {
+    color: #84bc49 !important;
+}
+
+/* Module wrapper styles */
+.module-wrapper {
+    break-inside: avoid;
+}
+
+/* Print media styles */
+@media print {
+    .module-export-wrapper {
+        margin-bottom: 0 !important;
+    }
+
+    .module-main-wrapper {
+        margin-top: 0 !important;
+    }
+
+    .row.mb-5.module-wrapper {
+        margin-left: 0;
+        margin-right: 0;
+    }
+}

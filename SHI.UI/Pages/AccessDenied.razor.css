@@ -1,0 +1,6 @@
+﻿.noAccessWrapper{
+    left: 0px;
+    right: 0px;
+    top: 25%;
+    z-index: 111;
+}

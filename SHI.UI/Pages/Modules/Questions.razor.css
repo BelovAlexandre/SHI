@@ -1,0 +1,15 @@
+﻿.modal-body {
+    height: auto;
+}
+
+h3 {
+    font-size: 21px !important;
+}
+
+.custom-tooltip .arrow::before {
+    border-right-color: #005eaa !important;
+}
+
+.btnPrimarySelect, .btnOutlineUnselect {
+    margin-left: 20px;
+}

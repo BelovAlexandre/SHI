@@ -1,0 +1,129 @@
+﻿@page "/default/EmailRN"
+@using AutoMapper
+@using SHI.UI.Services.Base;
+@inject IToastService toastService
+@inject AuthenticationStateProvider AuthenticationStateProvider
+@inject NavigationManager navManager
+@inject IConfiguration Configuration
+@inject IClient httpClient
+@inject NavigationManager navManager
+@inject IMapper mapper
+@inject IHttpContextAccessor httpContextAccessor
+@inject IJSRuntime JSRuntime
+
+
+
+<div class="row">
+    <h2 class="h3">Email Reference Number</h2>
+    <PageTitle>@title</PageTitle>
+
+    @if (string.IsNullOrEmpty(message) == false)
+    {
+        <div class="alert alert-danger">
+            @((MarkupString)message)
+        </div>
+    }
+
+
+    <div class="col-11">
+        <div class="card-header h4 bg-primary mb-0">Email Reminder to Team Member</div>
+        <div class="card-body p-3 border rounded-bottom">
+            @if (teamModel != null)
+            {
+                <div class="form-group form-inline">
+                    <span class="col-3 font-weight-bold ps-0">Team Name:</span>
+                    <span>@teamName</span>
+                </div>
+                <div class="form-group form-inline">
+                    <span class="col-3 font-weight-bold ps-0">SHI Assessment Type:</span>
+                    <span>@teamAssesmentType</span>
+                </div>
+                <div class="form-group form-inline">
+                    <span class="col-3 font-weight-bold ps-0">State: </span>
+                    <span>@teamState</span>
+                </div>
+                <div class="form-group form-inline">
+                    <span class="col-3 font-weight-bold ps-0">State District ID:</span>
+                    <span>@teamDistrict</span>
+                </div>
+                <div class="form-group form-inline">
+                    <span class="col-3 font-weight-bold ps-0">State School ID:</span>
+                    <span>@teamSchool</span>
+                </div>
+            }
+            @if (teamEmailsDtoList != null)
+            {
+                <div class="form-group">
+                    <p>
+                        An email reminder can be sent to current team members. Select one or more email addresses.
+                    </p>
+                    <div class="border p-2 rounded-1 shadow-sm col-4">
+                        @foreach (var email in teamEmailsDtoList)
+                        {
+                            <div class="">
+                                <input type="checkbox" id="@email.TeamMemberEmailID" @bind-value="email.IsCheceked" />
+                                <label for="@email.TeamMemberEmailID">
+                                    @email.TeamMemberEmail
+                                </label>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+            <div>
+                <button type="submit" class="btn btn-primary text-decoration-none" @onclick="HandleEmailsAsync">Continue</button>
+                <a href="default/SHIHome" class="btn btn-outline-primary border-2 text-decoration-none text-gray-d1" title="go back to Home page">Cancel</a>
+            </div>
+            <style>
+                .alert-custom {
+                    background-color: #ECF3EC; /* Background */
+                    color: #45734C; /* Font */
+                    border-color: #45734C22; /* subtle border */
+                }
+            </style>
+            @if (showAlert)
+            {
+                <div class="container my-4">
+                    <div class="alert alert-custom d-flex align-items-start gap-3" role="alert" aria-live="polite">
+                        <i class="fa-solid fa-circle-check fs-3 flex-shrink-0"></i>
+                        <div>
+                            <h6 class="mb-1 text-uppercase fw-bold">Your reference number has been sent</h6>
+                            <p class="mt-1 mb-0 text-black">
+                                Your team's reference number has been emailed to you. <br />To access your team's SHI assessment,
+                                enter the reference number on the Log In screen or click the link provided in the email
+                                confirmation message.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+               @*  <a href="default/login" class="btn btn-outline-primary text-decoration-none" title="go back to login page">Return to SHI login</a> *@
+            }
+           
+
+
+
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public int id { get; set; }
+    [Parameter]
+    public string teamName { get; set; }
+    [Parameter]
+    public string teamState { get; set; }
+    [Parameter]
+    public string TeamId { get; set; }
+    [Parameter]
+    public string teamDistrict { get; set; }
+    [Parameter]
+    public string teamSchool { get; set; }
+    [Parameter]
+    public string teamAssesmentType { get; set; }
+    [Parameter]
+    public string teamRefNumber { get; set; }
+    [Parameter]
+    public bool showConformation { get; set; }
+
+}

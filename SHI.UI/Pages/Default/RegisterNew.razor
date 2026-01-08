@@ -1,0 +1,237 @@
+﻿@page "/default/RegisterNew"
+@layout NoTopNavLayout
+
+@using SHI.UI.Services.Base;
+@using System.Text.RegularExpressions;
+@inject IClient httpClient
+@inject AuthenticationStateProvider AuthenticationStateProvider
+@inject NavigationManager navManager
+@inject IConfiguration Configuration
+@inject IJSRuntime JSRuntime
+
+<PageTitle>@title</PageTitle>
+<div class="row">
+    <h2 class="h3">New SHI Team</h2>
+    @if (showConformation == true)
+    {
+        <p class="alert alert-success">
+            <b>Your team has been registered with the online SHI.</b><br />
+            Your reference number has been created and emailed to your team.<br />
+            To access your team's SHI assessment, enter the reference number on the Log In
+            screen or click the link provided in the email confirmation message.<br />
+            <a href="/default/login">Return to SHI Log In. </a>
+        </p>
+    }
+
+    @if (string.IsNullOrEmpty(message) == false)
+    {
+        <div class="alert alert-danger">
+            @((MarkupString)message)
+        </div>
+    }
+
+    @if (showConformation == false)
+    {
+        <div class="row mb-4 col-11">
+            <p>
+                Register your team in order to create an online SHI.<br />
+                If your team has participated before,
+                <a href="default/login">go to your School's SHI</a>.
+            </p>
+
+            <p>
+                <strong>Note:</strong> The email addresses associated with the team are used only
+                for correspondence directly related to the SHI team and changes to the team membership.
+                These email addresses will not be used in any other way and will only be viewable by other members of the team.
+            </p>
+        </div>
+        <div class="col-11">
+            <div class="card card-multi mb-3">
+                <div class="card-header h4 bg-primary mb-0">Register Your New SHI Team</div>
+                <div class="card-body p-3 border rounded-bottom">
+                    <EditForm OnValidSubmit="HandleRegistration" EditContext="@editContext">
+                        <DataAnnotationsValidator />
+                        <p class="col ps-0">*Required Field</p>
+
+                        <div class="form-group d-flex align-items-center">
+                            <label for="TeamName" class="col-4 fw-bold ps-0 mb-0">*Team Name</label>
+                            <div class="col-5">
+                                <InputText id="TeamName" autocomplete="off" class="form-control"
+                                           @bind-Value="RegistrationModel.TeamName"
+                                           @oninput="UpdateTeamNameButtonState"
+                                           aria-required="true" />
+                            </div>
+                        </div>
+                        <div class="form-group mb-3">
+                            <p class="mt-1 offset-4">(4-100 characters. Team names are not case-sensitive. No special characters allowed.)</p>
+                            <div class="offset-4 ps-0 mt-1">
+                                <ValidationMessage For="@(() => RegistrationModel.TeamName)" />
+                            </div>
+                        </div>
+
+                        @if (assessments != null)
+                        {
+                            <div class="row mb-5">
+                                <div class="col-4 fw-bold">*Assessment Type</div>
+                                <div class="form-check col-7 ps-0 ms-2">
+                                    <fieldset>
+                                        <legend id="ariaLblSchoolLevel" class="visually-hidden">*SHI Assessment Type:</legend>
+                                        <InputRadioGroup @bind-Value="@RegistrationModel.AssessmentTypeId">
+                                            @foreach (var assessment in assessments)
+                                            {
+                                                <label>
+                                                    <InputRadio Value="@assessment.AssessmentTypeId" class="ms-2" />
+                                                    @assessment.AssessmentTypeText
+                                                </label>
+                                                <br />
+                                            }
+                                        </InputRadioGroup>
+                                    </fieldset>
+                                </div>
+                            </div>
+                        }
+
+                        @if (states != null)
+                        {
+                            <div class="form-group d-flex align-items-center mb-3">
+                                <label for="ddlState" class="col-4 fw-bold ps-0 mb-0">*State</label>
+                                <div class="col-5">
+                                    <InputSelect id="ddlState" aria-label="select state" class="form-select" @bind-Value="RegistrationModel.StateCode" aria-required="true" disabled="@(RegistrationModel.AssessmentTypeId == 3)">
+                                        <option value="0">Select State</option>
+                                        @foreach (var state in states)
+                                        {
+                                            <option value="@state.StateCode"> @state.StateName </option>
+                                        }
+                                    </InputSelect>
+                                </div>
+                            </div>
+                            <div class="form-group mb-3">
+                                <div class="col-4 mt-1 offset-7 ps-0 ps-5">
+                                    <ValidationMessage For="@(() => RegistrationModel.StateCode)" />
+                                </div>
+                            </div>
+                        }
+
+                        <div class="form-group d-flex align-items-center mb-3">
+                            <label for="SchoolID" class="col-4 ps-0 fw-bold mb-0">*State School ID</label>
+                            <div class="col-5">
+                                <InputText id="SchoolID" autocomplete="off" aria-required="true" class="form-control" @bind-Value="@RegistrationModel.SchoolId" disabled="@(RegistrationModel.AssessmentTypeId == 2 || RegistrationModel.AssessmentTypeId == 3)" />
+                            </div>
+                        </div>
+                        <div class="form-group mb-3">
+                            <div class="col-4 mt-1 offset-7 ps-0 ps-5">
+                                <a href="https://nces.ed.gov/ccd/schoolsearch/" class="text-decoration-underline" target="_blank">Look up School ID</a>
+                                <ValidationMessage For="@(() => @RegistrationModel.SchoolId)" />
+                            </div>
+                        </div>
+
+                        <div class="form-group d-flex align-items-center mb-3">
+                            <label for="DistrictId" class="col-4 ps-0 fw-bold mb-0">*State District ID</label>
+                            <div class="col-5">
+                                <InputText id="DistrictId" autocomplete="off" aria-required="true" class="form-control" @bind-Value="RegistrationModel.DistrictId" disabled="@(RegistrationModel.AssessmentTypeId == 3)" />
+                            </div>
+                        </div>
+                        <div class="form-group mb-3">
+                            <div class="col-4 mt-1 offset-7 ps-0 ps-5">
+                                <a href="https://nces.ed.gov/ccd/schoolsearch/" class="text-decoration-underline" target="_blank">Look up District ID</a>
+                                <ValidationMessage For="@(() => RegistrationModel.DistrictId)" />
+                            </div>
+                        </div>
+
+                        <div class="form-group d-flex align-items-center mb-3">
+                            <label for="TeamEmail" class="col-4 fw-bold ps-0 mb-0">*Team Member Email Address</label>
+                            <div class="col-5">
+                                <InputText id="TeamEmail" aria-required="true" class="form-control" @bind-Value="RegistrationModel.TeamMemberEmail" @oninput="UpdateButtonState" />
+                            </div>
+                            <button type="button" disabled="@IsButtonDisabled" class="btn btn-primary mb-0 ms-3" @onclick="AddItem">Add</button>
+                        </div>
+                        <div class="form-group mb-3">
+                            <p class="mt-1 offset-4 d-inline">(you@yourdomain.com)</p>
+                            <div class="ms-5 mt-1 pb-2 pb-3 ps-0 ps-4">
+                                <ValidationMessage For="@(() => RegistrationModel.TeamMemberEmail)" />
+                            </div>
+                        </div>
+
+                        <div class="form-group d-flex align-items-start mb-3">
+                            <label for="selectedEmails" style="opacity: 0;" class="col-4">Selected Emails</label>
+                            <div class="col-5">
+                                @if (selecttedEmails != null && selecttedEmails.Count > 0)
+                                {
+                                    <select class="form-control" @onchange="@OnSelect" name="selEmails" size="10" id="selectedEmails">
+                                        @foreach (var data in selecttedEmails)
+                                        {
+                                            <option value="@data.Text">@data.Text</option>
+                                        }
+                                    </select>
+                                }
+                                else
+                                {
+                                    <span class="form-control" style="height: 250px;"></span>
+                                }
+                            </div>
+                            @if (selecttedEmails != null && selecttedEmails.Count > 0)
+                            {
+                                <button type="button" class="btn btn-primary ms-3 align-self-start" disabled="@(String.IsNullOrEmpty(selectedString))" @onclick="RemoveItem">Delete</button>
+                            }
+                        </div>
+
+                        <p class="my-5">
+                            SHI will create a reference number for your team. This number will be
+                            emailed to all the addresses listed above. You may add more than one email
+                            address per person (e.g. work and home email addresses.) To access your team's
+                            SHI Assessment in the future, enter the reference number on the Log In screen or
+                            click the link provided in the email confirmation message.
+                        </p>
+
+                        <div class="card-footer bt-0 pt-0 bg-white ps-0 pe-0 d-flex justify-content-center gap-3">
+                            @if (isSubmitting)
+                            {
+                                <button class="btn btn-primary" type="button" disabled style="width: 200px;">
+                                    <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                                    Creating Team...
+                                </button>
+                            }
+                            else
+                            {
+                                <button type="submit"
+                                        disabled="@(String.IsNullOrEmpty(RegistrationModel.StateCode) && RegistrationModel.AssessmentTypeId == 1
+                                                    || String.IsNullOrEmpty(RegistrationModel.SchoolId) && RegistrationModel.AssessmentTypeId == 1
+                                                    || String.IsNullOrEmpty(RegistrationModel.DistrictId) && RegistrationModel.AssessmentTypeId == 1
+                                                    || String.IsNullOrEmpty(RegistrationModel.StateCode) && RegistrationModel.AssessmentTypeId == 2
+                                                    || String.IsNullOrEmpty(RegistrationModel.DistrictId) && RegistrationModel.AssessmentTypeId == 2
+                                                    || String.IsNullOrEmpty(RegistrationModel.TeamName)
+                                                    || (RegistrationModel.TeamName != null && !System.Text.RegularExpressions.Regex.IsMatch(RegistrationModel.TeamName, @"[a-zA-Z0-9-_]+$"))
+                                                    || selecttedEmails.Count == 0)"
+                                        @onclick="OnSubmitClick"
+                                        class="btn btn-primary"
+                                        style="width: 150px;">
+                                    Create Team
+                                </button>
+                            }
+                            <a href="default/login" class="btn btn-outline-primary border-2 text-decoration-none text-gray-d1" title="go back to login page" style="width: 150px;">Cancel</a>
+                        </div>
+
+                    </EditForm>
+                </div>
+            </div>
+        </div>
+
+    } @*// showConformation == false*@
+</div>
+
+@code {
+    [Parameter]
+    public bool showConformation { get; set; } = false;
+    [Parameter]
+    public string selectedString { get; set; }
+    private bool isSubmitting { get; set; } = false;
+    private bool IsButtonDisabled { get; set; } = true;
+    private bool DisableSubmit { get; set; } = true;
+    private void UpdateButtonState(ChangeEventArgs e)
+    {
+        message = "";
+        string inputValue = e.Value.ToString();
+        IsButtonDisabled = !Regex.IsMatch(inputValue, @"^[A-Za-z0-9](([_\.\-]?[a-zA-Z0-9]+)*)@([A-Za-z0-9]+)(([\.\-]?[a-zA-Z0-9]+)*)\.([A-Za-z]{2,})$");
+    }
+
+}

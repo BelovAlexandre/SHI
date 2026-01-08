@@ -1,0 +1,35 @@
+﻿.modal-body {
+    height: 100px;
+}
+
+#weaknessModal .modal-body{
+    height: 100%;
+}
+
+button:disabled {
+    border: 1px solid grey;
+    color: grey !important;
+    background: white;
+}
+
+.jumpLink {
+    cursor: pointer;
+}
+
+* {
+    -webkit-print-color-adjust: exact !important; /* Chrome, Safari 6 – 15.3, Edge */
+    color-adjust: exact !important; /* Firefox 48 – 96 */
+    print-color-adjust: exact !important; /* Firefox 97+, Safari 15.4+ */
+}
+
+@media {
+    .rankingWrapper .col-3{
+        flex: none;
+        max-width: 35%;
+    }
+
+    .rankingWrapper .col-9 {
+        flex: none;
+        max-width: 65%
+    }
+}

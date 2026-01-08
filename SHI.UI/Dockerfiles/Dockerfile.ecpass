@@ -1,0 +1,38 @@
+#See https://aka.ms/containerfastmode to understand how Visual Studio uses this Dockerfile to build your images for faster debugging.
+
+FROM default-route-openshift-image-registry.apps.ecpaas-dev.cdc.gov/trusted-images/dotnet-90@sha256:ec784f172735873a5893504e07c57dcbd56b7b049a395c5629c6058dbfac21a3 AS base
+USER root
+RUN microdnf update -y libxml2 || dnf update -y libxml2
+USER 1001
+WORKDIR /app
+EXPOSE 80
+EXPOSE 443
+
+FROM default-route-openshift-image-registry.apps.ecpaas-dev.cdc.gov/trusted-images/dotnet-90@sha256:ec784f172735873a5893504e07c57dcbd56b7b049a395c5629c6058dbfac21a3 AS build
+WORKDIR /src
+COPY ["SHI.UI.csproj", "."]
+USER root
+RUN dotnet restore "SHI.UI.csproj"
+COPY . .
+RUN dotnet build "SHI.UI.csproj" -c Release -o /app/build
+USER 1001
+
+FROM build AS publish
+
+USER root
+RUN dotnet publish "SHI.UI.csproj" -c Release -o /app/publish
+USER 1001
+
+FROM base AS final
+WORKDIR /app
+COPY --from=publish /app/publish .
+USER root
+RUN rm -rf /usr/lib64/dotnet/sdk/9.0.112/DotnetTools/dotnet-format/dotnet-format.deps.json  \
+        /usr/lib64/dotnet/sdk/9.0.112/FSharp/fsc.deps.json \
+        /usr/lib64/dotnet/sdk/9.0.112/FSharp/fsi.deps.json \
+        /usr/lib64/dotnet/sdk/9.0.112/MSBuild.deps.json \
+        /usr/lib64/dotnet/sdk/9.0.112/NuGet.CommandLine.XPlat.deps.json \
+        /usr/lib64/dotnet/sdk/9.0.112/dotnet.deps.json \
+USER 1001
+
+ENTRYPOINT ["dotnet", "SHI.UI.dll"]

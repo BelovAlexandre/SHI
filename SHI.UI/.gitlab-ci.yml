@@ -1,0 +1,19 @@
+# Official framework image. Look for the different tagged releases at:
+image: docker:17.05
+
+variables:
+  DOCKER_DRIVER: overlay2
+  DEVOPS_APP_NAME: NCCD_DPH_SHI_Public_UI #This is the name of the project/source in our DevOps system
+  SSC_APP_NAME: 'NCCD_DPH_SHI_Public UI' #This is the name of the project in SSC where the results will go
+  SSC_PROJECT_ID: 11722 #This is the Id of the project in SSC where scan results will go (this can be found in the SSC project URL)
+  RELEASE_VERSION: V1 #This is the current version of your application
+  IMAGE_NAME_ARO: shi-ui #The name of your image stream in ARO.
+  PROJECT_NAME_ARO: dph-shi #The name of your project in ARO.
+  CICD_ACCESS_CODE_ARO: WD8D45ZD # The cicd access code in ARO (this can be found on dev onboarding form).
+  FORTIFY_SCAN_WHERE: GitLab #If the code in this repo is for a .Net or .Net Core application, please set this variable to “TFS”. Otherwise, please set this variable to “GitLab”
+  DEV_DEPLOY_URL_ARO: https://api.ecpaas-dev.cdc.gov:6443/apis/build.openshift.io/v1/namespaces/dph-shi/buildconfigs/shi-ui/webhooks/52dee2e0318578c7/generic   #This is the URL to triger the build config in ARO (this can be found in the build config's Details page)
+
+include:
+  - project: nccdphp_apps/cicd_templates
+    file: .gitlab_scans_with_dashboard.yml
+

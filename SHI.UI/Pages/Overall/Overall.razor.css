@@ -1,0 +1,73 @@
+﻿/* Original colors */
+.colRed {
+    background: rgb(252 120 118) !important;
+}
+
+.colYellow {
+    background: rgba(254, 223, 62, 1) !important;
+}
+
+.colGreen {
+    background: rgba(154, 187, 85, 1) !important;
+}
+
+.colRed.lighter {
+    background-color: rgba(193, 80, 78, 0.5) !important;
+}
+
+.colYellow.lighter {
+    background-color: rgba(254, 223, 62, 0.5) !important;
+}
+
+.colGreen.lighter {
+    background-color: rgba(154, 187, 85, 0.5) !important;
+}
+
+tbody .even-row .colRed {
+    background-color: rgba(193, 80, 78, 0.6) !important;
+}
+
+tbody .even-row .colYellow {
+    background-color: rgba(254, 223, 62, 0.6) !important;
+}
+
+tbody .even-row .colGreen {
+    background-color: rgba(154, 187, 85, 0.6) !important;
+}
+
+tbody .odd-row .colRed {
+    background-color: rgba(193, 80, 78, 0.2) !important;
+}
+
+tbody .odd-row .colYellow {
+    background-color: rgba(254, 223, 62, 0.2) !important;
+}
+
+tbody .odd-row .colGreen {
+    background-color: rgba(154, 187, 85, 0.2) !important;
+}
+
+
+@media  {
+    .wrapper {
+        margin-left: 0px;
+        margin-right: 0px;
+    }
+
+    .percentageWrapper th {
+        padding-left: 5px;
+        padding-right: 5px;
+        font-size: 15px;
+    }
+
+    .table th.bg-gray-l3 {
+        background: rgb(245, 245, 245) !important;
+    }
+
+}
+
+* {
+    -webkit-print-color-adjust: exact !important; /* Chrome, Safari 6 – 15.3, Edge */
+    color-adjust: exact !important; /* Firefox 48 – 96 */
+    print-color-adjust: exact !important; /* Firefox 97+, Safari 15.4+ */
+}

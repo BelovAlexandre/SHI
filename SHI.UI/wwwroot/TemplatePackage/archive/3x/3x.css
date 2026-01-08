@@ -1,0 +1,19 @@
+header#header .row,
+.last-updated,
+#socialMediaShareContainer,
+.socialMedia,
+#archivedbox,
+.emailupdates,
+#share-bar,
+.breadcrumbs,
+.module-typeH, footer {
+    display:none !important;
+}
+
+#wrapper {
+    border-top:none;
+}
+
+#nav-container .nav-show {
+	display: block!important;
+}

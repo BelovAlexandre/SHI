@@ -1,0 +1,55 @@
+﻿@using SHI.UI.Services.Base;
+@using AutoMapper;
+@inject AuthenticationStateProvider AuthenticationStateProvider
+@inject NavigationManager navManager
+@inject IConfiguration Configuration
+@inject IClient httpClient
+@inject IMapper mapper
+@inject AuthenticationStateProvider AuthenticationStateProvider
+@inject NavigationManager navManager
+@inject IConfiguration Configuration
+@inject IHttpContextAccessor httpContextAccessor
+
+
+<div class="row shiAssessementHeader">
+    <h2 class="font-weight-bold mb-1 ps-0">SHI Assessment: @shiName</h2>
+    <div class="col-12 ps-0">
+        <span class="mr-5">
+            SHI Edition:
+            @strEditionData
+        </span>
+        <span class="mr-5">
+            Created:
+            @shiCreatedOn
+        </span>
+        <span>
+            Last Activity:
+            @shiLastActivity
+        </span>
+    </div>
+
+    <nav class="mt-5 ps-0" aria-label="module questions navigation">
+        <ul class="nav nav-tabs" >
+            <li class="nav-item">
+                <NavLink class="@moduleClass" href="@strModuleHref" Match=@NavLinkMatch.All> Modules/Questions</NavLink>
+            </li>
+            <li class="nav-item">
+                <NavLink class="nav-link" href="@strOverallHref" Match=@NavLinkMatch.All>Overall Scorecard</NavLink>
+            </li>
+            <li class="nav-item">
+                <NavLink class="nav-link" href="@strPlanHref" Match=@NavLinkMatch.All>Plan of Improvement</NavLink>
+            </li>
+        </ul>
+    </nav>
+</div>
+
+@code {
+    [Parameter] public int? indexID { get; set; }
+    [Parameter] public string? shiName { get; set; }
+    [Parameter] public string? shiEdition { get; set; }
+    [Parameter] public string? shiCreatedOn { get; set; }
+    [Parameter] public string? shiLastActivity { get; set; }
+    [Parameter] public int editionId { get; set; }
+    [Parameter] public string strEditionData { get; set; }
+    [Parameter] public bool isQuestionPage { get; set; } = false;
+}

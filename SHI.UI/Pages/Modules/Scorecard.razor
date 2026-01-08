@@ -1,0 +1,639 @@
+﻿@page "/Modules/Scorecard/{indexID:int?}/{ModuleID:int?}"
+@using SHI.UI.Services.Base;
+@using SHI.UI.Data;
+@inject IClient httpClient;
+@inject AuthenticationStateProvider AuthenticationStateProvider
+@inject NavigationManager navManager
+@inject IConfiguration Configuration
+@inject IHttpContextAccessor httpContextAccessor
+@inject IToastService toastService
+@inject Blazored.SessionStorage.ISessionStorageService sessionStorage
+
+<PageTitle>@title</PageTitle>
+<LoadingSpinner IsVisible="@isUpdating" loaderMsg="@loaderMsg"></LoadingSpinner>
+
+@if (string.IsNullOrEmpty(message) == false)
+{
+    <div class="alert alert-danger">
+        @((MarkupString)message)
+    </div>
+}
+<div class="row">
+    <ModuleNavigation indexID="@indexID" isQuestionPage="true"></ModuleNavigation>
+    <SubModuleNav indexID="@indexID" ModuleID="@ModuleID"></SubModuleNav>
+</div>
+
+<section class="mt-4">
+
+    <h3 class="my-0">Module @ModuleName</h3>
+    <h3 class="mt-4">Scorecard & Planning Questions</h3>
+    <p>
+        Review the scores on your scorecard to identify strengths and weaknesses
+        of your school's policies and environment and specific actions that can be implemented to address your weaknesses.
+    </p>
+    <span class="d-block my-4 d-print-none">
+        <span class="x32 fill-p cdc-icon-arrow-down"></span> <span class="jumpLink ml-2 text-primary underline-on-hover" @onclick="JumpToPlanningQuestions">
+            Jump to Planning Questions
+        </span>
+    </span>
+    <div class="d-inline-block ps-0 d-print-none">
+        <div class="ps-0">
+            <div class="form-inline">
+                <label class="me-2" for="responseTypeSelect">Filter by score:</label>
+                <select class="form-control show-arrow" id="responseTypeSelect" @onchange="HandleResponseTypeChange">
+                    <option value="All">All Scores</option>
+                    @foreach (var responseType in lkuResponseTypes)
+                    {
+                        <option value="@responseType.ResponseType">@responseType.ResponseType</option>
+                    }
+                </select>
+            </div>
+        </div>
+    </div>
+
+    @if (scorecardByModuleModel != null && scorecardByModuleModel.scorecardWitLinks != null && scorecardByModuleModel.scorecardWitLinks.Any())
+    {
+        <div class="col-6 d-inline-block mb-3 p-0 float-end">
+            <div class="d-flex justify-content-end pt-3">
+                <span class="me-2">
+                    <button type="button" class="btn btn-primary me-3 text-decoration-none d-print-none" @onclick="ExportToExcel">
+                        @*<span class="x32 fill-p cdc-icon-excel me-2"></span>*@
+                        <span class="txtExportExcel underline-on-hover">Export to Excel</span>
+                    </button>
+                </span>
+                <span>
+                    <button type="button" class="btn btn-primary text-decoration-none d-print-none m-0">
+                        @*<span class="x32 fill-p cdc-icon-pdf me-2"></span>*@
+                        <span class="txtExportPdf underline-on-hover" @onclick="SaveToPdf">Save as PDF</span>
+                    </button>
+                </span>
+            </div>
+        </div>
+        @* a header*@
+        <table class="table table-bordered">
+            <thead>
+                <tr class="bg-primary font-weight-bold">
+                    <th class="bb-0 bg-primary">#</th>
+                    <th class="bb-0 bg-primary">Criteria</th>
+                    <th class="bb-0 bg-primary col-2">Score</th>
+                    <th class="bb-0 bg-primary col-2">Points</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (ScorecardWitLink scorecardWitLink in scorecardByModuleModel.scorecardWitLinks)
+                {
+                    <tr>
+                        <td>@scorecardWitLink.QuestionNo</td>
+                        <td>
+
+                            @if (isOldShiValue == "false")
+                            {
+                                <a href="/Modules/Questions/@indexID/@ModuleID/@scorecardWitLink.QuestionID" class="underline-on-hover"> @scorecardWitLink.DispQuestion</a>
+
+                            }
+                            else
+                            {
+                                <span> @scorecardWitLink.DispQuestion</span>
+                            }
+                        </td>
+                        <td style="background-color: @scorecardWitLink.BckgrColor">@scorecardWitLink.Score</td>
+                        <td>@scorecardWitLink.Points</td>
+                    </tr>
+                }
+                <tr class="bg-primary font-weight-bold text-end">
+                    <td colspan="3">Total Points/Maximum Points</td>
+                    <td>@scorecardByModule.Fraction</td>
+                </tr>
+                <tr class="bg-primary font-weight-bold text-end">
+                    <td colspan="3">Module @ModuleID Score</td>
+                    <td>@scorecardByModule.Percent</td>
+                </tr>
+            </tbody>
+            @*<tfoot>
+
+                </tfoot>*@
+        </table>
+
+        @*2 footers Fraction and percent*@
+    }
+    else //module has no scores
+    {
+        <table class="table table-bordered mt-3">
+            <thead>
+                <tr class="bg-primary font-weight-bold">
+                    <th class="bb-0">#</th>
+                    <th class="bb-0">Criteria</th>
+                    <th class="bb-0 col-2">Score</th>
+                    <th class="bb-0 col-2">Points</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td></td>
+                    <td>This module does not have any <strong>@ResponseType</strong> scores.</td>
+                    <td></td>
+                    <td></td>
+                </tr>
+
+            </tbody>
+
+        </table>
+    }
+</section>
+<section class="mt-4">
+    <button class="btn btn-link float-end d-print-none" @onclick="ScrollToTop">Top of Page</button>
+    <h3 class="font-weight-bold mb-3" id="divPlanningQuestion">Planning Questions</h3>
+    <h4 class="font-weight-bold">Step 1: Identify Strengths and Weaknesses</h4>
+    <p>
+        According to these scores, what are the strengths and the weaknesses of your school's
+        policies and environment related to students' health and safety?
+    </p>
+</section>
+
+<section class="mt-4 mb-5">
+    <h4 class="font-weight-bold h5">Strengths</h4>
+    <div>
+        @if (strengthsViewModel != null)
+        {
+            @if (strengthsViewModel.Strengths != null && strengthsViewModel.Strengths.Any())
+            {
+                <div class="col ps-0">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr class="bg-primary font-weight-bold">
+                                <th class="bb-0 bg-primary">#</th>
+                                <th class="bb-0 col-9  bg-primary br-0">Description</th>
+                                @if (isOldShiValue == "false")
+                                {
+                                    <th class="bb-0 col-3 d-print-none visually-hidden">Options</th>
+                                }
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (StrengthDTO strItem in strengthsViewModel.Strengths)
+                            {
+                                <tr>
+                                    <td class="font-weight-bold">@strItem.DisplayNo</td>
+                                    @* Edit Strength*@
+                                    @if (isStregnthEditMode && currentEditingStrengthNo == strItem.StrengthNo && !IsNewStrength)
+                                    {
+                                        <td>
+                                            <input aria-label="strengths description" type="text" class="form-control" value="@newStrength" @oninput="@(e => newStrength = e.Value.ToString())" />
+                                            <small>(4-200 characters)</small>
+                                        </td>
+                                        <td>
+                                            <button type="button" class="btn btn-primary me-3 d-print-none"
+                                                    disabled="@(!(newStrength.Length >= 4 && newStrength.Length <= 200))"
+                                                    @onclick="() => SaveStrength(new StrengthDTO { StrengthNo = strItem.StrengthNo, Strength = newStrength })">
+                                                Save
+                                            </button>
+                                            <button type="button" class="border-2 btn btn-outline-primary text-gray-d1 d-print-none" @onclick="@CancelStrengthEditMode">Cancel</button>
+                                        </td>
+                                    }
+                                    @* Show Strength *@
+                                    else
+                                    {
+                                        string modalStrengthText = $"strengthDeleteModal{strItem.Strength.ToString().Replace(" ", "")}{strItem.StrengthNo}btn";
+
+                                        <td class="font-weight-bold">@strItem.Strength</td>
+                                        @if (isOldShiValue == "false")
+                                        {
+                                            <td class="d-print-none">
+                                                @if (!hideEdit_StrengthWeakness_btn)
+                                                {
+                                                    <a href="#" class="me-3 underline-on-hover d-print-none" @onclick:preventDefault @onclick="() => EditStrength(strItem)"><i class="fa-solid fa-pen-to-square me-1"></i>Edit</a>
+                                                    <a id="@modalStrengthText" href="#"
+                                                       class="underline-on-hover d-print-none"
+                                                       @onclick:preventDefault
+                                                       @onclick="@(() => OpenDeleteModal("Strength", strItem.StrengthNo, strItem.Strength, EditionId.Value, TeamId.Value, ModuleID.Value, indexID.Value, modalStrengthText))">
+                                                        <i class="fa-solid fa-trash-can"></i>
+                                                        Delete
+                                                    </a>
+                                                }
+                                                else
+                                                {
+                                                    <span class="me-3 underline-on-hover pb-1"><i class="fa-solid fa-pen-to-square me-1"></i>Edit</span>
+                                                    <span class="underline-on-hover pb-1"><i class="fa-solid fa-trash-can"></i>Delete</span>
+                                                }
+                                            </td>
+                                        }
+                                    }
+                                </tr>
+                            }
+                            @* add new strength *@
+                            @if (isStregnthEditMode && IsNewStrength)
+                            {
+                                <tr>
+                                    <td>@newStrengthNo</td>
+                                    <td>
+                                        <input aria-label="strengths description" type="text" class="form-control" @bind="@newStrength" @bind:event="oninput" />
+                                        <small>(4-200 characters)</small>
+                                    </td>
+                                    <td>
+                                        <button type="button" class="btn btn-primary me-3 d-print-none"
+                                                disabled="@(!(newStrength.Length >= 4 && newStrength.Length <= 200))"
+                                                @onclick="() => SaveStrength(new StrengthDTO { StrengthNo = newStrengthNo, Strength = newStrength })">
+                                            Save
+                                        </button>
+                                        <button type="button" class="border-2 btn btn-outline-primary text-gray-d1 d-print-none" @onclick="@CancelStrengthEditMode">Cancel</button>
+                                    </td>
+                                </tr>
+                            }
+
+                        </tbody>
+                    </table>
+                </div>
+            } @*end if*@
+            else
+            {
+                <p>No strengths have been added.</p>
+            }
+            @if (isStregnthEditMode && strengthsViewModel.Strengths != null && !strengthsViewModel.Strengths.Any())
+            {<div class="col ps-0">
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr class="bg-primary font-weight-bold">
+                                <th class="bb-0 bg-primary">#</th>
+                                <th class="bb-0 col-9 bg-primary br-0">Description</th>
+                                @if (isOldShiValue == "false")
+                                {
+                                    <th class="bb-0 col-3 d-print-none visually-hidden">Options</th>
+                                }
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>@newStrengthNo</td>
+                                <td>
+                                    <input type="text" aria-label="strengths description" class="form-control" @bind="@newStrength" @bind:event="oninput" />
+                                    <small>(4-200 characters)</small>
+                                </td>
+                                <td class="@(isOldShiValue == "true" ? "d-none" : "")">
+                                    <button type="button"
+                                            class="btn btn-primary me-3 d-print-none"
+                                            disabled="@(!(newStrength.Length >= 4 && newStrength.Length <= 200))"
+                                            @onclick="() => SaveStrength(new StrengthDTO { StrengthNo = newStrengthNo, Strength = newStrength })">
+                                        Save
+                                    </button>
+                                    <button type="button" class="border-2 btn btn-outline-primary text-gray-d1 d-print-none" @onclick="@CancelStrengthEditMode">Cancel</button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            }
+            @if (strengthsViewModel.AddStrengthButtonVisible == true && isOldShiValue == "false")
+            {
+                <div>
+
+                    <button type="button"
+                            class="btn btn-primary d-print-none"
+                            @onclick="@AddStrength"
+                            disabled="@(isStregnthEditMode || @isWeaknessEditMode || hideEdit_StrengthWeakness_btn)">
+                        Add Strength
+                    </button>
+                </div>
+            }
+        }
+    </div>
+
+</section>
+
+<section class="mt-4">
+    <h4 class="font-weight-bold">Weaknesses</h4>
+    @if (weaknessViewModel != null)
+    {
+        @if (weaknessViewModel.Weaknesses != null && weaknessViewModel.Weaknesses.Any())
+        {
+            <div class="col ps-0">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr class="bg-primary font-weight-bold">
+                            <th class="bb-0 bg-primary">#</th>
+                            <th class="bb-0 bg-primary col-9 br-0">Description</th>
+                            @if (isOldShiValue == "false")
+                            {
+                                <th class="bb-0 col-3 d-print-none visually-hidden">Options</th>
+                            }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (WeaknessDTO weakItem in weaknessViewModel.Weaknesses)
+                        {
+                            <tr>
+                                <td class="font-weight-bold">@weakItem.DisplayNo</td>
+
+                                @*Edit Weakness*@
+                                @if (weakItem.WeaknessNo == currentEditingWeaknessNo && isWeaknessEditMode && !IsNewWeakness)
+                                {
+                                    <td>
+                                        <input arai-label="weakness description" type="text" class="form-control" @bind="@newWeakness" />
+                                        <small>(4-200 characters)</small>
+                                    </td>
+                                    <td>
+                                        <button type="button"
+                                                class="btn btn-primary me-3 d-print-none"
+                                                disabled="@(!(newWeakness.Length >= 4 && newWeakness.Length <= 200))"
+                                                @onclick="() => SaveWeakness(new WeaknessDTO { WeaknessNo = newWeaknessNo, Weakness = newWeakness })">
+                                            Save
+                                        </button>
+                                        <button type="button" class="border-2 btn btn-outline-primary text-gray-d1 d-print-none" @onclick="@CancelWeaknessEditMode">Cancel</button>
+                                    </td>
+                                }
+                                @*Display Weakness*@
+                                else
+                                {
+                                    string modalWeaknessText = $"strengthDeleteModal{weakItem.Weakness.ToString().Replace(" ", "")}{weakItem.WeaknessNo}btn";
+
+                                    @if (isOldShiValue == "false")
+                                    {
+                                        <td>
+                                            <span class="font-weight-bold">@weakItem.Weakness</span>
+                                        </td>
+                                        <td class="d-print-none">
+                                            @if (!hideEdit_StrengthWeakness_btn)
+                                            {
+                                                <a href="#" class="me-3 underline-on-hover d-print-none" @onclick:preventDefault @onclick="() => EditWeakness(weakItem)"><i class="fa-solid fa-pen-to-square me-1"></i>Edit</a>
+                                                <a href="#" id="@modalWeaknessText" class="underline-on-hover d-print-none" @onclick:preventDefault @onclick="@(() => @OpenDeleteModal("Weakness", weakItem.WeaknessNo, weakItem.Weakness, EditionId.Value, TeamId.Value, ModuleID.Value, indexID.Value, modalWeaknessText))"><i class="fa-solid fa-trash-can"></i>Delete</a>
+                                            }
+                                            else
+                                            {
+                                                <span class="me-3 underline-on-hover pb-1"><i class="fa-solid fa-pen-to-square me-1"></i>Edit</span>
+                                                <span class="underline-on-hover pb-1"><i class="fa-solid fa-trash-can"></i>Delete</span>
+                                            }
+
+                                        </td>
+                                    }
+                                }
+                            </tr>
+                        }
+
+                        @*add new weakness*@
+                        @if (isWeaknessEditMode && IsNewWeakness)
+                        {
+                            <tr>
+                                <td>@newWeaknessNo</td>
+                                <td>
+                                    <input aria-label="weakness description" type="text" class="form-control d-print-none" @bind="@newWeakness" @bind:event="oninput" />
+
+                                    <small>(4-200 characters)</small>
+                                </td>
+                                <td>
+                                    <button type="button"
+                                            class="btn btn-primary me-3 d-print-none"
+                                            disabled="@(!(newWeakness.Length >= 4 && newWeakness.Length <= 200))"
+                                            @onclick="() => SaveWeakness(new WeaknessDTO { WeaknessNo = newWeaknessNo, Weakness = newWeakness })">
+                                        Save
+                                    </button>
+                                    <button type="button" class="border-2 btn btn-outline-primary text-gray-d1 d-print-none" @onclick="@CancelWeaknessEditMode">Cancel</button>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        }
+        else
+        {
+            <p>No weaknesses have been added.</p>
+        }
+
+        @if (isWeaknessEditMode && weaknessViewModel.Weaknesses != null && !weaknessViewModel.Weaknesses.Any())
+        {<div class="col ps-0">
+                <table class="table table-bordered">
+                    <thead>
+                        <tr class="bg-primary font-weight-bold">
+                            <th class="bb-0 bg-primary">#</th>
+                            <th class="bb-0 col-9 bg-primary br-0">Description</th>
+                            @if (isOldShiValue == "false")
+                            {
+                                <th class="bb-0 col-3 d-print-none visually-hidden">Options</th>
+                            }
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>@newWeaknessNo</td>
+                            <td>
+                                <input aria-label="weakness description" type="text" class="form-control" @bind="@newWeakness" @bind:event="oninput" />
+                                <small>(4-200 characters)</small>
+                            </td>
+                            <td>
+                                <button type="button"
+                                        class="btn btn-primary me-3 d-print-none"
+                                        disabled="@(!(newWeakness.Length >= 4 && newWeakness.Length <= 200))"
+                                        @onclick="() => SaveWeakness(new WeaknessDTO { WeaknessNo = newWeaknessNo, Weakness = newWeakness })">
+                                    Save
+                                </button>
+                                <button type="button" class="border-2 btn btn-outline-primary text-gray-d1 d-print-none" @onclick="@CancelWeaknessEditMode">Cancel</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        }
+        @if (weaknessViewModel.AddWeaknessButtonVisible == true && isOldShiValue == "false")
+        {
+            <div>
+                <button type="button"
+                        class="btn btn-primary d-print-none"
+                        @onclick="@AddWeakness"
+                        disabled="@(isStregnthEditMode || @isWeaknessEditMode || hideEdit_StrengthWeakness_btn)">
+                    Add Weakness
+                </button>
+            </div>
+        }
+    }
+    <button class="btn btn-link float-end d-print-none" @onclick="ScrollToTop">Top of Page</button>
+</section>
+
+<section class="mt-4">
+    <h4 class="font-weight-bold h4">Step 2: Recommended Actions</h4>
+    Identify the top priority actions that can be to address your weaknesses
+    <div class="">
+        @if (actionsViewModelRO != null && actionsViewModelRO.Any() || isActionAddMode)
+        {
+
+            int actionCounter = 0;
+
+            @foreach (var actionItem in actionsViewModelRO)
+            {
+                @if (currentlyEditingActionNo == actionItem.ActionNo) // Important change here: Added check for hasDisplayedAddActionUI.
+                {
+                    @if (isActionEditMode == true)//Editing existing action
+                    {
+                        if (editAction != null)
+                        {
+                            //component for editing new action
+                            <ActionCard ActionhHeader="@ActionhHeader"
+                                        ActionName="@ActionName"
+                                        EditAction="@editAction"
+                                        ActionsLookups="@actionsLookups"
+                                        CancelActionEditMode="CancelActionEditMode"
+                                        SaveAction="SaveAction"
+                                        TotalPoints="@totalPoints" />
+                        }
+
+                    }
+                }
+                else //view only
+                {
+                    <div class="card mb-3">
+                        <div class="card-header bg-primary">
+                            <span class="font-weight-bold">Action @(++actionCounter)</span> 
+                            @if (isOldShiValue == "false")
+                            {
+                                <span class="float-end d-print-none">
+                                    @if (showActionAddButton)
+                                    {
+                                        <a href="#" class="me-2 underline-on-hover d-print-none" @onclick:preventDefault @onclick="() => EditActionAsync(actionItem)"><i class="fa-solid fa-pen-to-square me-1"></i>Edit</a><span> | </span>
+                                    }
+                                    <a href="#" class="ml-1 underline-on-hover d-print-none" @onclick:preventDefault @onclick="@(() => @OpenrRecommendDeleteModal(actionItem.ActionNo, $"Action {@actionItem.ActionNo}", EditionId.Value, TeamId.Value, ModuleID.Value, indexID.Value))"><i class="fa-solid fa-trash-can"></i>Delete</a>
+                                </span>
+                            }
+                        </div>
+                        <div class="card-body px-3 text-bg-light border">
+                            <div class="mt-1">
+                                <span class="font-weight-bold">Is <em>Action @actionItem.ActionNo</em> a top priority?</span>
+                                <span>@actionItem.PriorityText</span>
+                            </div>
+                            <div class="mt-1">
+                                <span class="font-weight-bold">Weakness(es)</span>
+                                @if (actionItem.Weaknesses != null && actionItem.Weaknesses.Any())
+                                {
+                                    @foreach (var weakItem in actionItem.Weaknesses)
+                                    {
+                                        <div class="mt-2">
+                                            @weakItem.WeaknessNo) @weakItem.Weakness
+                                        </div>
+                                    }
+                                }
+                            </div>
+
+                            <div class="font-weight-bold"></div>
+                            <div class="font-weight-bold"></div>
+
+                            <div class="row col-12 px-0 mt-4">
+                                <div class="col-7">
+                                    <div class="font-weight-bold">Recommended action (Required)</div>
+                                    <div class="mt-2">
+                                        <span class="d-block">@actionItem.ActionText</span>
+                                    </div>
+                                </div>
+                                <div class="col-5 pl-4 pe-0">
+                                    <div class="font-weight-bold">Select the rankings which best describe the action</div>
+                                    <div class="row rankingWrapper">
+                                        <span class="col-3">Importance</span><span class="col-9">@actionItem.ImportanceText</span>
+                                        <span class="col-3">Cost</span><span class="col-9">@actionItem.CostText</span>
+                                        <span class="col-3">Time</span><span class="col-9">@actionItem.TimeText</span>
+                                        <span class="col-3">Commitment</span><span class="col-9">@actionItem.CommittmentText</span>
+                                        <span class="col-3">Feasbility</span><span class="col-9">@actionItem.FeasibilityText</span>
+                                        <span class="d-flex font-weight-bold justify-content-end"><span class="me-5">Total Points:</span> @actionItem.Total/@totalPoints</span>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+            @if (isActionAddMode) //adding new action
+            {
+                if (editAction != null)
+                {
+                    //component for adding new action
+                    <ActionCard ActionhHeader="@ActionhHeader"
+                                ActionName="@ActionName"
+                                EditAction="@editAction"
+                                ActionsLookups="@actionsLookups"
+                                CancelActionEditMode="CancelActionEditMode"
+                                SaveAction="SaveAction"
+                                TotalPoints="@totalPoints" />
+
+                }
+            }
+
+        }
+        else
+        {
+            <div class="my-3">
+                No actions have been added.
+            </div>
+            <div class="col-12 px-0 mb-3">
+                <button class="btn btn-primary d-print-none" disabled="@(!showActionAddButton_NoData)" @onclick:preventDefault @onclick="() => AddAction()">Add Action</button>
+            </div>
+
+
+        }
+
+        @*for adding new*@
+        @if (isOldShiValue == "false" && actionsViewModelRO != null && actionsViewModelRO.Any())
+        {
+            <div class="col-12 px-0 text-end mb-3">
+                <button class="btn btn-primary d-print-none" disabled="@(!showActionAddButton)" @onclick:preventDefault @onclick="() => AddAction()">Add Action</button>
+            </div>
+        }
+        <div class="my-5">
+            <a class="btn btn-outline-primary d-print-none" href="/modules/modules/@indexID">Return to All Modules</a>
+            @if (IsNextModuleAvailable)
+            {
+                <button class="btn btn-primary float-end d-print-none" @onclick="NavigateToNextModule">Continue to Next Module</button>
+            }
+        </div>
+    </div>
+
+    @*modal*@
+    <StrengthWeaknessDelete @ref="StrengthWeaknessDelete" CloseDialogBoxEventCB="@HandleCloseDialogBoxEventCB" />
+    <RecommendationDelete @ref="RecommendationDelete" CloseRecommendModalEventCB="@HandleCloseRecommendModalEventCB"></RecommendationDelete>
+
+    <!-- Weakness Associated Modal -->
+    <div class="modal fade" id="weaknessModal" tabindex="-1" role="dialog" aria-label="Weakness Deletion Notice" aria-hidden="true">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-body">
+                    <p>
+                        Weaknesses associated with Recommended Actions cannot be deleted. You must remove the weakness from
+                        the Recommended Action. To remove, uncheck the weakness from the associated Recommended Action and save.
+                    </p>
+                    <button type="button" class="btn btn-secondary float-end" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+</section>
+
+@code {
+    [Parameter] public int? TeamId { get; set; }
+    [Parameter] public int? indexID { get; set; }
+    [Parameter] public int? ModuleID { get; set; }
+    [Parameter] public string? ModuleName { get; set; }
+    [Parameter] public int? EditionId { get; set; }
+    [Parameter] public bool IsReadOnly { get; set; } = false;
+    bool isStregnthEditMode = false;
+    string newStrength = "";
+    int newStrengthNo;
+    int currentEditingStrengthNo;
+    bool isWeaknessEditMode = false;
+    string newWeakness = "";
+    int newWeaknessNo;
+    int currentEditingWeaknessNo;
+    bool isActionEditMode = false;
+    bool isActionAddMode = false;
+    bool showActionAddButton = true;
+    protected bool showActionAddButton_NoData = true;
+    string newAction = "";
+    string ActionhHeader = string.Empty;
+    string ActionName = string.Empty;
+    int totalPoints = 25;
+    protected string? ResponseType { get; set; }
+    protected bool isUpdating = true;
+    protected string loaderMsg = "Loading";
+    protected bool hideEdit_StrengthWeakness_btn = false;
+    protected string? NextModuleHref { get; set; } = "#"; // Default value
+    public bool IsNextModuleAvailable { get; set; } = false; // Default value
+    @* public bool HideExportPdf { get; set; } = true; // Default value, display button only if user added an action *@
+
+
+}

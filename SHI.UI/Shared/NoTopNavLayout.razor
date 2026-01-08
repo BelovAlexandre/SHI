@@ -1,0 +1,35 @@
+﻿@using Blazored.Toast.Configuration;
+@inherits LayoutComponentBase
+
+<style>
+    .cdc-icon-thumbs-up::before {
+        color: #16a34a !important;
+        font-size: 65px;
+    }
+
+    .cdc-icon-thumbs-down::before {
+        color: #dc2626 !important;
+        font-size: 65px;
+    }
+
+    .blazored-toast-heading {
+        margin-top: 8px;
+    }
+</style>
+
+<PageTitle>DASH SHI NO</PageTitle>
+<BlazoredToasts SuccessIcon="x32 fill-p cdc-icon-thumbs-up" ErrorIcon="x32 fill-p cdc-icon-thumbs-down" IconType="IconType.FontAwesome" Timeout="8" />
+<UserProfile isLoggedIn="false" />
+@*template page content*@
+<div class="container d-flex flex-wrap body-wrapper bg-white">
+    <div>
+        @*template main content*@
+        <div class="row" id="content">
+            <div class="col">
+                @Body
+            </div>
+        </div>
+        @*end template main content*@
+    </div>
+</div>
+@*template end page content*@

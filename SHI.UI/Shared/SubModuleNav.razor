@@ -1,0 +1,20 @@
+﻿@inject Blazored.SessionStorage.ISessionStorageService sessionStorage
+
+<div class="my-4 d-print-none">
+    <NavLink class="underline-on-hover" href="@strModuleHref" Match=@NavLinkMatch.All> All Modules</NavLink> <span class="mx-3">|</span>
+    @if (isOldShiValue != "true")
+    {
+        <NavLink class="underline-on-hover" href="@strOverallHref" Match="@NavLinkMatch.All">Discussion Questions</NavLink>
+        <span class="mx-3">|</span>
+    }
+    <NavLink class="underline-on-hover" href="@strPlanHref" Match=@NavLinkMatch.All>Module Scorecard & Planning Questions</NavLink>
+</div>
+
+@code {
+    [Parameter]
+    public int? indexID { get; set; }
+    [Parameter]
+    public int? ModuleID { get; set; }
+    [Parameter]
+    public int QuestionId { get; set; }
+}

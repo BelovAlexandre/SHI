@@ -1,0 +1,94 @@
+﻿@page "/Overall/Overall/{indexID:int?}"
+@* @page "/Overall/Overall/{indexID:int?}/{ReadOnly:int?}" *@
+
+@using SHI.UI.Services.Base;
+@inject IClient httpClient;
+@inject AuthenticationStateProvider AuthenticationStateProvider
+@inject NavigationManager navManager
+@inject IConfiguration Configuration
+@inject IHttpContextAccessor httpContextAccessor
+
+<PageTitle>@title</PageTitle>
+
+@if (string.IsNullOrEmpty(message) == false)
+{
+    <div class="alert alert-danger">
+        @((MarkupString)message)
+    </div>
+}
+
+
+<div class="row">
+    <ModuleNavigation indexID="@indexID"></ModuleNavigation>
+</div>
+
+<section class="mt-4">
+    <div class="row wrapper">
+        <h3 class="col-8 ps-0">
+            Overall Scorecard
+        </h3>
+        <div class="col-4 text-end pe-0">
+            <button type="button" class="btn btn-primary mr-3 text-decoration-none d-print-none" @onclick="ExportToExcel">
+                <span class="txtExportExcel underline-on-hover">Export to Excel</span>
+            </button>
+            <button type="button" class="btn btn-primary text-decoration-none d-print-none">
+                <span class="txtExportPdf underline-on-hover" @onclick="SaveToPdf">Save as PDF</span>
+            </button>
+        </div>
+        <p class="ps-0">
+            For each module, a "✔" appears where the module score falls. Use these scores to create a Plan for Improvement.
+        </p>
+        <div class="col-12 mt-4 ps-0">
+            @*//data   prototype https://hhri2a.axshare.com/#id=n5pkmq&p=overall_scorecard&g=1*@
+            <table class="table table-bordered"
+                   summary="This table, laid out with module names and their current status,
+          provides a performance scorecard across five categories: low (0-20%, 21-40%), medium (41-60%, 61-80%), and high (81-100%).
+          It serves as a comprehensive tool for identifying areas of improvement in each module">
+                <thead>
+                    <tr class="font-weight-bold">
+                        <th class="bg-gray-l3 align-middle bb-0" rowspan="2">Modules</th>
+                        <th class="bg-gray-l3 align-middle bb-0 " rowspan="2"><span class="d-block" style="width: 100px;">Discussion Question Status</span></th>
+                        <th colspan="2" class="colRed bb-0">Low</th>
+                        <th colspan="2" class="colYellow bb-0">Medium</th>
+                        <th colspan="2" class="colGreen bb-0">High</th>
+                    </tr>
+                    <tr class="percentageWrapper">
+                        <th class="colRed bb-0">0-20%</th>
+                        <th class="colRed bb-0">21-40%</th>
+                        <th class="colYellow bb-0">41-60%</th>
+                        <th class="colYellow bb-0">61-80%</th>
+                        <th class="colGreen bb-0">81-100%</th>
+                    </tr>
+                </thead>
+                @{ int rowIndex = 0; }
+                <tbody>
+                    @if (viewModel != null && viewModel.Any())
+                    {
+                        @foreach (var item in viewModel)
+                        {
+                            var rowClass = rowIndex % 2 == 0 ? "even-row" : "odd-row";
+                            <tr class="@rowClass">
+                                <td>Module @item.ModuleId - @item.Module</td>
+                                <td class="text-center @(item.Status == "In Progress" ? " fw-bold" : "")">@item.Status</td>
+                                <td class="colRed lighter text-center">@((MarkupString)@item.col0_20)</td>
+                                <td class="colRed lighter text-center">@((MarkupString)@item.col21_40)</td>
+                                <td class="colYellow lighter text-center">@((MarkupString)@item.col41_60)</td>
+                                <td class="colYellow lighter text-center">@((MarkupString)@item.col61_80)</td>
+                                <td class="colGreen lighter text-center">@((MarkupString)@item.col81_100)</td>
+                            </tr>
+                            rowIndex++;
+                        }
+                    }
+                </tbody>
+            </table>
+            <a href="/Plan/Plan/@indexID" class="btn btn-primary float-end mb-5 d-print-none">Continue to Plan for Improvement</a>
+        </div>
+    </div>
+</section>
+
+@code {
+    [Parameter] public int? indexID { get; set; }
+    [Parameter] public bool IsReadOnly { get; set; } = false;
+    // [Parameter] public int? ReadOnly { get; set; }
+
+}

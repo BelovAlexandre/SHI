@@ -1,0 +1,67 @@
+﻿@page "/Admin/AdminHome/"
+@layout NoTopNavLayout
+@using SHI.UI.Services.Base;
+@using SHI.UI.Data;
+@inject IClient httpClient;
+@inject AuthenticationStateProvider AuthenticationStateProvider
+@inject NavigationManager navManager
+@inject IConfiguration Configuration
+@inject IHttpContextAccessor httpContextAccessor
+@inject IToastService toastService
+@inject Blazored.SessionStorage.ISessionStorageService sessionStorage
+
+<h3>Admin Home</h3>
+<PageTitle>@title</PageTitle>
+@if (string.IsNullOrEmpty(message) == false)
+{
+    <div class="alert alert-danger">
+        @((MarkupString)message)
+    </div>
+}
+
+ <div class="row">
+    @if(editions != null && editions.Any())
+    {
+        <div class="col-12">
+            <table class="table table-bordered">
+                <thead>
+                    <tr class="bg-secondary font-weight-bold">
+                        <th class="bb-0">SHI Edition Name</th>
+                        <th class="bb-0">Description</th>
+                        <th class="bb-0">Status</th>
+                        <th class="bb-0">Options</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (AdminEdition item in editions)
+                    {
+                        <tr>
+                            <td>
+                                @item.Title
+                            </td>
+                            <td>
+                                @item.Description
+                            </td>
+                            <td>
+                                @item.EditionStatus
+                            </td>
+                            <td class="text-nowrap">
+                                <a href="/Admin/AdminQuestions/@item.EditionId" title="view quesiton">View Questions</a>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+
+    }
+    else
+    {
+        // No data message
+    }
+
+ </div>
+
+@code {
+
+}

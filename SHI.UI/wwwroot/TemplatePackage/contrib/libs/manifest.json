@@ -1,0 +1,712 @@
+{
+	"FileSaver/latest": {
+		"package": "file-saver",
+		"version": "2.0.5",
+		"description": "An HTML5 saveAs() FileSaver implementation",
+		"url": "https://github.com/eligrey/FileSaver.js#readme",
+		"repo": "https://github.com/eligrey/FileSaver.js",
+		"license": "MIT",
+		"files": [
+			"/FileSaver/latest/FileSaver.js",
+			"/FileSaver/latest/FileSaver.min.js",
+			"/FileSaver/latest/FileSaver.min.js.map"
+		],
+		"updated": "2021/10/12"
+	},
+	"angular/latest": {
+		"package": "angular",
+		"version": "1.8.3",
+		"description": "HTML enhanced for web apps",
+		"url": "http://angularjs.org",
+		"repo": "https://github.com/angular/angular.js.git",
+		"license": "MIT",
+		"files": [
+			"/angular/latest/angular.js",
+			"/angular/latest/angular.min.js",
+			"/angular/latest/angular.min.js.map",
+			"/angular/latest/angular-animate.js",
+			"/angular/latest/angular-animate.min.js",
+			"/angular/latest/angular-animate.min.js.map",
+			"/angular/latest/angular-aria.js",
+			"/angular/latest/angular-aria.min.js",
+			"/angular/latest/angular-aria.min.js.map",
+			"/angular/latest/angular-cookies.js",
+			"/angular/latest/angular-cookies.min.js",
+			"/angular/latest/angular-cookies.min.js.map",
+			"/angular/latest/angular-loader.js",
+			"/angular/latest/angular-loader.min.js",
+			"/angular/latest/angular-loader.min.js.map",
+			"/angular/latest/angular-message-format.js",
+			"/angular/latest/angular-message-format.min.js",
+			"/angular/latest/angular-message-format.min.js.map",
+			"/angular/latest/angular-mocks.js",
+			"/angular/latest/angular-parse-ext.js",
+			"/angular/latest/angular-parse-ext.min.js",
+			"/angular/latest/angular-parse-ext.min.js.map",
+			"/angular/latest/angular-resource.js",
+			"/angular/latest/angular-resource.min.js",
+			"/angular/latest/angular-resource.min.js.map",
+			"/angular/latest/angular-route.js",
+			"/angular/latest/angular-route.min.js",
+			"/angular/latest/angular-route.min.js.map",
+			"/angular/latest/angular-sanitize.js",
+			"/angular/latest/angular-sanitize.min.js",
+			"/angular/latest/angular-sanitize.min.js.map",
+			"/angular/latest/angular-scenario.js",
+			"/angular/latest/angular-touch.js",
+			"/angular/latest/angular-touch.min.js",
+			"/angular/latest/angular-touch.min.js.map"
+		],
+		"updated": "2022/06/20",
+		"previousVersion": "1.8.2",
+		"previousUpdated": "2021/10/12",
+		"deprecated": true
+	},
+	"axe/latest": {
+		"package": "axe-core",
+		"version": "4.10.3",
+		"description": "Accessibility engine for automated Web UI testing",
+		"url": "https://www.deque.com/axe/",
+		"repo": "https://github.com/dequelabs/axe-core.git",
+		"license": "MPL-2.0",
+		"files": [
+			"/axe/latest/axe.js",
+			"/axe/latest/axe.min.js"
+		],
+		"updated": "2025/03/11",
+		"previousVersion": "4.10.2",
+		"previousUpdated": "2024/11/25"
+	},
+	"backbone/latest": {
+		"package": "backbone",
+		"version": "1.6.0",
+		"description": "Give your JS App some Backbone with Models, Views, Collections, and Events.",
+		"url": "http://backbonejs.org",
+		"repo": "https://github.com/jashkenas/backbone.git",
+		"license": "MIT",
+		"files": [
+			"/backbone/latest/backbone-min.js",
+			"/backbone/latest/backbone.js"
+		],
+		"updated": "2024/03/20",
+		"previousVersion": "1.5.0",
+		"previousUpdated": "2023/10/31"
+	},
+	"bootstrap/3x": {
+		"package": "bootstrap3",
+		"version": "3.4.1",
+		"description": "The most popular front-end framework for developing responsive, mobile first projects on the web.",
+		"url": "https://getbootstrap.com/",
+		"repo": "https://github.com/twbs/bootstrap.git",
+		"license": "MIT",
+		"files": [
+			"/bootstrap/3x/bootstrap.js",
+			"/bootstrap/3x/bootstrap.min.js",
+			"/bootstrap/3x/npm.js",
+			"/bootstrap/3x/bootstrap-theme.css",
+			"/bootstrap/3x/bootstrap-theme.min.css",
+			"/bootstrap/3x/bootstrap.css",
+			"/bootstrap/3x/bootstrap.min.css"
+		],
+		"updated": "2021/10/25"
+	},
+	"bootstrap/4x": {
+		"package": "bootstrap4",
+		"version": "4.6.2",
+		"description": "The most popular front-end framework for developing responsive, mobile first projects on the web.",
+		"url": "https://getbootstrap.com/",
+		"repo": "https://github.com/twbs/bootstrap.git",
+		"license": "MIT",
+		"files": [
+			"/bootstrap/4x/bootstrap.bundle.js",
+			"/bootstrap/4x/bootstrap.bundle.min.js",
+			"/bootstrap/4x/bootstrap.js",
+			"/bootstrap/4x/bootstrap.min.js",
+			"/bootstrap/4x/bootstrap-grid.css",
+			"/bootstrap/4x/bootstrap-grid.min.css",
+			"/bootstrap/4x/bootstrap-reboot.css",
+			"/bootstrap/4x/bootstrap-reboot.min.css",
+			"/bootstrap/4x/bootstrap.css",
+			"/bootstrap/4x/bootstrap.min.css"
+		],
+		"updated": "2022/10/14",
+		"previousVersion": "4.6.1",
+		"previousUpdated": "2022/01/10",
+		"core": [
+			"tp4"
+		]
+	},
+	"bootstrap/5x": {
+		"package": "bootstrap5",
+		"version": "5.3.3",
+		"description": "The most popular front-end framework for developing responsive, mobile first projects on the web.",
+		"url": "https://getbootstrap.com/",
+		"repo": "https://github.com/twbs/bootstrap.git",
+		"license": "MIT",
+		"files": [
+			"/bootstrap/5x/bootstrap.bundle.js",
+			"/bootstrap/5x/bootstrap.bundle.min.js",
+			"/bootstrap/5x/bootstrap.esm.js",
+			"/bootstrap/5x/bootstrap.esm.min.js",
+			"/bootstrap/5x/bootstrap.js",
+			"/bootstrap/5x/bootstrap.min.js",
+			"/bootstrap/5x/bootstrap-grid.css",
+			"/bootstrap/5x/bootstrap-grid.min.css",
+			"/bootstrap/5x/bootstrap-grid.rtl.css",
+			"/bootstrap/5x/bootstrap-grid.rtl.min.css",
+			"/bootstrap/5x/bootstrap-reboot.css",
+			"/bootstrap/5x/bootstrap-reboot.min.css",
+			"/bootstrap/5x/bootstrap-reboot.rtl.css",
+			"/bootstrap/5x/bootstrap-reboot.rtl.min.css",
+			"/bootstrap/5x/bootstrap-utilities.css",
+			"/bootstrap/5x/bootstrap-utilities.min.css",
+			"/bootstrap/5x/bootstrap-utilities.rtl.css",
+			"/bootstrap/5x/bootstrap-utilities.rtl.min.css",
+			"/bootstrap/5x/bootstrap.css",
+			"/bootstrap/5x/bootstrap.min.css",
+			"/bootstrap/5x/bootstrap.rtl.css",
+			"/bootstrap/5x/bootstrap.rtl.min.css"
+		],
+		"updated": "2024/03/20",
+		"core": [
+			"tp5"
+		],
+		"previousVersion": "5.3.2",
+		"previousUpdated": "2023/10/31"
+	},
+	"c3/latest": {
+		"package": "c3",
+		"version": "0.4.24",
+		"description": "D3-based reusable chart library",
+		"url": "https://github.com/c3js/c3.git",
+		"repo": "https://github.com/c3js/c3.git",
+		"license": "MIT",
+		"files": [
+			"/c3/latest/c3.css",
+			"/c3/latest/c3.js",
+			"/c3/latest/c3.min.css",
+			"/c3/latest/c3.min.js"
+		],
+		"updated": "2022/11/16",
+		"previousVersion": "0.7.20",
+		"previousUpdated": "2021/10/12"
+	},
+	"context-menu/latest": {
+		"package": "jquery-contextmenu",
+		"version": "2.9.2",
+		"description": "Management facility for context menus. Developed for a large number of triggering objects. HTML5 Polyfill",
+		"url": "http://swisnl.github.io/jQuery-contextMenu/",
+		"repo": "https://github.com/swisnl/jQuery-contextMenu.git",
+		"license": "MIT",
+		"files": [
+			"/context-menu/latest/jquery.contextMenu.css",
+			"/context-menu/latest/jquery.contextMenu.min.css",
+			"/context-menu/latest/jquery.contextMenu.js",
+			"/context-menu/latest/jquery.contextMenu.min.js",
+			"/context-menu/latest/jquery.ui.position.js",
+			"/context-menu/latest/jquery.ui.position.min.js"
+		],
+		"updated": "2021/10/12"
+	},
+	"d3/latest": {
+		"package": "d3",
+		"version": "7.9.0",
+		"description": "Data-Driven Documents",
+		"url": "https://d3js.org",
+		"repo": "https://github.com/d3/d3.git",
+		"license": "ISC",
+		"files": [
+			"/d3/latest/d3.js",
+			"/d3/latest/d3.min.js",
+			"/d3/latest/d3.7.js",
+			"/d3/latest/d3.7.min.js",
+			"/d3/latest/d3-array.js",
+			"/d3/latest/d3-array.min.js",
+			"/d3/latest/d3-axis.js",
+			"/d3/latest/d3-axis.min.js",
+			"/d3/latest/d3-brush.js",
+			"/d3/latest/d3-brush.min.js",
+			"/d3/latest/d3-chord.js",
+			"/d3/latest/d3-chord.min.js",
+			"/d3/latest/d3-collection.js",
+			"/d3/latest/d3-collection.min.js",
+			"/d3/latest/d3-color.js",
+			"/d3/latest/d3-color.min.js",
+			"/d3/latest/d3-contour.js",
+			"/d3/latest/d3-contour.min.js",
+			"/d3/latest/d3-dispatch.js",
+			"/d3/latest/d3-dispatch.min.js",
+			"/d3/latest/d3-drag.js",
+			"/d3/latest/d3-drag.min.js",
+			"/d3/latest/d3-dsv.js",
+			"/d3/latest/d3-dsv.min.js",
+			"/d3/latest/d3-ease.js",
+			"/d3/latest/d3-ease.min.js",
+			"/d3/latest/d3-fetch.js",
+			"/d3/latest/d3-fetch.min.js",
+			"/d3/latest/d3-force.js",
+			"/d3/latest/d3-force.min.js",
+			"/d3/latest/d3-format.js",
+			"/d3/latest/d3-format.min.js",
+			"/d3/latest/d3-geo.js",
+			"/d3/latest/d3-geo.min.js",
+			"/d3/latest/d3-hierarchy.js",
+			"/d3/latest/d3-hierarchy.min.js",
+			"/d3/latest/d3-interpolate.js",
+			"/d3/latest/d3-interpolate.min.js",
+			"/d3/latest/d3-path.js",
+			"/d3/latest/d3-path.min.js",
+			"/d3/latest/d3-polygon.js",
+			"/d3/latest/d3-polygon.min.js",
+			"/d3/latest/d3-quadtree.js",
+			"/d3/latest/d3-quadtree.min.js",
+			"/d3/latest/d3-random.js",
+			"/d3/latest/d3-random.min.js",
+			"/d3/latest/d3-scale.js",
+			"/d3/latest/d3-scale.min.js",
+			"/d3/latest/d3-scale-chromatic.js",
+			"/d3/latest/d3-scale-chromatic.min.js",
+			"/d3/latest/d3-selection.js",
+			"/d3/latest/d3-selection.min.js",
+			"/d3/latest/d3-shape.js",
+			"/d3/latest/d3-shape.min.js",
+			"/d3/latest/d3-time.js",
+			"/d3/latest/d3-time.min.js",
+			"/d3/latest/d3-time-format.js",
+			"/d3/latest/d3-time-format.min.js",
+			"/d3/latest/d3-timer.js",
+			"/d3/latest/d3-timer.min.js",
+			"/d3/latest/d3-transition.js",
+			"/d3/latest/d3-transition.min.js",
+			"/d3/latest/d3-zoom.js",
+			"/d3/latest/d3-zoom.min.js"
+		],
+		"updated": "2024/03/20",
+		"previousVersion": "7.8.5",
+		"previousUpdated": "2023/10/31"
+	},
+	"datatables/latest": {
+		"package": "datatables.net",
+		"version": "1.13.11",
+		"description": "jQuery DataTables",
+		"url": "https://datatables.net",
+		"repo": "https://github.com/DataTables/Dist-DataTables.git",
+		"license": "MIT",
+		"files": [
+			"/datatables/latest/js/jquery.dataTables.js",
+			"/datatables/latest/js/jquery.dataTables.min.js",
+			"/datatables/latest/js/jquery.js",
+			"/datatables/latest/js/dataTables.bootstrap4.js",
+			"/datatables/latest/js/dataTables.bootstrap4.min.js",
+			"/datatables/latest/css/dataTables.bootstrap4.css",
+			"/datatables/latest/css/dataTables.bootstrap4.min.css",
+			"/datatables/latest/js/dataTables.jqueryui.js",
+			"/datatables/latest/js/dataTables.jqueryui.min.js",
+			"/datatables/latest/css/dataTables.jqueryui.css",
+			"/datatables/latest/css/dataTables.jqueryui.min.css",
+			"/datatables/latest/js/dataTables.semanticui.js",
+			"/datatables/latest/js/dataTables.semanticui.min.js",
+			"/datatables/latest/css/dataTables.semanticui.css",
+			"/datatables/latest/css/dataTables.semanticui.min.css",
+			"/datatables/latest/js/dataTables.foundation.js",
+			"/datatables/latest/js/dataTables.foundation.min.js",
+			"/datatables/latest/css/dataTables.foundation.css",
+			"/datatables/latest/css/dataTables.foundation.min.css"
+		],
+		"updated": "2024/03/20",
+		"previousVersion": "1.13.8",
+		"previousUpdated": "2024/01/04"
+	},
+	"dayjs/latest": {
+		"package": "dayjs",
+		"version": "1.11.13",
+		"description": "2KB immutable date time library alternative to Moment.js with the same modern API ",
+		"url": "https://day.js.org",
+		"repo": "https://github.com/iamkun/dayjs.git",
+		"license": "MIT",
+		"files": [
+			"/dayjs/latest/dayjs.min.js"
+		],
+		"updated": "2024/11/25",
+		"previousVersion": "1.11.11",
+		"previousUpdated": "2024/06/13"
+	},
+	"dompurify/latest": {
+		"package": "dompurify",
+		"version": "3.2.4",
+		"description": "DOMPurify is a DOM-only, super-fast, uber-tolerant XSS sanitizer for HTML, MathML and SVG. It's written in JavaScript and works in all modern browsers (Safari, Opera (15+), Internet Explorer (10+), Firefox and Chrome - as well as almost anything else using Blink or WebKit). DOMPurify is written by security people who have vast background in web attacks and XSS. Fear not.",
+		"url": "https://github.com/cure53/DOMPurify",
+		"repo": "https://github.com/cure53/DOMPurify.git",
+		"license": "(MPL-2.0 OR Apache-2.0)",
+		"files": [
+			"/dompurify/latest/purify.cjs.js",
+			"/dompurify/latest/purify.js",
+			"/dompurify/latest/purify.min.js",
+			"/dompurify/latest/purify.cjs.js.map",
+			"/dompurify/latest/purify.js.map",
+			"/dompurify/latest/purify.min.js.map"
+		],
+		"updated": "2025/03/11",
+		"previousVersion": "2.5.7",
+		"previousUpdated": "2024/11/25",
+		"core": [
+			"tp4",
+			"tp5"
+		]
+	},
+	"enquire/latest": {
+		"package": "enquire.js",
+		"version": "2.1.6",
+		"description": "Awesome Media Queries in JavaScript",
+		"url": "http://wicky.nillia.ms/enquire.js",
+		"repo": "https://github.com/WickyNilliams/enquire.js.git",
+		"license": "MIT",
+		"files": [
+			"/enquire/latest/enquire.js",
+			"/enquire/latest/enquire.min.js"
+		],
+		"updated": "2021/10/12"
+	},
+	"fitvids/latest": {
+		"package": "fitvids.js",
+		"version": "1.2.0",
+		"description": "A lightweight, easy-to-use jQuery plugin for fluid width video embeds.",
+		"url": "https://github.com/uninhabited/fitvids.js#readme",
+		"repo": "https://github.com/uninhabited/fitvids.js.git",
+		"license": "WTFPL",
+		"files": [
+			"/fitvids/latest/jquery.fitvids.min.js"
+		],
+		"updated": "2021/10/12"
+	},
+	"flexslider/latest": {
+		"package": "flexslider",
+		"version": "2.7.2",
+		"description": "An awesome, fully responsive jQuery slider toolkit.",
+		"url": "https://github.com/woocommerce/FlexSlider#readme",
+		"repo": "https://github.com/woothemes/FlexSlider.git",
+		"license": "GPL-2.0",
+		"files": [
+			"/flexslider/latest/jquery.flexslider-min.js",
+			"/flexslider/latest/jquery.flexslider.js",
+			"/flexslider/latest/flexslider-rtl-min.css",
+			"/flexslider/latest/flexslider-rtl.css",
+			"/flexslider/latest/flexslider.css"
+		],
+		"updated": "2021/10/12"
+	},
+	"gijgo/latest": {
+		"package": "gijgo",
+		"version": "1.9.14",
+		"description": "Gijgo is a set of free open source javascript controls distributed under MIT License. All widgets are high performance, built on top of the jQuery JavaScript Library with built-in support for Bootstrap 5, Material Design and Font Awesome. They are designed to saves you time and scales with your development process.",
+		"url": "http://gijgo.com/",
+		"repo": "",
+		"license": "MIT",
+		"files": [
+			"/gijgo/latest/js/gijgo.js",
+			"/gijgo/latest/js/gijgo.min.js",
+			"/gijgo/latest/css/gijgo.css",
+			"/gijgo/latest/css/gijgo.min.css",
+			"/gijgo/latest/fonts/gijgo-material.eot",
+			"/gijgo/latest/fonts/gijgo-material.svg",
+			"/gijgo/latest/fonts/gijgo-material.ttf",
+			"/gijgo/latest/fonts/gijgo-material.woff"
+		],
+		"updated": "2022/11/16",
+		"previousVersion": "1.9.13",
+		"previousUpdated": "2021/10/12"
+	},
+	"handlebars/latest": {
+		"package": "handlebars",
+		"version": "4.7.8",
+		"description": "Handlebars provides the power necessary to let you build semantic templates effectively with no frustration",
+		"url": "https://www.handlebarsjs.com/",
+		"repo": "https://github.com/handlebars-lang/handlebars.js.git",
+		"license": "MIT",
+		"files": [
+			"/handlebars/latest/handlebars.js",
+			"/handlebars/latest/handlebars.min.js"
+		],
+		"updated": "2023/10/31",
+		"previousVersion": "4.7.7",
+		"previousUpdated": "2021/10/12"
+	},
+	"iframe-resizer/latest": {
+		"package": "iframe-resizer",
+		"version": "4.4.5",
+		"description": "This project has now been split into two separate packages. Please use '@iframe-resizer/parent' and '@iframe-resizer/child'. See https://iframe-resizer.com/upgrade for more details.",
+		"url": "https://iframe-resizer.com",
+		"repo": "https://github.com/davidjbradshaw/iframe-resizer.git",
+		"license": "MIT",
+		"files": [
+			"/iframe-resizer/latest/iframeResizer.contentWindow.js",
+			"/iframe-resizer/latest/iframeResizer.contentWindow.min.js",
+			"/iframe-resizer/latest/iframeResizer.js",
+			"/iframe-resizer/latest/iframeResizer.min.js",
+			"/iframe-resizer/latest/iframeResizer.contentWindow.min.js",
+			"/iframe-resizer/latest/iframeResizer.min.js"
+		],
+		"updated": "2024/11/25",
+		"previousVersion": "4.4.2",
+		"previousUpdated": "2024/06/13"
+	},
+	"inputmask/latest": {
+		"package": "inputmask",
+		"version": "5.0.9",
+		"description": "Inputmask is a javascript library which creates an input mask.  Inputmask can run against vanilla javascript, jQuery and jqlite.",
+		"url": "https://github.com/RobinHerbots/Inputmask",
+		"repo": "https://github.com/RobinHerbots/Inputmask.git",
+		"license": "MIT",
+		"files": [
+			"/inputmask/latest/colormask.js",
+			"/inputmask/latest/colormask.min.js",
+			"/inputmask/latest/inputmask.es6.js",
+			"/inputmask/latest/inputmask.js",
+			"/inputmask/latest/inputmask.min.js",
+			"/inputmask/latest/jquery.inputmask.js",
+			"/inputmask/latest/jquery.inputmask.min.js",
+			"/inputmask/latest/inputmask.binding.js"
+		],
+		"updated": "2024/06/13",
+		"previousVersion": "5.0.8",
+		"previousUpdated": "2023/03/16"
+	},
+	"jqcloud/latest": {
+		"package": "jqcloud2",
+		"version": "2.0.3",
+		"description": "jQuery plugin for drawing neat word clouds that actually look like clouds",
+		"url": "https://github.com/mistic100/jQCloud",
+		"repo": "https://github.com/mistic100/jQCloud.git",
+		"license": "MIT",
+		"files": [
+			"/jqcloud/latest/jqcloud.css",
+			"/jqcloud/latest/jqcloud.js",
+			"/jqcloud/latest/jqcloud.min.css",
+			"/jqcloud/latest/jqcloud.min.js"
+		],
+		"updated": "2021/10/12"
+	},
+	"jquery-validation/latest": {
+		"package": "jquery-validation",
+		"version": "1.21.0",
+		"description": "Client-side form validation made easy",
+		"url": "https://jqueryvalidation.org/",
+		"repo": "https://github.com/jquery-validation/jquery-validation.git",
+		"license": "MIT",
+		"files": [
+			"/jquery-validation/latest/additional-methods.js",
+			"/jquery-validation/latest/additional-methods.min.js",
+			"/jquery-validation/latest/jquery.validate.js",
+			"/jquery-validation/latest/jquery.validate.min.js"
+		],
+		"updated": "2024/11/25",
+		"previousVersion": "1.20.1",
+		"previousUpdated": "2024/06/13"
+	},
+	"jquery/latest": {
+		"package": "jquery",
+		"version": "3.7.1",
+		"description": "JavaScript library for DOM operations",
+		"url": "https://jquery.com",
+		"repo": "https://github.com/jquery/jquery.git",
+		"license": "MIT",
+		"files": [
+			"/jquery/latest/jquery.js",
+			"/jquery/latest/jquery.min.js",
+			"/jquery/latest/jquery.slim.js",
+			"/jquery/latest/jquery.slim.min.js"
+		],
+		"updated": "2023/10/31",
+		"core": [
+			"tp4",
+			"tp5"
+		],
+		"previousVersion": "3.6.4",
+		"previousUpdated": "2023/03/16"
+	},
+	"js-cookie/latest": {
+		"package": "js-cookie",
+		"version": "2.2.1",
+		"description": "A simple, lightweight JavaScript API for handling cookies",
+		"url": "https://github.com/js-cookie/js-cookie.git",
+		"repo": "https://github.com/js-cookie/js-cookie.git",
+		"license": "MIT",
+		"files": [
+			"/js-cookie/latest/js-cookie.js"
+		],
+		"updated": "2021/10/12"
+	},
+	"lazyloadxt/latest": {
+		"package": "lazyloadxt",
+		"version": "1.1.0",
+		"description": "Lazy Load XT is mobile-oriented, fast and extensible jQuery plugin for lazy loading of images, videos and other media with built-in support of jQueryMobile framework. It improves performance of website by loading visible media elements only, and elements below the fold are loaded after page scroll. The plugin has many options, supports callbacks and special lazy events, that allows to have different loading effects (e.g. fade in and spinner effects). Examples of plugin and its addons include ajax, background images, infinite scroll, horizontal scroll, iframe-based widgets (YouTube, Vimeo, Google Maps Engine Lite, Facebook recommend button, Google+ profile), html5 video, responsive images with retina support (srcset and picture polyfills), social widgets (embedded tweet, Twitter share button, Google Plus badge and share button, Facebook like and recommend buttons, Facebook post comments), load all images before print, etc. Tested in IE 6-11, Chrome 1-31, Firefox 1.5-27.0, Safari 3-7, Opera 10.6-18.0, iOS 5-7, Android 2.3-4.4, and WP8. Requires jQuery 1.7+, Zepto 1.0+, or DOMtastic 0.7.2+.",
+		"url": "http://ressio.github.io/lazy-load-xt",
+		"repo": "https://github.com/ressio/lazy-load-xt.git",
+		"license": "",
+		"files": [
+			"/lazyloadxt/latest/jquery.lazyloadxt.autoload.min.js",
+			"/lazyloadxt/latest/jquery.lazyloadxt.bg.min.js",
+			"/lazyloadxt/latest/jquery.lazyloadxt.bootstrap.min.js",
+			"/lazyloadxt/latest/jquery.lazyloadxt.extra.min.js",
+			"/lazyloadxt/latest/jquery.lazyloadxt.jquerymobile.min.js",
+			"/lazyloadxt/latest/jquery.lazyloadxt.min.js",
+			"/lazyloadxt/latest/jquery.lazyloadxt.print.min.js",
+			"/lazyloadxt/latest/jquery.lazyloadxt.script.min.js",
+			"/lazyloadxt/latest/jquery.lazyloadxt.srcset.min.js"
+		],
+		"updated": "2021/10/12"
+	},
+	"matchheight/latest": {
+		"package": "jquery-match-height",
+		"version": "0.7.2",
+		"description": "a responsive equal heights plugin for jQuery",
+		"url": "http://brm.io/jquery-match-height/",
+		"repo": "https://github.com/liabru/jquery-match-height.git",
+		"license": "MIT",
+		"files": [
+			"/matchheight/latest/jquery.matchHeight-min.js",
+			"/matchheight/latest/jquery.matchHeight.js"
+		],
+		"updated": "2021/10/12"
+	},
+	"moment/latest": {
+		"package": "moment",
+		"version": "2.30.1",
+		"description": "Parse, validate, manipulate, and display dates",
+		"url": "https://momentjs.com",
+		"repo": "https://github.com/moment/moment.git",
+		"license": "MIT",
+		"files": [
+			"/moment/latest/moment.js",
+			"/moment/latest/moment.min.js"
+		],
+		"updated": "2024/01/04",
+		"previousVersion": "2.29.4",
+		"previousUpdated": "2022/07/13"
+	},
+	"papaparse/latest": {
+		"package": "papaparse",
+		"version": "5.5.2",
+		"description": "Fast and powerful CSV parser for the browser that supports web workers and streaming large files. Converts CSV to JSON and JSON to CSV.",
+		"url": "https://www.papaparse.com/",
+		"repo": "https://github.com/mholt/PapaParse.git",
+		"license": "MIT",
+		"files": [
+			"/papaparse/latest/papaparse.js",
+			"/papaparse/latest/papaparse.min.js"
+		],
+		"updated": "2025/03/11",
+		"previousVersion": "5.4.1",
+		"previousUpdated": "2023/10/31"
+	},
+	"prism/latest": {
+		"package": "prismjs",
+		"version": "1.30.0",
+		"description": "Lightweight, robust, elegant syntax highlighting. A spin-off project from Dabblet.",
+		"url": "https://github.com/PrismJS/prism.git",
+		"repo": "https://github.com/PrismJS/prism.git",
+		"license": "MIT",
+		"files": [
+			"/prism/latest/prism.js",
+			"/prism/latest/prism.css",
+			"/prism/latest/prism.min.css",
+			"/prism/latest/prism.min.js",
+			"/prism/latest/prism.min.css"
+		],
+		"updated": "2025/03/11",
+		"previousVersion": "1.29.0",
+		"previousUpdated": "2022/10/14"
+	},
+	"qrcodejs/latest": {
+		"package": "qrcode",
+		"version": "1.5.4",
+		"description": "QRCode / 2d Barcode api with both server side and client side support using canvas",
+		"url": "http://github.com/soldair/node-qrcode",
+		"repo": "https://github.com/soldair/node-qrcode.git",
+		"license": "MIT",
+		"files": [],
+		"updated": "2024/11/25",
+		"previousVersion": "1.5.3",
+		"previousUpdated": "2023/10/31"
+	},
+	"require/latest": {
+		"package": "requirejs",
+		"version": "2.3.7",
+		"description": "Node adapter for RequireJS, for loading AMD modules. Includes RequireJS optimizer",
+		"url": "http://github.com/jrburke/r.js",
+		"repo": "https://github.com/jrburke/r.js.git",
+		"license": "MIT",
+		"files": [
+			"/require/latest/require.js",
+			"/require/latest/require.min.js"
+		],
+		"updated": "2024/09/27",
+		"previousVersion": "2.3.6",
+		"previousUpdated": "2021/10/12"
+	},
+	"slick/latest": {
+		"package": "slick-slider",
+		"version": "1.8.2",
+		"description": "NPM package for Ken Wheeler's Slick-Carousel",
+		"url": "https://github.com/solodev/slick-slider#readme",
+		"repo": "https://github.com/solodev/slick-slider.git",
+		"license": "ISC",
+		"files": [
+			"/slick/latest/slick.js",
+			"/slick/latest/slick.min.js",
+			"/slick/latest/slick-theme.css",
+			"/slick/latest/slick.css",
+			"/slick/latest/fonts/slick.eot",
+			"/slick/latest/fonts/slick.svg",
+			"/slick/latest/fonts/slick.ttf",
+			"/slick/latest/fonts/slick.woff"
+		],
+		"updated": "2021/10/12"
+	},
+	"spectrum/latest": {
+		"package": "spectrum-colorpicker",
+		"version": "1.8.1",
+		"description": "Spectrum: the no hassle jQuery colorpicker",
+		"url": "http://bgrins.github.com/spectrum",
+		"repo": "https://bgrins.github.com/spectrum",
+		"license": "MIT",
+		"files": [
+			"/spectrum/latest/spectrum.min.css",
+			"/spectrum/latest/spectrum.min.js"
+		],
+		"updated": "2021/10/12"
+	},
+	"typeahead/latest": {
+		"package": "typeahead.js",
+		"version": "0.11.1",
+		"description": "fast and fully-featured autocomplete library",
+		"url": "http://twitter.github.com/typeahead.js",
+		"repo": "https://github.com/twitter/typeahead.js.git",
+		"license": "",
+		"files": [
+			"/typeahead/latest/bloodhound.js",
+			"/typeahead/latest/bloodhound.min.js",
+			"/typeahead/latest/typeahead.bundle.js",
+			"/typeahead/latest/typeahead.bundle.min.js",
+			"/typeahead/latest/typeahead.jquery.js",
+			"/typeahead/latest/typeahead.jquery.min.js"
+		],
+		"updated": "2021/10/12"
+	},
+	"underscore/latest": {
+		"package": "underscore",
+		"version": "1.13.7",
+		"description": "JavaScript's functional programming helper library.",
+		"url": "https://underscorejs.org",
+		"repo": "https://github.com/jashkenas/underscore.git",
+		"license": "MIT",
+		"files": [
+			"/underscore/latest/underscore.js",
+			"/underscore/latest/underscore-min.js",
+			"/underscore/latest/underscore-min.js.map"
+		],
+		"updated": "2024/11/25",
+		"previousVersion": "1.13.6",
+		"previousUpdated": "2022/10/14"
+	}
+}

@@ -1,0 +1,156 @@
+﻿@using SHI.UI.Data;
+@using SHI.UI.Helper;
+@using SHI.UI.Services.Base;
+@inject IToastService toastService
+@inject IClient httpClient
+@inject IConfiguration Configuration
+@inject IJSRuntime JSRuntime
+
+<style>
+    .modal-body {
+        height: auto !important;
+    }
+</style>
+
+<div class="modal fade" id="@ModalId" tabindex="-1" aria-labelledby="duplicateModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="duplicateModalLabel">Duplicate Assessment</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p>Are you sure you want to duplicate @IndexName?</p>
+                <p>Please Note: You can change the name of the duplicated assessment below, but will not be able to change the name after this action is complete.</p>
+
+                @if (!isValidInput)
+                {
+                    <div class="alert alert-warning">
+                        Name can only contain letters, numbers, spaces, and parentheses.
+                    </div>
+                }
+
+                <div class="mb-3">
+                    <input type="text" class="form-control @(isValidInput ? "" : "is-invalid")"
+                           value="@NewName"
+                           @oninput="OnInputChange"
+                           @onblur="ValidateInput" />
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">No, cancel</button>
+                <button type="button" class="btn btn-primary" data-bs-dismiss="modal" @onclick="DuplicateSHI" disabled="@(!isValidInput)">Yes, duplicate</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    [Parameter]
+    public string ModalId { get; set; } = string.Empty;
+
+    [Parameter]
+    public EventCallback CloseDialogBoxEventCB { get; set; }
+
+    protected string message = string.Empty;
+    protected int TeamIndexId { get; set; }
+    protected string IndexName { get; set; } = string.Empty;
+    protected string NewName { get; set; } = string.Empty;
+    protected bool isValidInput = true;
+
+    // allow only letters, numbers, spaces, and parentheses
+    private static readonly System.Text.RegularExpressions.Regex ValidNamePattern =
+    new System.Text.RegularExpressions.Regex(@"^[a-zA-Z0-9\s()\-]+$");
+    // new System.Text.RegularExpressions.Regex(@"^[a-zA-Z0-9\s()]+$");
+
+    private void ValidateInput()
+    {
+        // if empty
+        if (string.IsNullOrWhiteSpace(NewName))
+        {
+            NewName = $"{IndexName} (Copy)";
+            isValidInput = true;
+            return;
+        }
+
+        // Validate input
+        isValidInput = ValidNamePattern.IsMatch(NewName);
+    }
+
+    // Event handler for input change to provide real-time validation
+    private void OnInputChange(ChangeEventArgs e)
+    {
+        NewName = e.Value?.ToString() ?? string.Empty;
+
+        // Clear validation errors if the field is empty
+        if (string.IsNullOrWhiteSpace(NewName))
+        {
+            isValidInput = true;
+            return;
+        }
+
+        // Check validation as user types
+        isValidInput = ValidNamePattern.IsMatch(NewName);
+        StateHasChanged();
+    }
+
+    public void ShowDuplicateModal(int teamIndexId, string indexName)
+    {
+        TeamIndexId = teamIndexId;
+        IndexName = indexName;
+        NewName = $"{indexName} (Copy)";
+        isValidInput = true; // reset the input validation state
+        StateHasChanged();
+
+        // show modal with JS
+        JSRuntime.InvokeVoidAsync("showModal", ModalId);
+    }
+
+    private async Task DuplicateSHI()
+    {
+        // Validate input one final time
+        ValidateInput();
+
+        // stop if invalid
+        if (!isValidInput)
+        {
+            return;
+        }
+
+        try
+        {
+            // If the name is empty, default to original name with (Copy)
+            if (string.IsNullOrWhiteSpace(NewName))
+            {
+                NewName = $"{IndexName} (Copy)";
+            }
+
+            await httpClient.CloneTeamIndexAsync(TeamIndexId, NewName);
+
+            // close modal cb
+            StateHasChanged();
+            await CloseDialogBoxEventCB.InvokeAsync();
+            toastService.ShowSuccess(string.Format("{0} was successfully duplicated", NewName));
+        }
+        catch (ApiException apiEx)
+        {
+            if (apiEx.StatusCode >= 200 && apiEx.StatusCode <= 299)
+            {
+                toastService.ShowError(string.Format("Oops! Something went wrong, please refresh and try again {0}", apiEx));
+            }
+            else
+            {
+                toastService.ShowError(string.Format("Oops! Something went wrong, please refresh and try again"));
+                ErrorLogger errorLogger = new ErrorLogger(Configuration);
+                errorLogger.LogError(apiEx);
+            }
+        }
+        catch (Exception ex)
+        {
+            string? strEnvironment = Environment.GetEnvironmentVariable("ASPNETCORE_ENVIRONMENT");
+            ErrorLogger errorLogger = new ErrorLogger(Configuration);
+            errorLogger.LogError(ex);
+            toastService.ShowError("Oops! Something went wrong, please refresh and try again");
+        }
+    }
+}

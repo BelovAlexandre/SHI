@@ -1,0 +1,37 @@
+﻿@code {
+    private string cssClass = "d-none";  // Default to hidden
+
+    [Parameter]
+    public bool IsVisible
+    {
+        get => cssClass == "d-block";
+        set => cssClass = value ? "d-block" : "d-none";
+    }
+    [Parameter]
+    public string loaderMsg
+    {
+        get;
+        set;
+    }
+}
+
+<style>
+    .loadingModal {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 10001; /* Higher than the backdrop */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #ffffffd6; /* White background */
+        border-radius: 8px; /* Rounded corners */
+        padding: 16px; /* Some padding */
+    }
+</style>
+
+<div class="loadingModal @cssClass">
+    <div class="spinner-border text-primary mr-3" role="status"></div>
+    <span>@loaderMsg</span>
+</div>

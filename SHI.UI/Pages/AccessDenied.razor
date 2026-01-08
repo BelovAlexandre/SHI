@@ -1,0 +1,28 @@
+﻿@page "/AccessDenied"
+@layout NoTopNavLayout
+
+<PageTitle>@title</PageTitle>
+
+<div class="position-relative">
+    <div class="align-items-center justify-content-center row mb-5 position-fixed noAccessWrapper z-10">
+        <div class="card shadow col-3">
+            <div class="card-body text-center px-3 border">
+                <div class="my-3">
+                    <span class="cdc-icon-alert_06 fill-pink-p x48"></span>
+                    <span class="sr-only">hazard,warning,Alerts &amp; Information Symbols</span>
+                </div>
+                <h2 class="card-title mb-3">Login Required</h2>
+                <p class="card-text">
+                    Please log in to access this assesment. If you are not part
+                    of this team, please request to join the team to access the assessment.
+                </p>
+                <a href="default/login" class="btn btn-primary mb-3 mt-2 text-decoration-none">Log In</a>
+                <a href="default/joinexisting" class="d-block my-3">Request to Join Existing Team</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    protected string title = "DASH SHI | Access Denied | CDC";
+}

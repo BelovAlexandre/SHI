@@ -1,0 +1,47 @@
+﻿@using Blazored.Toast.Configuration;
+@inherits LayoutComponentBase
+@using static Microsoft.AspNetCore.Components.Web.RenderMode
+
+@*style toast without component scope*@
+
+<style>
+    .cdc-icon-thumbs-up::before {
+        color: #16a34a !important;
+        font-size: 65px;
+    }
+
+    .cdc-icon-thumbs-down::before {
+        color: #dc2626 !important;
+        font-size: 65px;
+    }
+
+    .blazored-toast-heading {
+        margin-top: 8px;
+    }
+</style>
+<RadzenComponents @rendermode="InteractiveAuto" />
+<RadzenDialog />
+
+<PageTitle>SHI</PageTitle>
+<BlazoredToasts SuccessIcon="x32 fill-p cdc-icon-thumbs-up" ErrorIcon="x32 fill-p cdc-icon-thumbs-down" IconType="IconType.FontAwesome" Timeout="5" RemoveToastsOnNavigation="true" />
+<UserProfile isLoggedIn="true" />
+<div class="container body-wrapper bg-white">
+    <div>
+        @*template main content*@
+        <div class="row" id="content">
+            <div class="col">
+                @Body
+                <hr class="row" />
+                <div class="row">
+                    <p class="ps-0">
+                        Content source:
+                        <a href="https://www.cdc.gov/chronicdisease/index.htm" target="_blank"> National Center for Chronic Disease Prevention and Health Promotion, </a>
+                        <a href="https://www.cdc.gov/populationhealth/index.html" target="_blank">Division of Population Health, </a>
+                        <a href="https://www.cdc.gov/nccdphp/divisions-offices/about-the-division-of-adolescent-and-school-health.html" target="_blank">School Health Branch</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+        @*end template main content*@
+    </div>
+</div>

@@ -1,0 +1,50 @@
+﻿@inject NavigationManager navManager
+@inject IToastService toastService
+@inject IClient httpClient
+@using SHI.UI.Pages;
+@using SHI.UI.Services.Base;
+@inject IJSRuntime JSRuntime
+
+
+<style>
+    .modal-body {
+        height: 160px;
+    }
+</style>
+
+
+@if (string.IsNullOrEmpty(message) == false)
+{
+    <div class="alert alert-danger">
+        @((MarkupString)message)
+    </div>
+}
+
+@if (ShowModal)
+{
+    <div class="modal fade show d-block" tabindex="-1" role="dialog" aria-labelledby="titleLabel">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <p class="modal-title h5" id="titleLabel">SHI Delete @typeOfModule</p>
+                    <button type="button" class="bg-transparent close" @onclick="@CloseStrengthWeaknessDeleteModal" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    @((MarkupString)@messageAreYouSure)
+                </div>
+                <div class="modal-footer bt-0 m-auto">
+                    <button type="submit" class="btn btn-primary mr-3 text-decoration-none" @onclick="HandleDelete">Yes</button>
+                    <button class="btn btn-outline-primary" @onclick="@CloseStrengthWeaknessDeleteModal">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal-backdrop fade show"></div>
+}
+
+@code {
+    [Parameter] public string? messageAreYouSure { get; set; }
+    [Parameter] public EventCallback<bool> CloseDialogBoxEventCB { get; set; }
+}

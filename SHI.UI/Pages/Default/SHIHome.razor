@@ -1,0 +1,157 @@
+﻿@page "/default/SHIHome"
+
+@using SHI.UI.Services.Base;
+@using AutoMapper;
+@inject IClient httpClient
+@inject IMapper mapper
+@inject AuthenticationStateProvider AuthenticationStateProvider
+@inject NavigationManager navManager
+@inject IConfiguration Configuration
+@inject IHttpContextAccessor httpContextAccessor
+@inject Blazored.SessionStorage.ISessionStorageService sessionStorage
+@inject SHI.UI.Services.MetricsService  MetricsService
+
+@inject Blazored.LocalStorage.ILocalStorageService localStorage
+@* @inject Blazored.SessionStorage.ISessionStorageService sessionStorage *@
+
+<PageTitle>@title</PageTitle>
+
+@if (string.IsNullOrEmpty(message) == false)
+{
+    <div class="alert alert-danger">
+        @((MarkupString)message)
+    </div>
+}
+
+
+
+
+<div class="row">
+    <h2>Welcome to the School Health Index (SHI)</h2>
+    <h3 class="mb-0 mt-2">
+        Your School's SHI: @IndexName
+    </h3>
+    <div class="col-8">
+
+        <div hidden="@hideHeader" style="background-color:lightgrey">
+            <span class="cdc-icon-alert_02 fill-amber-p fill-p x32"></span> "You are currently using an old version of the SHI. If you would like to access the latest modules and questions you will need to create a new SHI. Your old SHI will be archived for future reference."
+        </div>
+
+        <p>
+            <div hidden="@hideEditionData" class="card-footer bt-0 pt-6 bg-white ps-0 pe-0 text-left">
+                <span class="mr-4">SHI Edition: @strEditionData</span>   <span class="mr-4">Created: @dateCreated</span>   <span>Last Activity: @lastActivity</span>
+            </div>
+
+            The SHI is structured around CDC's ten-component
+            <a href="https://www.cdc.gov/whole-school-community-child/about/index.html" target="_blank">Whole School, Whole Community, Whole Child (WSCC) model.</a> The discussion questions are displayed across eleven
+            modules according to the health topics you selected when creating your SHI. The modules correspond to the ten components of WSCC.
+        </p>
+        <div class="mb-3">
+            <div class="card-body ps-0" hidden="@hideResumeButton">
+                <NavLink class="btn btn-primary" href="@linkToLastSave">
+                    <span class="oi" aria-hidden="true"></span> Resume from last save
+                </NavLink>
+            </div>
+        </div>
+        <div class="card mb-3">
+            <div class="card-header h4 bg-primary mb-0">Update Your Current SHI</div>
+            <div class="card-body px-3 border rounded-bottom">
+                <p class="bb-1 bb-gray-l1">
+                    Step 1.  <a href="/Modules/Modules/@teamIndexId" class="font-weight-bold">Modules/Questions</a><br />
+                    This step allows you to access the discussion questions for
+                    each module, read your module scorecard, identify your strengths and
+                    weaknesses for each module, read the summary information for each module, or
+                    access a PDF file containing related resources for that module.
+                </p>
+                <p class="bb-1 bb-gray-l1">
+                    Step 2.  <a href="/Overall/Overall/@teamIndexId" class="font-weight-bold">Overall Scorecard</a><br />
+                    This step displays your overall scores in a scorecard format. As you complete each of the eight self-assessment modules, your scores will be automatically calculated and transferred here.
+                </p>
+                <p class="bb-1 bb-gray-l">
+                    Step 3.  <a href="/Plan/Plan/@teamIndexId" class="font-weight-bold">Improvement Plan</a><br />
+                    This section allows the team to review summary results, reflect on strengths, identify areas that need improvement, and plan for making those improvements.
+                </p>
+            </div>
+        </div>
+    </div>
+    <div class="col-4">
+        <div class="card mb-3">
+            <div class="card-header h4">My SHI Options</div>
+            <div class="card-body px-3 border">
+                <ul>
+                    <li>
+                        <a class="hover-underline" href="/SHIOptions/NewSHI">Create a New SHI</a>
+                    </li>
+                    <li>
+                        <a class="hover-underline" href="/SHIOptions/SHIHistory">Manage Assessments</a>
+                    </li>
+                    <li>
+                        <a class="hover-underline" href="/default/EditTeam">Edit Team Information</a>
+                    </li>
+                    <li>
+                        <a class="hover-underline" href="/SHIOptions/SHIProfile">Edit Your School's SHI Profile</a>
+                    </li>
+                    <li>
+                        <a class="hover-underline" href="/default/EmailRN">Email Reference Number</a>
+                    </li>
+                    <li>
+                        <a class="hover-underline" href="/default/ResetRN">Reset Reference Number</a>
+                    </li>
+                    <li>
+                        <a class="hover-underline" @onclick="ExportToExcel" href="/default/SHIHome">Export All Modules</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        @*Remove as of 4/18/2025*@
+        @*<div class="card mb-3">
+            <div class="card-header h4"><a href="https://www.cdc.gov/healthyschools/wscc/" target="_blank">Whole School, Whole Community, Whole Child (WSCC)</a></div>
+            <div class="card-body ">
+                <ul>
+                    <li class="margins">Health Education</li>
+                    <li class="margins">Nutrition Environment and Services</li>
+                    <li class="margins">Employee Wellness</li>
+                    <li class="margins">Social and Emotional School Climate</li>
+                    <li class="margins">Physical Environment</li>
+                    <li class="margins">Health Services</li>
+                    <li class="margins">Counseling, Psychological, and Social Services</li>
+                    <li class="margins">Community Involvement</li>
+                    <li class="margins">Family Engagement</li>
+                    <li class="margins">Physical Education and Physical Activity</li>
+                </ul>
+            </div>
+        </div>*@
+    </div>
+</div>
+
+@code {
+
+    [Parameter]
+    public string TeamId { get; set; }
+    [Parameter]
+    public int teamIndexId { get; set; }
+    [Parameter]
+    public string IndexName { get; set; }
+    [Parameter]
+    public string lastActivity { get; set; }
+    [Parameter]
+    public string dateCreated { get; set; }
+    [Parameter]
+    public string strEditionData { get; set; }
+    [Parameter]
+    public bool hideHeader { get; set; } = true;
+    [Parameter]
+    public bool hideResumeButton { get; set; }
+
+    [Parameter]
+    public bool hideEditionData { get; set; }
+    [Parameter] public bool IsReadOnly { get; set; } = false;
+    [Parameter]
+    public string LastQuestionNav { get; set; }
+
+    [Parameter] public bool hideBanner { get; set; } = false;
+
+
+
+
+}

@@ -1,0 +1,57 @@
+﻿@inject NavigationManager navManager
+@inject IToastService toastService
+@inject IClient httpClient
+@inject IConfiguration Configuration
+@using SHI.UI.Pages;
+@using SHI.UI.Services.Base;
+@using SHI.UI.Data;
+
+<PageTitle>@title</PageTitle>
+
+
+
+@if (ShowModal)
+{
+        <div class="modal fade show d-block" tabindex="-1" role="dialog" aria-labelledby="titleLabel">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <p class="modal-title h5" id="titleLabel">Add Health Topics</p>
+                    <button type="button" class="bg-transparent close" @onclick="@CloseAddHTModal" data-dismiss="modal" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body">
+                        <div class="alert alert-table-danger">
+                            <p>@message</p>
+                        </div>
+                    @if (topicViewModels != null && topicViewModels.Any())
+                    {
+                        @foreach (HealthTopicViewModel item in topicViewModels)
+                        {
+                            <div class="">
+                                <input type="checkbox" id="@item.HealthTopicId" @bind-value="item.IsCheceked" />
+                                <label for="@item.HealthTopic">
+                                    @item.HealthTopic <img src=@item.HealthTopicImagePatch />
+                                </label>
+                            </div>
+                        }
+                    }
+                </div>
+                    <div class="modal-footer bt-0 m-auto">
+                    <button type="submit" class="btn btn-primary mr-3 text-decoration-none" @onclick="HandleAddHT">Update</button>
+                    <a class="btn btn-outline-primary" @onclick="@CloseAddHTModal">Cancel</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="modal-backdrop fade show"></div>
+}
+
+
+
+
+@code {
+    [Parameter] public EventCallback<bool> CloseDialogBoxEventCB { get; set; }
+
+}

@@ -1,0 +1,273 @@
+﻿@using SHI.UI.Services.Base
+@using Microsoft.Extensions.Configuration
+@using Microsoft.AspNetCore.Components.Forms
+@inject IConfiguration Configuration
+@inject IToastService toastService
+@inject IClient httpClient
+@inject IJSRuntime JSRuntime
+
+<style>
+    .contactsupport-modal {
+        height: 400px !important;
+    }
+</style>
+
+@if (ShowModal)
+{
+    <EditForm Model="contactUs" OnValidSubmit="HandleContactSupport">
+        <div class="modal fade show d-block test" tabindex="-1" role="dialog" aria-labelledby="titleLabel" id="@modalId">
+            <div class="modal-dialog" role="document">
+                <div class="modal-content">
+                    <div class="modal-header">
+                        <p class="modal-title h5" id="titleLabel">Contact Us</p>
+                        <button type="button" class="btn-close" @onclick="@CloseContactUs" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body contactsupport-modal overflow-auto">
+                        @if (string.IsNullOrEmpty(message) == false)
+                        {
+                            <div class="alert alert-danger">
+                                <p>@message</p>
+                            </div>
+                        }
+                        <DataAnnotationsValidator />
+                        <div class="mb-3">
+                            <label for="Name" class="form-label">Name</label>
+                            <TextInput id="Name" class="form-control" @bind-Value="contactUs.Name" required aria-required="true" />
+                            <ValidationMessage For="@(() => contactUs.Name)" />
+                        </div>
+                        @if (subjects != null)
+                        {
+                            <div class="mb-3">
+                                <label for="ddlSubjects" id="lblSubject" class="form-label">Subject</label>
+                                <InputSelect id=ddlSubjects class="form-select" @bind-Value="contactUs.SubjectName" required aria-required="true" aria-labelledby="lblSubject">
+                                    <option value="0">Select One</option>
+                                    @foreach (var subject in subjects)
+                                    {
+                                        <option value="@subject.SubjectText"> @subject.SubjectText </option>
+                                    }
+                                </InputSelect>
+                                <ValidationMessage For="@(() => contactUs.SubjectName)" />
+                            </div>
+                        }
+                        @if (orgTypes != null)
+                        {
+                            <div class="mb-3">
+                                <label for="ddlOrgType" class="form-label">Organization</label>
+                                <InputSelect id=ddlOrgType class="form-select" @bind-Value="contactUs.OrganizationTypeName" required aria-required="true">
+                                    <option value="0">Select One</option>
+                                    @foreach (var orgType in orgTypes)
+                                    {
+                                        <option value="@orgType.OrganizationName"> @orgType.OrganizationName </option>
+                                    }
+                                </InputSelect>
+                                <ValidationMessage For="@(() => contactUs.OrganizationTypeName)" />
+                            </div>
+                        }
+                        <div class="mb-3">
+                            <label for="emailTo" class="form-label">Email</label>
+                            <InputText id="emailTo" class="form-control" @bind-Value="contactUs.EmailAddress" required aria-required="true" />
+                            <ValidationMessage For="@(() => contactUs.EmailAddress)" />
+                        </div>
+                        <div class="mb-3">
+                            <label for="phone" class="form-label">Telephone: (optional)</label>
+                            <input type="tel"
+                                   id="phone"
+                                   class="form-control"
+                                   @bind-value="formattedPhone"
+                                   @bind-value:event="oninput"
+                                   aria-labelledby="phone-label"
+                                   aria-describedby="phone-help"
+                                   autocomplete="tel"
+                                   placeholder="(123) 456-7890 or +1 234 567 8901"
+                                   maxlength="20" />
+                            <ValidationMessage For="@(() => contactUs.Telephone)" />
+                        </div>
+                        <div class="mb-3">
+                            <label for="refNumber" class="form-label">Reference Number: (optional)</label>
+                            <TextInput id="refNumber" class="form-control" @bind-Value="contactUs.ReferNumber" aria-required="false" />
+                        </div>
+                        <div class="mb-3">
+                            <label for="comments" class="form-label">Comments</label>
+                            <TextAreaInput id="comments" @bind-Value="contactUs.Comments" class="form-control" rows="3" style="resize: none;" required aria-required="true" />
+                            <ValidationMessage For="@(() => contactUs.Comments)" />
+                        </div>
+                    </div>
+                    <div class="modal-footer border-top-0 justify-content-center">
+                        <button type="submit"
+                                disabled="@(String.IsNullOrEmpty(contactUs.Name) ||
+                   String.IsNullOrEmpty(contactUs.OrganizationTypeName) ||
+                   contactUs.OrganizationTypeName == "0" ||
+                   contactUs.SubjectName == "0" ||
+                   String.IsNullOrEmpty(contactUs.EmailAddress) ||
+                   !IsValidEmail(contactUs.EmailAddress) ||
+                   String.IsNullOrEmpty(contactUs.Comments))"
+                                class="btn btn-primary"
+                                @onclick="@HandleContactSupport">
+                            Send
+                        </button>
+                        <button class="btn btn-outline-primary" @onclick="@CloseContactUs">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </EditForm>
+    <div class="modal-backdrop fade show"></div>
+}
+
+@code {
+    //Telephone Fomatting, US/International
+    private string phoneError = string.Empty;
+    private string _formattedPhone = string.Empty;
+
+    private string formattedPhone
+    {
+        get => _formattedPhone;
+        set
+        {
+            _formattedPhone = value;
+            ProcessPhoneInput(value);
+        }
+    }
+
+    protected override void OnInitialized()
+    {
+        // get formatted display from the data model
+        if (!string.IsNullOrEmpty(contactUs.Telephone))
+        {
+            _formattedPhone = FormatPhoneNumber(contactUs.Telephone);
+        }
+        base.OnInitialized();
+    }
+
+    private void ProcessPhoneInput(string value)
+    {
+        // Extract only digits and potential leading + sign
+        string digitsOnly = value.StartsWith("+")
+            ? "+" + string.Concat(value.Skip(1).Where(char.IsDigit))
+            : string.Concat(value.Where(char.IsDigit));
+
+        // Apply validation rules
+        if (digitsOnly.Length > 0 && !digitsOnly.StartsWith("+") && digitsOnly.Length < 10)
+        {
+            phoneError = "US phone numbers must contain at least 10 digits";
+        }
+        else if (digitsOnly.StartsWith("+") && digitsOnly.Length < 11)
+        {
+            phoneError = "International numbers must include country code and at least 10 digits";
+        }
+        else if (digitsOnly.Length > 15)
+        {
+            // Truncate to 15 digits (or 16 characters if it has a plus sign)
+            digitsOnly = digitsOnly.StartsWith("+")
+                ? "+" + digitsOnly.Substring(1, Math.Min(digitsOnly.Length - 1, 15))
+                : digitsOnly.Substring(0, 15);
+            phoneError = string.Empty;
+        }
+        else
+        {
+            phoneError = string.Empty;
+        }
+
+        // Set the raw value in the model
+        contactUs.Telephone = digitsOnly;
+
+        // Format the display value
+        string formatted = FormatPhoneNumber(digitsOnly);
+
+        // avoid infinite loop, update if something actually change
+        if (formatted != value)
+        {
+            _formattedPhone = formatted;
+        }
+    }
+
+    private string FormatPhoneNumber(string phoneNumber)
+    {
+        if (string.IsNullOrEmpty(phoneNumber))
+            return string.Empty;
+
+        // For international format
+        if (phoneNumber.StartsWith("+"))
+        {
+            // Format international number
+            if (phoneNumber.Length >= 4)
+            {
+                // Assume first 1-3 digits after + are country code
+                int countryCodeLength = Math.Min(3, phoneNumber.Length - 1);
+                string countryCode = phoneNumber.Substring(0, countryCodeLength + 1); // +xx
+                string restOfNumber = phoneNumber.Substring(countryCodeLength + 1);
+
+                // Add spaces every 3 digits
+                string formatted = countryCode;
+                for (int i = 0; i < restOfNumber.Length; i += 3)
+                {
+                    formatted += " " + restOfNumber.Substring(i, Math.Min(3, restOfNumber.Length - i));
+                }
+                return formatted.Trim();
+            }
+            return phoneNumber;
+        }
+
+        // US format (10 digits)
+        if (phoneNumber.Length == 10)
+        {
+            return $"({phoneNumber.Substring(0, 3)}) {phoneNumber.Substring(3, 3)}-{phoneNumber.Substring(6)}";
+        }
+
+        // US format (11 digits)
+        if (phoneNumber.Length == 11 && phoneNumber.StartsWith("1"))
+        {
+            return $"1 ({phoneNumber.Substring(1, 3)}) {phoneNumber.Substring(4, 3)}-{phoneNumber.Substring(7)}";
+        }
+
+        // partial US numbers
+        if (phoneNumber.Length < 10)
+        {
+            if (phoneNumber.Length <= 3)
+            {
+                return phoneNumber.Length == 0 ? string.Empty : $"({phoneNumber}";
+            }
+            else if (phoneNumber.Length <= 6)
+            {
+                return $"({phoneNumber.Substring(0, 3)}) {phoneNumber.Substring(3)}";
+            }
+            else
+            {
+                return $"({phoneNumber.Substring(0, 3)}) {phoneNumber.Substring(3, 3)}-{phoneNumber.Substring(6)}";
+            }
+        }
+
+        // For other formats, just return as is
+        return phoneNumber;
+
+    }
+
+    private bool IsValidEmail(string email)
+    {
+        if (string.IsNullOrEmpty(email)) return false;
+
+        try
+        {
+            var addr = new System.Net.Mail.MailAddress(email);
+            // Additional check for proper domain format
+            var parts = email.Split('@');
+            if (parts.Length != 2) return false;
+
+            // Check if domain has at least one dot and proper TLD
+            var domain = parts[1];
+            if (!domain.Contains(".") || domain.EndsWith(".") || domain.StartsWith("."))
+                return false;
+
+            // Check for minimum TLD length (at least 2 characters after the last dot)
+            var lastDotIndex = domain.LastIndexOf('.');
+            if (lastDotIndex == -1 || domain.Length - lastDotIndex < 3) // dot + at least 2 chars
+                return false;
+
+            return addr.Address == email;
+        }
+        catch
+        {
+            return false;
+        }
+    }
+}

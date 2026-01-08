@@ -1,0 +1,156 @@
+﻿@using SHI.UI.Services.Base;
+@using SHI.UI.Data;
+
+@code {
+    [Parameter] public string ActionhHeader { get; set; }
+    [Parameter] public string ActionName { get; set; }
+    [Parameter] public ActionsViewModel? editAction { get; set; }
+    [Parameter] public ActionsLookups? actionsLookups { get; set; }
+    [Parameter] public EventCallback CancelActionEditMode { get; set; }
+    [Parameter] public EventCallback<ActionsViewModel> SaveAction { get; set; }
+    [Parameter] public int totalPoints { get; set; }
+}
+
+<div class="">
+    <div class="h5 font-weight-bold card-header bg-primary">@ActionhHeader <span class="font-weight-bold">@ActionName</span></div>
+    <div class="card-body px-3 text-bg-light border">
+        <div class="mt-1 form-inline">
+            <span class="font-weight-bold mr-2">Is <em>@ActionName</em> a top priority?</span>
+            <div class="col ml-0 row">
+                <!-- Radio buttons with Bootstrap 4 styling -->
+                <div class="form-check form-check-inline ms-2">
+                    <input id="priorityYes" class="form-check-input" type="radio" name="priorityOptions" value="true" @onchange="(() => editAction.Priority = true)" checked="@(editAction.Priority)">
+                    <label class="form-check-label" for="priorityYes">Yes</label>
+                </div>
+                <div class="form-check form-check-inline ms-2">
+                    <input id="priorityNo" class="form-check-input" type="radio" name="priorityOptions" value="false" @onchange="(() => editAction.Priority = false)" checked="@(editAction.Priority == false)">
+                    <label class="form-check-label" for="priorityNo">No</label>
+                </div>
+            </div>
+        </div>
+        @if (editAction.Weaknesses != null && editAction.Weaknesses.Any())
+        {
+            <div class="mt-1">
+                <span class="font-weight-bold">
+                    Select weaknesses when applicable:
+                </span>
+                <div class="mt-2">
+                    @foreach (var weakness in editAction.Weaknesses)
+                    {
+                        if (weakness.WeaknessNo != 0)
+                        {
+                            <label for="@weakness.Weakness">
+                                <input type="checkbox" id="@editAction.ActionNo" checked="@weakness.IsSelected" @bind-value="weakness.IsSelected" />
+
+                                &nbsp; @weakness.WeaknessNo) @weakness.Weakness
+                            </label>
+
+                            <br />
+                        }
+                    }
+                </div>
+            </div>
+        }
+
+        <div class="row col-12 ps-0 mt-4">
+            <div class="col-7">
+                <div class="font-weight-bold"><label for="actionText">Recommended action (Required)</label></div>
+                <div class="mt-2">
+                    <div class="form-group">
+                        <textarea id="actionText"
+                                    @oninput="UpdateActionText"
+                                  @bind="editAction.ActionText"
+                                  class="form-control"
+                                  rows="11"
+                                  style="resize: none;"
+                                  required
+                                  aria-required="true"></textarea>
+                        @*  <ValidationMessage For="@(() => editAction.ActionText)" />*@
+                    </div>
+                </div>
+            </div>
+            <div class="col-5 pl-4 pe-0">
+                <div class="font-weight-bold">Select the rankings which best describe the action</div>
+                <div class="row">
+                    @if (actionsLookups != null)
+                    {
+                        <span class="col-3 my-2 "><label for="ddlImportance">Importance</label></span>
+
+                        <span class="col-9 my-2">
+                            <InputSelect id="ddlImportance" class="form-control show-arrow" @bind-Value="editAction.Importance">
+                                @foreach (var importance in actionsLookups.Importancies)
+                                {
+                                    <option value="@importance.ImportanceId"> @importance.ImportanceText </option>
+                                }
+                            </InputSelect>
+                        </span>
+
+                        <span class="col-3 mb-2"><label for="ddlCost">Cost</label></span>
+                        <span class="col-9 mb-2">
+                            <InputSelect id="ddlCost" class="form-control show-arrow" @bind-Value="editAction.Cost">
+                                @foreach (var cost in actionsLookups.Costs)
+                                {
+                                    <option value="@cost.CostId"> @cost.CostText</option>
+                                }
+                            </InputSelect>
+                        </span>
+
+                        <span class="col-3 mb-2"><label for="ddlTime">Time</label></span>
+                        <span class="col-9 mb-2">
+                            <InputSelect id="ddlTime" class="form-control show-arrow" @bind-Value="editAction.Time">
+                                @foreach (var time in actionsLookups.Times)
+                                {
+                                    <option value="@time.TimeId"> @time.TimeText</option>
+                                }
+                            </InputSelect>
+                        </span>
+                        <span class="col-3 mb-2"><label for="ddlCommitment">Commitment</label></span>
+                        <span class="col-9 mb-2">
+                            <InputSelect id="ddlCommitment" class="form-control show-arrow" @bind-Value="editAction.Committment">
+                                @foreach (var commitment in actionsLookups.Committments)
+                                {
+                                    <option value="@commitment.CommitmentId"> @commitment.CommitmentText</option>
+                                }
+                            </InputSelect>
+                        </span>
+                        <span class="col-3 mb-2"><label for="ddlFeasbility">Feasbility</label></span>
+                        <span class="col-9 mb-2">
+                            <InputSelect id="ddlFeasbility" class="form-control show-arrow" @bind-Value="editAction.Feasibility">
+                                @foreach (var feasibility in actionsLookups.Feasibilities)
+                                {
+                                    <option value="@feasibility.FeasibilityId"> @feasibility.FeasibilityText </option>
+                                }
+                            </InputSelect>
+                        </span>
+                        <span class="d-flex font-weight-bold justify-content-end my-5"><span class="mr-5">Total Points:</span> @editAction.Total/@totalPoints</span>
+                    }
+                <div class="d-flex font-weight-bold justify-content-end">
+                    <a href="#" class="btn btn-outline-primary col-3 mr-3 underline-on-hover"
+                       @onclick:preventDefault
+                       @onclick="() => CancelActionEditMode.InvokeAsync(null)">Cancel</a>
+                    @if (string.IsNullOrWhiteSpace(editAction.ActionText))
+                    {
+                        <span class="btn disabled col-3">Save</span>
+                    }
+                    else
+                    {
+                        <a href="#" class="btn btn-primary col-3 underline-on-hover"
+                           @onclick:preventDefault
+                           @onclick="() => SaveAction.InvokeAsync(editAction)">Save</a>
+                    }
+                </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private void UpdateActionText(ChangeEventArgs e)
+    {
+        if (editAction != null)
+        {
+            editAction.ActionText = e.Value?.ToString();
+        }
+    }
+}

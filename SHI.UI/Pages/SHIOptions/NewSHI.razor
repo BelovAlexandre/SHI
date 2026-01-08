@@ -1,0 +1,215 @@
+﻿@page "/SHIOptions/NewSHI"
+@using SHI.UI.Services.Base;
+@using SHI.UI.Data;
+@inject IClient httpClient
+@inject AuthenticationStateProvider AuthenticationStateProvider
+@inject NavigationManager navManager
+@inject IConfiguration Configuration
+@inject IHttpContextAccessor httpContextAccessor
+@inject SHI.UI.Services.MetricsService  MetricsService
+@inject IJSRuntime JSRuntime
+
+<PageTitle>@title</PageTitle>
+<div class="col-11">
+    <div class="card card-multi mb-3">
+        <div class="card-header h4 bg-primary mb-0 text-white">Create a New SHI</div>
+        <div class="card-body p-0 border rounded-bottom">
+            <div class="bg-light p-3">
+                <div class="form-group d-flex align-items-center mb-2">
+                    <span class="col-2 fw-bold">Team Information:</span>
+                    <a href="/default/EditTeam" class="text-decoration-underline ps-0" style="color:#075290;">Edit</a>
+                </div>
+                <div class="form-group d-flex align-items-center mb-2">
+                    <span class="col-2 fw-bold">Team Name:</span>
+                    <span>@teamName</span>
+                </div>
+                <div class="form-group d-flex align-items-center mb-2">
+                    <span class="col-2 fw-bold">Team Emails:</span>
+                    <span>@arrTeamEmails</span>
+                </div>
+            </div>
+
+            <div class="card-body px-3 bg-white">
+                <EditForm Model="SHICreateViewModel" OnValidSubmit="HandleCreate">
+                    <DataAnnotationsValidator />
+                    <p class="col ps-0">*Required Field</p>
+                    <div class="mb-3">
+                        <label>
+                            <input type="checkbox" checked="@isClone" @oninput="CheckboxChanged">
+                            <span>Duplicate an existing SHI Assessment</span>
+                        </label>
+                    </div>
+
+                    <div id="divClone" hidden="@(!isClone)">
+                        @if (HistoryItems != null && HistoryItems.Any())
+                        {
+                            <div class="align-items-center d-flex form-group mb-3">
+                                <label for="ddlAssesments" class="fw-bold col-3">*Select Assessment to duplicate</label>
+                                <span class="col-5">
+                                    <select @onchange="@OnSelect" class="form-select" id="ddlAssesments" aria-label="Select SHI Assessment">
+                                        <option value="0">Select Assessment</option>
+                                        @foreach (var hItem in HistoryItems)
+                                        {
+                                            <option value="@hItem.TeamIndexId"> @hItem.IndexName </option>
+                                        }
+                                    </select>
+                                    @if (isClone)
+                                    {
+                                        <span class="mt-1">Note: Archived edition SHI Assessments cannot be duplicated</span>
+                                    }
+                                </span>
+                            </div>
+                        }
+                    </div>
+
+                    <div class="form-group d-flex align-items-center mb-3">
+                        <label for="SHIName" class="col-3 ps-0 fw-bold mb-0">*SHI Name</label>
+                        <div class="col-5">
+                            <InputText id="SHIName"
+                                       autocomplete="off"
+                                       class="form-control"
+                                       @bind-Value="SHICreateViewModel.SHIName"
+                                       aria-required="true" />
+                        </div>
+                    </div>
+                    <div class="form-group mb-3">
+                        <p class="mt-1 offset-3">
+                            (4-100 characters. SHI names are not case-sensitive. No special characters allowed.)
+                        </p>
+                        <div class="offset-3 ps-0 mt-1">
+                            <ValidationMessage For="@(() => SHICreateViewModel.SHIName)" />
+                        </div>
+                    </div>
+                    @if (isClone)
+                    {
+                        <div class="my-3" style="color: #757575;">
+                            The details below are the selections of the assessment you have chosen to duplicate. School Level
+                            cannot be changed for duplicated assessments. Health Topics can be edited after initial creation of
+                            the duplicate assessment by visiting <a href="SHIOptions/SHIProfile">Your School's SHI Profile</a>
+                        </div>
+                    }
+
+                    @if (SchoolGrades != null && SchoolGrades.Any())
+                    {
+                        <div class="row mb-5">
+                            <div class="col-3 fw-bold">*School Level</div>
+                            <div class="form-check col-7 ps-0 ms-2">
+                                <fieldset disabled="@isClone">
+                                    <legend id="ariaLblSchoolLevel" class="visually-hidden">*School Level:</legend>
+                                    <InputRadioGroup @bind-Value="@SHICreateViewModel.SchoolGradeId">
+                                        @foreach (var schoolGrades in SchoolGrades)
+                                        {
+                                            <div class="form-check p-0">
+                                                <InputRadio Value="@schoolGrades.SchoolGradeId"
+                                                            id="@($"schoolGrade_{schoolGrades.SchoolGradeId}")"
+                                                            class="form-check-input ms-0" />
+                                                <label for="@($"schoolGrade_{schoolGrades.SchoolGradeId}")"
+                                                       class="form-check-label">
+                                                    @schoolGrades.SchoolGrade
+                                                </label>
+                                            </div>
+                                        }
+                                    </InputRadioGroup>
+                                </fieldset>
+                            </div>
+                        </div>
+                    }
+
+                    @if (SHICreateViewModel.HealthTopics != null && SHICreateViewModel.HealthTopics.Any())
+                    {
+                        <div class="row mb-5">
+                            <div class="col-3 fw-bold">*Health Topics:</div>
+                            <div class="form-check col-7 ps-0 ms-2">
+                                <span class="d-block mb-4 small">At least one health topic is required.</span>
+                                <fieldset disabled="@isClone">
+                                    <legend id="ariaLblHealthTopics" class="visually-hidden">*Health Topics:</legend>
+                                    @foreach (HealthTopicViewModel item in SHICreateViewModel.HealthTopics)
+                                    {
+                                        <div class="form-check">
+                                            <input type="checkbox"
+                                                   id="@($"healthTopic_{item.HealthTopicId}")"
+                                                   @bind-value="item.IsCheceked"
+                                                   checked="@item.IsCheceked"
+                                                   class="form-check-input" />
+                                            <label for="@($"healthTopic_{item.HealthTopicId}")"
+                                                   class="form-check-label">
+                                                @item.HealthTopic <img src=@item.HealthTopicImagePatch alt="@item.HealthTopic icon" />
+                                            </label>
+                                        </div>
+                                    }
+                                    @{
+                                        showMessage = SHICreateViewModel?.HealthTopics?.Any(h => !h.IsCheceked) == true;
+                                    }
+                                    @if (showMessage)
+                                    {
+                                        <style>
+                                            /* Custom advisory style */
+                                            .alert-advisory {
+                                                background-color: #F7F0E8; /* soft beige background */
+                                                border: 1px solid #EFE6DA; /* subtle border */
+                                                color: #2B2B2B; /* body text color */
+                                            }
+
+                                            .advisory-accent {
+                                                color: #B77644;
+                                            }
+                                            /* heading/icon accent */
+
+                                        </style>
+
+                                        <div class="container my-3">
+                                            <div class="alert alert-advisory d-flex align-items-start" role="alert" aria-live="polite">
+                                                <i class="fa-solid fa-triangle-exclamation fs-4 me-3 advisory-accent flex-shrink-0"></i>
+                                                <div class="d-flex flex-column">
+                                                    <span class="text-uppercase fw-bold advisory-accent">Please be advised</span>
+                                                    <p class="mb-0 mt-2">
+                                                        Unselecting health topics may result in removal of modules and/or
+                                                        discussion questions for this assessment.
+                                                    </p>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    }
+                                </fieldset>
+                                <p class="mt-2">
+                                    <a href="https://www.cdc.gov/assessing-improving-school-health/shi/glossary.html" target="_blank" title="CDC Healthy Schools SHI FAQ">
+                                        Cross-cutting questions
+                                    </a> are also included in some SHI Modules.
+                                </p>
+                                
+                            </div>
+                            
+                        </div>
+                    }
+
+                    <div class="card-footer bt-0 pt-0 bg-white ps-0 pe-0 d-flex justify-content-start gap-3">
+                        <button type="submit" disabled="@SHICreateViewModel.IsSaveDisabled" class="btn btn-primary">Continue</button>
+                        <a href="/Default/SHIHome" class="btn btn-outline-primary text-decoration-none" title="Cancel">Cancel</a>
+                    </div>
+
+                </EditForm>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+
+    [Parameter]
+    public string TeamId { get; set; }
+    [Parameter]
+    public string? teamName { get; set; }
+    [Parameter]
+    public string? arrTeamEmails { get; set; }
+    [Parameter]
+    public bool? IsAnySelected { get; set; }
+
+    [Parameter]
+    public bool IsClone { get; set; } = false;
+
+    // Internal field holding checkbox state
+    private bool isClone;
+    private string SelectedValue { get; set; } = "";
+    private bool showMessage = false;
+
+}

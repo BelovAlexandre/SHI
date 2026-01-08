@@ -1,0 +1,8 @@
+﻿.btnAdd {
+    color: #075290;
+    text-decoration: underline;
+}
+
+    .btnAdd:hover {
+        text-decoration: none;
+    }

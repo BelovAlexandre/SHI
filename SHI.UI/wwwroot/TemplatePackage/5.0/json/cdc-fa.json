@@ -1,0 +1,687 @@
+{
+	"angle-down": {
+		"src": "svgs/angle-down.svg",
+		"code": "f17b",
+		"class": "cdc-fa-angle-down"
+	},
+	"angle-left": {
+		"src": "svgs/angle-left.svg",
+		"code": "f177",
+		"class": "cdc-fa-angle-left"
+	},
+	"angle-right": {
+		"src": "svgs/angle-right.svg",
+		"code": "f101",
+		"class": "cdc-fa-angle-right"
+	},
+	"angle-up": {
+		"src": "svgs/angle-up.svg",
+		"code": "f17c",
+		"class": "cdc-fa-angle-up"
+	},
+	"angles-left": {
+		"src": "svgs/angles-left.svg",
+		"code": "f178",
+		"class": "cdc-fa-angles-left"
+	},
+	"angles-right": {
+		"src": "svgs/angles-right.svg",
+		"code": "f102",
+		"class": "cdc-fa-angles-right"
+	},
+	"arrow-down-left-and-arrow-up-right-to-center": {
+		"src": "svgs/arrow-down-left-and-arrow-up-right-to-center.svg",
+		"code": "f103",
+		"class": "cdc-fa-arrow-down-left-and-arrow-up-right-to-center"
+	},
+	"arrow-down-long": {
+		"src": "svgs/arrow-down-long.svg",
+		"code": "f104",
+		"class": "cdc-fa-arrow-down-long"
+	},
+	"arrow-down-to-line": {
+		"src": "svgs/arrow-down-to-line.svg",
+		"code": "f17e",
+		"class": "cdc-fa-arrow-down-to-line"
+	},
+	"arrow-down-to-square": {
+		"src": "svgs/arrow-down-to-square.svg",
+		"code": "f105",
+		"class": "cdc-fa-arrow-down-to-square"
+	},
+	"arrow-left-long": {
+		"src": "svgs/arrow-left-long.svg",
+		"code": "f106",
+		"class": "cdc-fa-arrow-left-long"
+	},
+	"arrow-right-long": {
+		"src": "svgs/arrow-right-long.svg",
+		"code": "f107",
+		"class": "cdc-fa-arrow-right-long"
+	},
+	"arrow-rotate-left": {
+		"src": "svgs/arrow-rotate-left.svg",
+		"code": "f108",
+		"class": "cdc-fa-arrow-rotate-left"
+	},
+	"arrow-rotate-right": {
+		"src": "svgs/arrow-rotate-right.svg",
+		"code": "f109",
+		"class": "cdc-fa-arrow-rotate-right"
+	},
+	"arrow-turn-down-left": {
+		"src": "svgs/arrow-turn-down-left.svg",
+		"code": "f10a",
+		"class": "cdc-fa-arrow-turn-down-left"
+	},
+	"arrow-turn-down-right": {
+		"src": "svgs/arrow-turn-down-right.svg",
+		"code": "f10b",
+		"class": "cdc-fa-arrow-turn-down-right"
+	},
+	"arrow-up": {
+		"src": "svgs/arrow-up.svg",
+		"code": "f10e",
+		"class": "cdc-fa-arrow-up"
+	},
+	"arrow-up-right-and-arrow-down-left-from-center": {
+		"src": "svgs/arrow-up-right-and-arrow-down-left-from-center.svg",
+		"code": "f10c",
+		"class": "cdc-fa-arrow-up-right-and-arrow-down-left-from-center"
+	},
+	"arrow-up-right-from-square": {
+		"src": "svgs/arrow-up-right-from-square.svg",
+		"code": "f10d",
+		"class": "cdc-fa-arrow-up-right-from-square"
+	},
+	"audio-description": {
+		"src": "svgs/audio-description.svg",
+		"code": "f10f",
+		"class": "cdc-fa-audio-description"
+	},
+	"badge-check": {
+		"src": "svgs/badge-check.svg",
+		"code": "f110",
+		"class": "cdc-fa-badge-check"
+	},
+	"bars": {
+		"src": "svgs/bars.svg",
+		"code": "f112",
+		"class": "cdc-fa-bars"
+	},
+	"bars-sort": {
+		"src": "svgs/bars-sort.svg",
+		"code": "f171",
+		"class": "cdc-fa-bars-sort"
+	},
+	"bars-staggered": {
+		"src": "svgs/bars-staggered.svg",
+		"code": "f111",
+		"class": "cdc-fa-bars-staggered"
+	},
+	"battery-bolt": {
+		"src": "svgs/battery-bolt.svg",
+		"code": "f113",
+		"class": "cdc-fa-battery-bolt"
+	},
+	"book-blank": {
+		"src": "svgs/book-blank.svg",
+		"code": "f114",
+		"class": "cdc-fa-book-blank"
+	},
+	"book-bookmark": {
+		"src": "svgs/book-bookmark.svg",
+		"code": "f115",
+		"class": "cdc-fa-book-bookmark"
+	},
+	"building-columns": {
+		"src": "svgs/building-columns.svg",
+		"code": "f116",
+		"class": "cdc-fa-building-columns"
+	},
+	"buildings": {
+		"src": "svgs/buildings.svg",
+		"code": "f117",
+		"class": "cdc-fa-buildings"
+	},
+	"calendar-check": {
+		"src": "svgs/calendar-check.svg",
+		"code": "f16f",
+		"class": "cdc-fa-calendar-check"
+	},
+	"check": {
+		"src": "svgs/check.svg",
+		"code": "f189",
+		"class": "cdc-fa-check"
+	},
+	"circle": {
+		"src": "svgs/circle.svg",
+		"code": "f172",
+		"class": "cdc-fa-circle"
+	},
+	"circle-arrow-down": {
+		"src": "svgs/circle-arrow-down.svg",
+		"code": "f118",
+		"class": "cdc-fa-circle-arrow-down"
+	},
+	"circle-arrow-left": {
+		"src": "svgs/circle-arrow-left.svg",
+		"code": "f119",
+		"class": "cdc-fa-circle-arrow-left"
+	},
+	"circle-arrow-right": {
+		"src": "svgs/circle-arrow-right.svg",
+		"code": "f11a",
+		"class": "cdc-fa-circle-arrow-right"
+	},
+	"circle-arrow-up": {
+		"src": "svgs/circle-arrow-up.svg",
+		"code": "f11b",
+		"class": "cdc-fa-circle-arrow-up"
+	},
+	"circle-check": {
+		"src": "svgs/circle-check.svg",
+		"code": "f11c",
+		"class": "cdc-fa-circle-check"
+	},
+	"circle-chevron-down": {
+		"src": "svgs/circle-chevron-down.svg",
+		"code": "f11d",
+		"class": "cdc-fa-circle-chevron-down"
+	},
+	"circle-chevron-left": {
+		"src": "svgs/circle-chevron-left.svg",
+		"code": "f11e",
+		"class": "cdc-fa-circle-chevron-left"
+	},
+	"circle-chevron-right": {
+		"src": "svgs/circle-chevron-right.svg",
+		"code": "f11f",
+		"class": "cdc-fa-circle-chevron-right"
+	},
+	"circle-chevron-up": {
+		"src": "svgs/circle-chevron-up.svg",
+		"code": "f120",
+		"class": "cdc-fa-circle-chevron-up"
+	},
+	"circle-exclamation": {
+		"src": "svgs/circle-exclamation.svg",
+		"code": "f121",
+		"class": "cdc-fa-circle-exclamation"
+	},
+	"circle-info": {
+		"src": "svgs/circle-info.svg",
+		"code": "f122",
+		"class": "cdc-fa-circle-info"
+	},
+	"circle-minus": {
+		"src": "svgs/circle-minus.svg",
+		"code": "f123",
+		"class": "cdc-fa-circle-minus"
+	},
+	"circle-pause": {
+		"src": "svgs/circle-pause.svg",
+		"code": "f185",
+		"class": "cdc-fa-circle-pause"
+	},
+	"circle-play": {
+		"src": "svgs/circle-play.svg",
+		"code": "f175",
+		"class": "cdc-fa-circle-play"
+	},
+	"circle-plus": {
+		"src": "svgs/circle-plus.svg",
+		"code": "f124",
+		"class": "cdc-fa-circle-plus"
+	},
+	"circle-xmark": {
+		"src": "svgs/circle-xmark.svg",
+		"code": "f17a",
+		"class": "cdc-fa-circle-xmark"
+	},
+	"clock-nine": {
+		"src": "svgs/clock-nine.svg",
+		"code": "f125",
+		"class": "cdc-fa-clock-nine"
+	},
+	"code-simple": {
+		"src": "svgs/code-simple.svg",
+		"code": "f126",
+		"class": "cdc-fa-code-simple"
+	},
+	"comment": {
+		"src": "svgs/comment.svg",
+		"code": "f128",
+		"class": "cdc-fa-comment"
+	},
+	"comment-question": {
+		"src": "svgs/comment-question.svg",
+		"code": "f127",
+		"class": "cdc-fa-comment-question"
+	},
+	"comments": {
+		"src": "svgs/comments.svg",
+		"code": "f129",
+		"class": "cdc-fa-comments"
+	},
+	"computer": {
+		"src": "svgs/computer.svg",
+		"code": "f12a",
+		"class": "cdc-fa-computer"
+	},
+	"display-code": {
+		"src": "svgs/display-code.svg",
+		"code": "f186",
+		"class": "cdc-fa-display-code"
+	},
+	"envelope": {
+		"src": "svgs/envelope.svg",
+		"code": "f12b",
+		"class": "cdc-fa-envelope"
+	},
+	"escalator": {
+		"src": "svgs/escalator.svg",
+		"code": "f12c",
+		"class": "cdc-fa-escalator"
+	},
+	"file": {
+		"src": "svgs/file.svg",
+		"code": "f181",
+		"class": "cdc-fa-file"
+	},
+	"file-lines": {
+		"src": "svgs/file-lines.svg",
+		"code": "f17d",
+		"class": "cdc-fa-file-lines"
+	},
+	"fire-burner": {
+		"src": "svgs/fire-burner.svg",
+		"code": "f12d",
+		"class": "cdc-fa-fire-burner"
+	},
+	"fire-flame": {
+		"src": "svgs/fire-flame.svg",
+		"code": "f12e",
+		"class": "cdc-fa-fire-flame"
+	},
+	"gear": {
+		"src": "svgs/gear.svg",
+		"code": "f12f",
+		"class": "cdc-fa-gear"
+	},
+	"globe": {
+		"src": "svgs/globe.svg",
+		"code": "f170",
+		"class": "cdc-fa-globe"
+	},
+	"grid": {
+		"src": "svgs/grid.svg",
+		"code": "f132",
+		"class": "cdc-fa-grid"
+	},
+	"grid-2": {
+		"src": "svgs/grid-2.svg",
+		"code": "f130",
+		"class": "cdc-fa-grid-2"
+	},
+	"grid-4": {
+		"src": "svgs/grid-4.svg",
+		"code": "f131",
+		"class": "cdc-fa-grid-4"
+	},
+	"grip": {
+		"src": "svgs/grip.svg",
+		"code": "f135",
+		"class": "cdc-fa-grip"
+	},
+	"grip-lines": {
+		"src": "svgs/grip-lines.svg",
+		"code": "f134",
+		"class": "cdc-fa-grip-lines"
+	},
+	"grip-lines-vertical": {
+		"src": "svgs/grip-lines-vertical.svg",
+		"code": "f133",
+		"class": "cdc-fa-grip-lines-vertical"
+	},
+	"hand-holding-hand": {
+		"src": "svgs/hand-holding-hand.svg",
+		"code": "f136",
+		"class": "cdc-fa-hand-holding-hand"
+	},
+	"hourglass-half": {
+		"src": "svgs/hourglass-half.svg",
+		"code": "f137",
+		"class": "cdc-fa-hourglass-half"
+	},
+	"house": {
+		"src": "svgs/house.svg",
+		"code": "f13a",
+		"class": "cdc-fa-house"
+	},
+	"house-blank": {
+		"src": "svgs/house-blank.svg",
+		"code": "f138",
+		"class": "cdc-fa-house-blank"
+	},
+	"house-chimney-heart": {
+		"src": "svgs/house-chimney-heart.svg",
+		"code": "f139",
+		"class": "cdc-fa-house-chimney-heart"
+	},
+	"image-landscape": {
+		"src": "svgs/image-landscape.svg",
+		"code": "f17f",
+		"class": "cdc-fa-image-landscape"
+	},
+	"info": {
+		"src": "svgs/info.svg",
+		"code": "f13b",
+		"class": "cdc-fa-info"
+	},
+	"key": {
+		"src": "svgs/key.svg",
+		"code": "f13c",
+		"class": "cdc-fa-key"
+	},
+	"kitchen-set": {
+		"src": "svgs/kitchen-set.svg",
+		"code": "f13d",
+		"class": "cdc-fa-kitchen-set"
+	},
+	"laptop": {
+		"src": "svgs/laptop.svg",
+		"code": "f13f",
+		"class": "cdc-fa-laptop"
+	},
+	"laptop-mobile": {
+		"src": "svgs/laptop-mobile.svg",
+		"code": "f13e",
+		"class": "cdc-fa-laptop-mobile"
+	},
+	"line-columns": {
+		"src": "svgs/line-columns.svg",
+		"code": "f140",
+		"class": "cdc-fa-line-columns"
+	},
+	"link": {
+		"src": "svgs/link.svg",
+		"code": "f142",
+		"class": "cdc-fa-link"
+	},
+	"link-slash": {
+		"src": "svgs/link-slash.svg",
+		"code": "f141",
+		"class": "cdc-fa-link-slash"
+	},
+	"location-dot": {
+		"src": "svgs/location-dot.svg",
+		"code": "f143",
+		"class": "cdc-fa-location-dot"
+	},
+	"lock": {
+		"src": "svgs/lock.svg",
+		"code": "f145",
+		"class": "cdc-fa-lock"
+	},
+	"lock-open": {
+		"src": "svgs/lock-open.svg",
+		"code": "f144",
+		"class": "cdc-fa-lock-open"
+	},
+	"magnifying-glass": {
+		"src": "svgs/magnifying-glass.svg",
+		"code": "f16e",
+		"class": "cdc-fa-magnifying-glass"
+	},
+	"map-location-dot": {
+		"src": "svgs/map-location-dot.svg",
+		"code": "f146",
+		"class": "cdc-fa-map-location-dot"
+	},
+	"mars": {
+		"src": "svgs/mars.svg",
+		"code": "f148",
+		"class": "cdc-fa-mars"
+	},
+	"mars-and-venus": {
+		"src": "svgs/mars-and-venus.svg",
+		"code": "f147",
+		"class": "cdc-fa-mars-and-venus"
+	},
+	"minus": {
+		"src": "svgs/minus.svg",
+		"code": "f149",
+		"class": "cdc-fa-minus"
+	},
+	"money-bill": {
+		"src": "svgs/money-bill.svg",
+		"code": "f14c",
+		"class": "cdc-fa-money-bill"
+	},
+	"money-bill-1": {
+		"src": "svgs/money-bill-1.svg",
+		"code": "f14a",
+		"class": "cdc-fa-money-bill-1"
+	},
+	"money-bill-wave": {
+		"src": "svgs/money-bill-wave.svg",
+		"code": "f14b",
+		"class": "cdc-fa-money-bill-wave"
+	},
+	"mountain-sun": {
+		"src": "svgs/mountain-sun.svg",
+		"code": "f14d",
+		"class": "cdc-fa-mountain-sun"
+	},
+	"music": {
+		"src": "svgs/music.svg",
+		"code": "f14e",
+		"class": "cdc-fa-music"
+	},
+	"page": {
+		"src": "svgs/page.svg",
+		"code": "f182",
+		"class": "cdc-fa-page"
+	},
+	"paint-roller": {
+		"src": "svgs/paint-roller.svg",
+		"code": "f14f",
+		"class": "cdc-fa-paint-roller"
+	},
+	"paperclip": {
+		"src": "svgs/paperclip.svg",
+		"code": "f150",
+		"class": "cdc-fa-paperclip"
+	},
+	"paw": {
+		"src": "svgs/paw.svg",
+		"code": "f151",
+		"class": "cdc-fa-paw"
+	},
+	"peanut": {
+		"src": "svgs/peanut.svg",
+		"code": "f152",
+		"class": "cdc-fa-peanut"
+	},
+	"peapod": {
+		"src": "svgs/peapod.svg",
+		"code": "f153",
+		"class": "cdc-fa-peapod"
+	},
+	"pen": {
+		"src": "svgs/pen.svg",
+		"code": "f155",
+		"class": "cdc-fa-pen"
+	},
+	"pen-circle": {
+		"src": "svgs/pen-circle.svg",
+		"code": "f154",
+		"class": "cdc-fa-pen-circle"
+	},
+	"pencil": {
+		"src": "svgs/pencil.svg",
+		"code": "f157",
+		"class": "cdc-fa-pencil"
+	},
+	"pencil-mechanical": {
+		"src": "svgs/pencil-mechanical.svg",
+		"code": "f156",
+		"class": "cdc-fa-pencil-mechanical"
+	},
+	"people": {
+		"src": "svgs/people.svg",
+		"code": "f159",
+		"class": "cdc-fa-people"
+	},
+	"people-group": {
+		"src": "svgs/people-group.svg",
+		"code": "f158",
+		"class": "cdc-fa-people-group"
+	},
+	"person-falling": {
+		"src": "svgs/person-falling.svg",
+		"code": "f15a",
+		"class": "cdc-fa-person-falling"
+	},
+	"phone": {
+		"src": "svgs/phone.svg",
+		"code": "f15b",
+		"class": "cdc-fa-phone"
+	},
+	"play": {
+		"src": "svgs/play.svg",
+		"code": "f176",
+		"class": "cdc-fa-play"
+	},
+	"plus": {
+		"src": "svgs/plus.svg",
+		"code": "f15d",
+		"class": "cdc-fa-plus"
+	},
+	"plus-minus": {
+		"src": "svgs/plus-minus.svg",
+		"code": "f15c",
+		"class": "cdc-fa-plus-minus"
+	},
+	"print": {
+		"src": "svgs/print.svg",
+		"code": "f15e",
+		"class": "cdc-fa-print"
+	},
+	"quote-left": {
+		"src": "svgs/quote-left.svg",
+		"code": "f174",
+		"class": "cdc-fa-quote-left"
+	},
+	"quotes": {
+		"src": "svgs/quotes.svg",
+		"code": "f173",
+		"class": "cdc-fa-quotes"
+	},
+	"reply": {
+		"src": "svgs/reply.svg",
+		"code": "f15f",
+		"class": "cdc-fa-reply"
+	},
+	"retweet": {
+		"src": "svgs/retweet.svg",
+		"code": "f160",
+		"class": "cdc-fa-retweet"
+	},
+	"share-from-square": {
+		"src": "svgs/share-from-square.svg",
+		"code": "f161",
+		"class": "cdc-fa-share-from-square"
+	},
+	"shield": {
+		"src": "svgs/shield.svg",
+		"code": "f164",
+		"class": "cdc-fa-shield"
+	},
+	"shield-check": {
+		"src": "svgs/shield-check.svg",
+		"code": "f187",
+		"class": "cdc-fa-shield-check"
+	},
+	"shield-exclamation": {
+		"src": "svgs/shield-exclamation.svg",
+		"code": "f162",
+		"class": "cdc-fa-shield-exclamation"
+	},
+	"shield-virus": {
+		"src": "svgs/shield-virus.svg",
+		"code": "f163",
+		"class": "cdc-fa-shield-virus"
+	},
+	"signal-strong": {
+		"src": "svgs/signal-strong.svg",
+		"code": "f165",
+		"class": "cdc-fa-signal-strong"
+	},
+	"sliders-simple": {
+		"src": "svgs/sliders-simple.svg",
+		"code": "f179",
+		"class": "cdc-fa-sliders-simple"
+	},
+	"soap": {
+		"src": "svgs/soap.svg",
+		"code": "f166",
+		"class": "cdc-fa-soap"
+	},
+	"sparkle": {
+		"src": "svgs/sparkle.svg",
+		"code": "f188",
+		"class": "cdc-fa-sparkle"
+	},
+	"star": {
+		"src": "svgs/star.svg",
+		"code": "f184",
+		"class": "cdc-fa-star"
+	},
+	"star-half": {
+		"src": "svgs/star-half.svg",
+		"code": "f183",
+		"class": "cdc-fa-star-half"
+	},
+	"timeline-arrow": {
+		"src": "svgs/timeline-arrow.svg",
+		"code": "f167",
+		"class": "cdc-fa-timeline-arrow"
+	},
+	"triangle-exclamation": {
+		"src": "svgs/triangle-exclamation.svg",
+		"code": "f168",
+		"class": "cdc-fa-triangle-exclamation"
+	},
+	"user": {
+		"src": "svgs/user.svg",
+		"code": "f16a",
+		"class": "cdc-fa-user"
+	},
+	"user-chef": {
+		"src": "svgs/user-chef.svg",
+		"code": "f169",
+		"class": "cdc-fa-user-chef"
+	},
+	"utensils": {
+		"src": "svgs/utensils.svg",
+		"code": "f16c",
+		"class": "cdc-fa-utensils"
+	},
+	"utensils-slash": {
+		"src": "svgs/utensils-slash.svg",
+		"code": "f16b",
+		"class": "cdc-fa-utensils-slash"
+	},
+	"venus": {
+		"src": "svgs/venus.svg",
+		"code": "f16d",
+		"class": "cdc-fa-venus"
+	},
+	"xmark": {
+		"src": "svgs/xmark.svg",
+		"code": "f180",
+		"class": "cdc-fa-xmark"
+	}
+}

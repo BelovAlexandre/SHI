@@ -1,0 +1,62 @@
+﻿@page "/Admin/QuestionDetails/{questionID:int}/{EditionId:int}"
+@layout NoTopNavLayout
+@using SHI.UI.Services.Base;
+@using SHI.UI.Data;
+@inject IClient httpClient;
+@inject AuthenticationStateProvider AuthenticationStateProvider
+@inject NavigationManager navManager
+@inject IConfiguration Configuration
+@inject IHttpContextAccessor httpContextAccessor
+@inject IToastService toastService
+@inject Blazored.SessionStorage.ISessionStorageService sessionStorage
+
+<PageTitle>@title</PageTitle>
+
+
+
+
+<div class="row">
+    <div class="card-header h4 bg-primary">Question Details</div>
+    <div class="card-body px-3 bg-white border">
+        <div class="col-10 ps-0">
+            @if (viewQuestion != null)
+            {
+                <div class="row mainQuestionWrapper">
+                    <div class="ps-0 questionWrapper">
+                        @((MarkupString)viewQuestion.Question1)
+                    </div>
+                </div>
+
+                <div class="row mainQuestionWrapper">
+                    <div class="ps-0 questionWrapper">
+                        @((MarkupString)viewQuestion.Description)
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="row">
+    @if (questionResponses != null && questionResponses.Any())
+    {
+        <div class="col-10 ps-0">
+            <div class="list-group">
+                @foreach (QuestionResponse qr in questionResponses)
+                {
+                    <div class="list-group-item">
+                        @((MarkupString)qr.ResponseText)
+                    </div>
+                }
+            </div>
+        </div>
+    }
+</div>
+
+
+
+@code {
+
+    [Parameter] public int questionID { get; set; }
+    [Parameter] public int EditionId { get; set; }
+}

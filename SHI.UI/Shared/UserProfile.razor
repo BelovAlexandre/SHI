@@ -1,0 +1,111 @@
+﻿@using SHI.UI.Pages;
+@using SHI.UI.Services.Base;
+@inject IConfiguration _config
+@using Microsoft.AspNetCore.Http
+@inject IHttpContextAccessor httpContextAccessor
+@inject NavigationManager navManager
+@inject IClient httpClient
+@inject IConfiguration Configuration
+@inject Blazored.SessionStorage.ISessionStorageService sessionStorage
+
+
+@((MarkupString)GlobalAlertMessage)
+@if (isLoggedIn)
+{
+    <div class="container mt-3 mb-5" hidden="@hideBanner">
+        <div class="alert alert-info align-items-center bt-0 col-8 d-flex m-auto py-3" role="alert">
+            <i class="cdc-icon-exclamation-circle fill-p x32"></i>
+            <div class="flex-grow-1 col-5 font-weight-bold">
+                The SHI application has been updated!
+            </div>
+            <div>
+                <a href="@alertBannerPDFUrl" class="btn btn-primary mr-5" title="what is new" target="_blank">See what's new</a>
+                <button type="button" class="btn btn-link ml-5" @onclick="HideBannerAsync">Hide this message</button>
+            </div>
+        </div>
+    </div>
+    <div class="body-wrapper container justify-content-end navbar navbar-expand-sm py-0">
+        <nav class="justify-content-end navbar navbar-expand-sm pe-0 py-0">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <p class="mt-2">
+                        Welcome <span><strong>@((MarkupString)TeamName)</strong></span>
+                        <span class="px-1 font-weight-bold">|</span>
+                    </p>
+                </li>
+                <li class="nav-item">
+                    <button class="bg-transparent border-0 nav-link" @onclick="@OpenContactUs">Contact Us</button>
+                    <ContactSupport @ref="ContactSupport" />
+                </li>
+                <li class="nav-link">
+                    <a href="/Glossary" class="text-decoration-none" target="_blank">Glossary</a>
+                </li>
+                <li class="nav-item">
+                    <button class="border-0 nav-link" @onclick="@OpenContactUs">
+                        <i class="fa-solid fa-circle-question"></i> Help
+                    </button>
+                    <ContactSupport @ref="ContactSupport" />
+                </li>
+
+                @*  <li class="nav-link">
+                        <a href="https://www.cdc.gov/assessing-improving-school-health/shi/glossary.html" class="text-decoration-none" target="_blank"><i class="fa-solid fa-circle-question"></i>Help </a>
+                    </li> *@
+                <li class="nav-item">
+                    <div class="dropdown">
+                        <button class="btn btn-secondary dropdown-toggle text-decoration-none border-0" type="button" id="dropdownMenuButton" data-bs-toggle="dropdown" aria-expanded="false">
+                            My SHI Options
+                        </button>
+                        <div class="dropdown-menu" aria-labelledby="dropdownMenuButton">
+                            <a class="dropdown-item" href="/SHIOptions/SHIProfile">Edit Your School's SHI Profile</a>
+                            <a class="dropdown-item" href="/default/EditTeam">Edit Team Information</a>
+                            <a class="dropdown-item" href="/SHIOptions/NewSHI">Create a New SHI</a>
+                            <a class="dropdown-item" href="/default/ResetRN">Reset Reference Number</a>
+                            <a class="dropdown-item" href="/default/EmailRN">Email Reference Number</a>
+                            <a class="dropdown-item" href="/SHIOptions/SHIHistory">Manage Assessments</a>
+                            <button class="btn dropdown-item text-decoration-none btnExportAllMod" @onclick="ExportToExcel">Export All Modules</button>
+                        </div>
+                    </div>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" href="api/Logout">Log Out</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+}
+
+@if (!isLoggedIn)
+{
+    <div class="body-wrapper container justify-content-end navbar navbar-expand-sm py-0">
+        <nav class="justify-content-end navbar navbar-expand-sm pe-0 py-0">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <button class="bg-transparent border-0 nav-link" @onclick="@OpenContactUs">Contact Us</button>
+                    <ContactSupport @ref="ContactSupport" />
+                </li>
+                <li class="nav-link">
+                    <a href="https://www.cdc.gov/assessing-improving-school-health/shi/glossary.html " class="text-decoration-none" target="_blank">Glossary</a>
+                </li>
+                <li class="nav-item">
+                    <button class="border-0 nav-link" @onclick="@OpenContactUs">
+                        <i class="fa-solid fa-circle-question"></i> Help
+                    </button>
+                    <ContactSupport @ref="ContactSupport" />
+                </li>
+            </ul>
+        </nav>
+    </div>
+}
+
+@code {
+    [Parameter]
+    public bool isLoggedIn { get; set; }
+    [Parameter]
+    public string UserName { get; set; }
+    [Parameter]
+    public string TeamId { get; set; }
+    [Parameter]
+    public string TeamName { get; set; }
+    [Parameter] public bool hideBanner { get; set; } = true;
+
+}

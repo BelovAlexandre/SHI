@@ -1,0 +1,443 @@
+﻿@page "/Plan/Plan/{indexID:int?}"
+
+@using SHI.UI.Services.Base;
+@using SHI.UI.Data;
+@inject IClient httpClient
+@inject AuthenticationStateProvider AuthenticationStateProvider
+@inject NavigationManager navManager
+@inject IConfiguration Configuration
+@inject IHttpContextAccessor httpContextAccessor
+@inject IToastService toastService
+@inject IJSRuntime JSRuntime
+@inject Blazored.SessionStorage.ISessionStorageService sessionStorage
+
+<PageTitle>@title</PageTitle>
+
+<style>
+    .hover-underline:hover {
+        text-decoration: underline !important;
+    }
+
+    .wordbreak_breakword {
+        word-break: break-word !important;
+    }
+</style>
+
+@if (string.IsNullOrEmpty(message) == false)
+{
+    <div class="alert alert-danger">
+        @((MarkupString)message)
+    </div>
+}
+
+
+<div class="row">
+    <ModuleNavigation indexID="@indexID"></ModuleNavigation>
+</div>
+
+<section class="mt-4">
+
+    <div class="row">
+        <h3 class="col-8 ps-0">
+            Plan for Improvement
+        </h3>
+        <div class="col-4 text-end p-0">
+            <button type="button" class="btn btn-primary text-decoration-none d-print-none float-end me-0"  hidden="@HideExportPdf">
+                <span class="txtExportPdf underline-on-hover " @onclick="SaveToPdf">Save as PDF</span>
+            </button>
+        </div>
+       
+        <p class="ps-0">
+            @((MarkupString)readonlyString)
+           
+        </p>
+        <div class="mt-4 ps-0 mb-3 d-print-none">
+            <button class="btn btn-primary text-decoration-none mr-4 @(isOldShiValue == "true" ? "d-none" : "")" @onclick="AddTopPriority" hidden="@hideAddActionButtons" disabled="@disableAddTopPriority"><span class="x32 fill-blue-q cdc-icon-plus mr-2"></span>Add Top Priority Module Action</button>
+            <button class="btn btn-outline-primary text-decoration-none @(isOldShiValue == "true" ? "d-none" : "")" @onclick="LoadAddActionData" hidden="@hideAddActionButtons"><span class="x32 fill-gray-d2 cdc-icon-plus mr-2"></span>Add New Action</button>
+        </div>
+        @if (isActionViewMode)
+        {
+            @if (planActionsVM != null && planActionsVM.Any())
+            {
+                @foreach (PlanAction planAction in planActionsVM)
+                {
+                    @*disply Action data with steps*@
+                    if (planAction.ActionSteps != null && planAction.ActionSteps.Any())
+                    {
+                        <div class="card px-0 mb-3">
+                            <div class="card-header bg-primary">
+                                @planAction.ActionDisplayText
+                                <button id="@($"shiActionModal{planAction.ActionDisplayText.ToString().Replace(" ", "")}btn")" class="btnDelete bg-transparent d-print-none text-white float-end border-0 @(isOldShiValue == "true" ? "d-none" : "")" @onclick="@(() => OpenActionDeleteModal(planAction, teamID, indexID))"><i class="fa-solid fa-trash-can"></i>  Delete</button>
+                            </div>
+                            <div class="card-body px-3 text-bg-light border">
+                                <p class="mb-0">
+                                    <b>Action description one</b>
+                                    @if (!isActionEditMode && currentlyEditedStep == null) //when not in edit view
+                                    {<span class="float-end d-print-none @(isOldShiValue == "true" ? "d-none" : "")">
+                                            <a href="#" @onclick:preventDefault @onclick="() => ToggleEdit(planAction)" class="mr-3 underline-on-hover float-end">
+                                                <i class="fa-solid fa-pen-to-square me-1"></i>Edit
+                                            </a>
+                                        </span>
+                                    }
+
+                                </p>
+
+                                @if (!isActionEditMode || currentEditAction != planAction.ActionNumber) //when not in edit view
+                                {
+                                    <p class="wordbreak_breakword"> @planAction.ActionText</p>
+                                }
+                                else
+                                {
+                                    <input type="text" aria-label="action description" @bind="planAction.ActionText" class="form-control mb-3 d-print-none" />
+
+                                    <div class="float-end d-print-none">
+                                        <a href="#" @onclick:preventDefault @onclick="() => SaveEditAsync(planAction)" class="underline-on-hover"><span class="x16 align-baseline cdc-icon-save_01"></span>Save</a>
+                                        <a href="#" @onclick:preventDefault @onclick="() => CancelEdit(planAction)" class="underline-on-hover ml-3"><span class="x16 align-baseline cdc-icon-cancel_01"></span>Cancel</a>
+                                    </div>
+
+                                }
+
+
+                                <table class="table table-bordered">
+                                    <thead>
+                                        <tr class="bg-secondary">
+                                            <th class="bb-0">#</th>
+                                            <th class="bb-0">Step</th>
+                                            <th class="bb-0">By Whom</th>
+                                            <th class="bb-0">
+                                                Target Completion Date
+                                            </th>
+                                            <th class="bb-0 @(isOldShiValue == "true" ? "d-none" : "")"><span class="sr-only">Edit or Delete Action</span></th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        @*disply Step data with Add Delete Edit StepNumber*@
+                                        @foreach (PlanActionStep step in planAction.ActionSteps)
+                                        {
+                                            string modalStepText = $"shiStepModal{planAction.ActionDisplayText.ToString().Replace(" ", "")}{step.StepNumber}btn";
+                                            <tr>
+                                                @if (!isStepsEditMode || step != currentlyEditedStep)
+                                                {
+                                                    <td>@step.StepNumber</td>
+                                                    <td class="wordbreak_breakword">@step.StepText</td>
+                                                    <td>@step.ByWhom</td>
+                                                    <td>@(step.StepDate?.ToString("MM/dd/yyyy") ?? "Date not set")</td>
+                                                    <td class="text-center @(isOldShiValue == "true" ? "d-none" : "")">
+                                                        @if (!isEditing)
+                                                        {
+                                                            <a href="#" @onclick:preventDefault @onclick="() => ToggleEdit(step)" class="text-decoration-none hover-underline mr-3 d-print-none">
+                                                                <i class="fa-solid fa-pen-to-square me-1"></i> Edit
+                                                            </a>
+                                                            <button id="@modalStepText" class="btnDelete bg-transparent border-0 d-print-none" @onclick="@(() => @OpenDeleteModal(step, teamID, indexID, modalStepText))">   <i class="fa-solid fa-trash-can"></i>  Delete</button>
+                                                        }
+
+                                                    </td>
+                                                }
+                                                else
+                                                {
+                                                    <td>@step.StepNumber</td>
+                                                    <td><input type="text" @bind="step.StepText" @oninput="UpdateInput" class="form-control stepText d-print-none" aria-label="step" required /></td>
+                                                    <td><input type="text" @bind="step.ByWhom" @oninput="UpdateInput" class="form-control byWhom d-print-none" aria-label="by whom" required /></td>
+                                                    <td><input type="date" @bind="step.StepDate" @oninput="UpdateInput" class="form-control stepDate d-print-none" aria-label="Target Completion Date	" required /></td>
+                                                    <td class="text-center">
+
+
+                                                        <a href="#" @onclick:preventDefault @onclick="() => SaveEditStep(step)" class="text-decoration-none hover-underline mr-3 saveBtn d-print-none">
+                                                            <span class="x16 fill-p cdc-icon-save_01"></span>
+                                                            @if (isSaving)
+                                                            {
+                                                                <div class="small spinner-border text-primary" role="status"></div><span class="pl-2">Saving...</span>
+                                                            }
+                                                            else
+                                                            {
+                                                                <span>Save</span>
+                                                            }
+                                                        </a>
+
+                                                        <a href="#" @onclick:preventDefault @onclick="() => CancelEditAsync(step)" class="text-decoration-none hover-underline d-print-none">
+                                                            <span class="x16 fill-p cdc-icon-cancel_01"></span> Cancel
+                                                        </a>
+                                                    </td>
+                                                }
+                                            </tr>
+                                        }
+                                    </tbody>
+                                </table>
+
+                                @*Add new step*@
+                                @if (currentlyEditedActionNumber == planAction.ActionNumber && currentEditedModuleIdNumber == planAction.ModuleId)
+                                {
+                                    <div class="container p-0">
+                                        <table class="mt-3 table table-bordered">
+                                            <caption class="sr-only">
+                                                This table lists a series of steps along with their respective target completion dates. It contains three columns:  the description of the step, a name column, the target completion date.
+                                            </caption>
+                                            <thead>
+                                                <tr class="bg-secondary">
+                                                    <th class="bb-0" scope="col">Step</th>
+                                                    <th class="bb-0" scope="col">By Whom</th>
+                                                    <th class="bb-0" scope="col">Target Completion Date</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody class="d-print-none">
+                                                <tr>
+                                                    <td>
+                                                        <input @bind="planActionStep.StepText" @oninput="UpdateInput" class="form-control stepText newStepText" aria-label="enter step description" placeholder="Enter step description" required />
+                                                    </td>
+                                                    <td>
+                                                        <input @bind="planActionStep.ByWhom" @oninput="UpdateInput" class="form-control byWhom" aria-label="by whom" placeholder="Enter name" required />
+                                                    </td>
+                                                    <td>
+                                                        <input @bind="planActionStep.StepDate" @oninput="UpdateInput" type="date" class="form-control stepDate" aria-label="step date" required />
+                                                    </td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                        <div class="row mt-2 justify-content-end">
+                                            <div class="col-md-auto d-print-none">
+                                                <button @onclick="() =>SaveNewStep(planActionStep, planAction.ActionNumber, planAction.ModuleId)" class="btn btn-primary saveBtn" disabled>Save</button>
+                                                <button @onclick="() =>cancelSteps(planAction)" class="btn btn-outline-gray">Cancel</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                }
+                                else
+                                {
+
+                                    <button @onclick="() => addStep(planAction)" type="button" hidden="@planAction.hideAddStepButton" class="btn btn-secondary d-print-none @(isOldShiValue == "true" ? "d-none" : "")">
+                                        <span class="x32 cdc-icon-plus mr-2"></span> Add Step
+                                    </button>
+                                }
+                                @*End Add new step*@
+
+                            </div>
+                        </div>
+                    }
+                    else
+                    {
+                        @*disply Action data without steps*@
+                        <div class="card px-0 mb-3">
+                            <div class="card-header bg-primary">
+                                @planAction.ActionDisplayText
+                                <button class="btnDelete bg-transparent text-white float-end border-0 d-print-none" @onclick="@(() => OpenActionDeleteModal(planAction, teamID, indexID))"><i class="fa-solid fa-trash-can"></i>  Delete</button>
+                            </div>
+                            <div class="card-body px-3 text-bg-light border">
+                                <p class="mb-0">
+                                    <b>Action description</b>
+                                    @if (!isActionEditMode) //when not in edit view
+                                    {<span class="float-end d-print-none">
+                                            <a href="#" @onclick:preventDefault @onclick="() => ToggleEdit(planAction)" class="mr-3 underline-on-hover float-end">
+                                                <i class="fa-solid fa-pen-to-square me-1"></i>Edit
+                                            </a>
+                                        </span>
+                                    }
+
+                                </p>
+
+                                @if (!isActionEditMode || currentEditAction != planAction.ActionNumber) //when not in edit view
+                                {
+                                    <p class="wordbreak_breakword"> @planAction.ActionText</p>
+                                }
+                                else
+                                {
+                                    <input type="text" aria-label="action description" @bind="planAction.ActionText" class="form-control mb-3 d-print-none" />
+
+                                    <div class="float-end d-print-none">
+                                        <a href="#" @onclick:preventDefault @onclick="() => SaveEditAsync(planAction)" class="underline-on-hover"><span class="x16 align-baseline cdc-icon-save_01"></span>Save</a>
+                                        <a href="#" @onclick:preventDefault @onclick="() => CancelEdit(planAction)" class="underline-on-hover ml-3"><span class="x16 align-baseline cdc-icon-cancel_01"></span>Cancel</a>
+                                    </div>
+
+                                }
+
+                                <div>
+                                    <p><b>Steps:</b></p>
+                                    @if (currentlyEditedActionNumber == planAction.ActionNumber && currentEditedModuleIdNumber == planAction.ModuleId) //show add new step input fields
+                                    {
+                                        <div class="container">
+                                            <table class="mt-3 table table-bordered">
+                                                <caption class="sr-only">
+                                                    This table lists a series of steps along with their respective target completion dates. It contains three columns:  the description of the step, a name column, the target completion date.
+                                                </caption>
+                                                <thead>
+                                                    <tr class="bg-secondary">
+                                                        <th class="bb-0" scope="col">Step</th>
+                                                        <th class="bb-0" scope="col">By Whom</th>
+                                                        <th class="bb-0" scope="col">Target Completion Date</th>
+                                                    </tr>
+                                                </thead>
+                                                <tbody>
+                                                    <tr class="d-print-none">
+                                                        <td>
+                                                            <input @bind="planActionStep.StepText" @oninput="UpdateInput" class="form-control stepText newStepText" placeholder="Enter step description" aria-label="step" required />
+                                                        </td>
+                                                        <td>
+                                                            <input @bind="planActionStep.ByWhom" @oninput="UpdateInput" class="form-control byWhom" placeholder="Enter name" aria-label="by whom" required />
+                                                        </td>
+                                                        <td>
+                                                            <input @bind="planActionStep.StepDate" @oninput="UpdateInput" type="date" class="form-control stepDate" aria-label="target Completion Date" required />
+                                                        </td>
+                                                    </tr>
+                                                </tbody>
+                                            </table>
+
+
+                                            <div class="row mt-2 justify-content-end d-print-none">
+                                                <div class="col-md-auto">
+                                                    <button @onclick="() =>SaveNewStep(planActionStep, planAction.ActionNumber, planAction.ModuleId)" class="btn btn-primary saveBtn" disabled>Save</button>
+                                                    <button @onclick="() =>cancelSteps(planAction)" class="btn btn-secondary">Cancel</button>
+                                                </div>
+                                            </div>
+                                        </div>
+
+
+
+                                    }
+                                    else
+                                    {
+
+                                        <button @onclick="() => addStep(planAction)" hidden="@planAction.hideAddStepButton" type="button" class="btn btn-secondary d-print-none">
+                                            <span class="x32 cdc-icon-plus mr-2"></span> Add Step
+                                        </button>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+            }
+            else
+            {
+                @*show nothing, add Priority and Addd new action*@
+            }
+        }
+
+
+        @*START: add new action mock up*@
+        @if (showAddNewAction)
+        {
+            @if (@editAction != null)
+            {
+                <div class="col-12 mt-4 ps-0 addNewAction">
+                    <div class="card card-multi mb-3">
+                        <div class="card-header h4 bg-primary mb-0">
+                            <span>@editAction.ActionDisplayText</span>
+                            <a href="#" class="float-end" hidden="@editAction.ActionNumber"><i class="fa-solid fa-trash-can"></i> Delete Action</a>
+                        </div>
+                        <div class="card-body px-3 bg-white border">
+                            <div class="card">
+                                <div class="card-body px-3 bg-white p-0">
+                                    <p id="actionLabel" class="font-weight-bold">Action description:</p>
+                                    <TextInput id="Name"
+                                               class="col-12 mb-2 form-control"
+                                               @bind-Value="editAction.ActionText"
+                                               aria-labelledby="actionLabel" />
+                                    <div class="float-end">
+                                        <button class="btn btn-outline-primary mr-3 text-decoration-none" @onclick:preventDefault @onclick="() => CancelEditAction()">Cancel</button>
+                                        <button class="btn btn-primary text-decoration-none" @onclick:preventDefault @onclick="() => SaveAction(editAction)">Save</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+
+        }
+        @*END: add new action mock up*@
+
+        @*START: add top priority mock up*@
+        @if (showAddTopPriority)
+        {
+            @if (missedTopPriorityActions != null && missedTopPriorityActions.Any())
+            {
+                <div class="col-12 mt-4 ps-0 addNewAction">
+                    <div class="card card-multi mb-3">
+                        <div class="card-header h4 mb-0 bg-primary">
+                            <span>Add a Top Priority Module Action</span>
+                        </div>
+                        <div class="card-body bg-white p-0">
+                            <div class="card">
+                                <div class="card-body px-3 border bg-white">
+                                    <span class="font-weight-bold d-block">
+                                        Please select a top priority module action:
+                                    </span>
+                                    <div class="row mt-2">
+                                        <span class="col-9 me-3">
+                                            <select @onchange="@OnSelect" class="form-control col-9 mr-5" id="PriorityActionSelect" aria-label="Priority Action Selection">
+                                                <option value="0:0">Select an option</option>
+                                                @foreach (MissedTopPriorityAction priorityActions in missedTopPriorityActions)
+                                                {
+                                                    // Truncate text   // Check for null or empty
+                                                    var truncatedText = (priorityActions.ActionText?.Length > 100)
+                                                        ? priorityActions.ActionText.Substring(0, 100) + "..."
+                                                        : priorityActions.ActionText;
+
+                                                    <option value="@($"{priorityActions.ActionNo}:{priorityActions.ModuleId}")"
+                                                            title="@priorityActions.ActionText">
+                                                        @truncatedText
+                                                    </option>
+                                                }
+                                            </select>
+                                        </span>
+                                        <button class="btn btn-outline-primary col-1 mr-3 text-decoration-none custom125Width" @onclick:preventDefault @onclick="() => CancelEditAction()">Cancel</button>
+                                        <button class="btn btn-primary col-1 text-decoration-none custom125Width" disabled="@disableAddTopPriorityActionButtons" @onclick:preventDefault @onclick="() => SaveModuleAction()">Add Action</button>
+                                    </div>
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+            else
+            {
+                <div class="card card-multi mb-3">
+                    No Top Prioruty acrions avilable
+                </div>
+            }
+
+        }
+        @*END: add top priority mock up*@
+        @if (planActionsVM != null && planActionsVM.Any())
+        {
+            <div class="mt-4 ps-0 mb-3 d-print-none">
+                <button class="btn btn-primary text-decoration-none mr-4 @(isOldShiValue == "true" ? "d-none" : "")" @onclick="AddTopPriority" hidden="@hideAddActionButtons" disabled="@disableAddTopPriority"><span class="x32 fill-blue-q cdc-icon-plus mr-2"></span>Add Top Priority Module Action</button>
+                <button class="btn btn-outline-primary text-decoration-none @(isOldShiValue == "true" ? "d-none" : "")" @onclick="LoadAddActionData" hidden="@hideAddActionButtons"><span class="x32 fill-gray-d2 cdc-icon-plus mr-2"></span>Add New Action</button>
+                <button class="btn btn-link float-end" @onclick="ScrollToTop">Top of Page</button>
+            </div>
+        }
+    </div>
+
+    @*PlanAction and PlantSteps Delete Modal*@
+    <PlanActionDelete @ref="PlanActionDelete" CloseDialogBoxEventCB="HandleCloseDialogBoxEventCB" />
+    <PlanStepsDelete @ref="PlanStepDelete" CloseDialogBoxEventCB="@HandleCloseDialogBoxEventCB" />
+    @*End PlanAction and PlantSteps Delete Modal*@
+</section>
+
+@code {
+
+    [Parameter] public int? indexID { get; set; }
+    [Parameter] public int? TeamId { get; set; }
+    [Parameter] public int? EditionID { get; set; }
+    [Parameter] public int? SelectedTopPriorityActionNumber { get; set; }
+    [Parameter] public bool IsReadOnly { get; set; } = false;
+    bool showAddNewAction = false;
+    bool showAddTopPriority = false;
+    bool isActionViewMode = true;
+    bool isActionAddMode = false;
+    bool hideAddActionButtons = true;
+    bool disableAddTopPriorityActionButtons = true;
+    bool isActionEditMode = false;
+    bool isStepsEditMode = false;
+    bool isEditing = false;
+    bool isSaving = false;
+    // new bool to disable if we do  ot have missed top priority action
+    bool disableAddTopPriority = true;
+
+    public bool HideExportPdf { get; set; } = true; // Default value hidden until action added
+
+
+    //new step
+    bool showAddStepFields = false;
+    string readonlyString = "";
+}

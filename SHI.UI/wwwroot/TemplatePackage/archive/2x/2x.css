@@ -1,0 +1,32 @@
+#homeward,
+#branding-logo, 
+#content-secondary, 
+#plugin-legend, 
+.pageOptions-horizontal, 
+#siteinfo, 
+#nav-container > div.related, 
+#breadBox, 
+#socialMediaContainer, 
+#linkPolicy, 
+.localSearch #searchFormLocal,
+#AZlist-container,
+#top-container,
+#plugin-legend.pluginOn,
+#topic-title > div,
+.last-updated {
+    display:none !important;
+}
+body {
+    margin:0 !important;
+}
+#content-inner{
+    margin-right:0;
+}
+#branding {
+    min-height: 0;
+    height:auto;
+}
+.secondTier #datestamp {
+    border-left:none;
+    padding-left:10px;
+}

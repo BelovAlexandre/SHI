@@ -1,0 +1,206 @@
+@import url('open-iconic/font/css/open-iconic-bootstrap.min.css');
+
+/* ========== CSS Variables ========== */
+:root {
+    --primary-color: #0B5ED7;
+    --primary-hover: #1b6ec2;
+    --primary-border: #1861ac;
+    --link-color: #0071c1;
+    --text-secondary: #555555;
+    --border-gray: #797979;
+    --border-light: #e0e0e0;
+    --hover-bg-light: #e6eff7;
+    --success-color: #26b050;
+    --error-color: #BD0000;
+    --warning-color: #BB6C49;
+    --green-bg: #E8F0E8;
+}
+
+/* ========== Base Styles ========== */
+html, body {
+    font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+}
+
+h1:focus {
+    outline: none;
+}
+
+a, .btn-link {
+    color: var(--link-color);
+}
+
+/* ========== Common Classes ========== */
+.active {
+    font-weight: bolder;
+}
+
+.underline-on-hover {
+    text-decoration: none;
+}
+
+    .underline-on-hover:hover {
+        text-decoration: underline !important;
+    }
+
+/* ========== Form Controls ========== */
+.form-control.show-arrow {
+    -webkit-appearance: menulist;
+    appearance: menulist;
+}
+
+/* ========== Buttons ========== */
+.btn-primary {
+    color: #fff;
+    background-color: var(--primary-hover);
+    border-color: var(--primary-border);
+}
+
+.btn-outline-primary {
+    border: 2px solid var(--primary-border) !important;
+    color: var(--text-secondary) !important;
+}
+
+    .btn-outline-primary:hover {
+        color: var(--text-secondary) !important;
+        background: var(--hover-bg-light) !important;
+        text-decoration: none !important;
+    }
+
+.btn.btn-outline-secondary {
+    color: var(--primary-color) !important;
+    border-color: var(--primary-color) !important;
+}
+
+button[disabled] {
+    border: 2px solid var(--border-gray) !important;
+}
+
+button.btn-outline-secondary:hover {
+    background-color: var(--primary-color) !important;
+}
+
+.btn.btn-outline-gray {
+    color: #6c757d !important;
+}
+
+/* ========== Primary Color Application ========== */
+.btn.btn-primary,
+.bg-primary,
+.btn.btn-secondary,
+.btn-secondary,
+th.bg-primary,
+tr.bg-primary,
+tr.bg-primary td,
+.card-header.bg-primary,
+tr.bg-secondary th,
+.bg-secondary,
+.btn.btn-secondary {
+    background-color: var(--primary-color) !important;
+    color: white !important;
+}
+
+/* ========== Cards ========== */
+.card .card-body {
+    padding: 18px;
+}
+
+.bt-primary .card-body {
+    border: 1px solid var(--border-light) !important;
+    border-top: 5px solid var(--primary-color) !important;
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    padding: 0 16px !important;
+}
+
+.card-header.bg-primary,
+.card-header.bg-primary h4,
+.card-header.bg-primary a,
+th.bg-primary {
+    color: #fff !important;
+}
+
+/* ========== Navigation ========== */
+a.nav-link {
+    color: #075290 !important;
+}
+
+li.nav-item {
+    margin-bottom: 0px;
+}
+
+a.active.nav-link {
+    border-top: 2px solid var(--primary-color) !important;
+}
+
+/* ========== Layout ========== */
+.content {
+    padding-top: 1.1rem;
+}
+
+.body-wrapper {
+    padding: 0px 6% !important;
+}
+
+/* ========== Validation States ========== */
+.valid.modified:not([type=checkbox]):not([type=radio]) {
+    outline: 1px solid var(--success-color);
+}
+
+.invalid {
+    outline: 1px solid var(--error-color);
+}
+
+.validation-message {
+    color: var(--error-color);
+}
+
+/* ========== Alert States ========== */
+.alert .warning-color {
+    color: var(--warning-color) !important;
+}
+
+/* ========== Background Colors ========== */
+.bg-green-t {
+    background-color: var(--green-bg);
+}
+
+/* ========== Blazor Error UI ========== */
+#blazor-error-ui {
+    background: lightyellow;
+    bottom: 0;
+    box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.2);
+    display: none;
+    left: 0;
+    padding: 0.6rem 1.25rem 0.7rem 1.25rem;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+}
+
+    #blazor-error-ui .dismiss {
+        cursor: pointer;
+        position: absolute;
+        right: 0.75rem;
+        top: 0.5rem;
+    }
+
+.blazor-error-boundary {
+    background: url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTYiIGhlaWdodD0iNDkiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIG92ZXJmbG93PSJoaWRkZW4iPjxkZWZzPjxjbGlwUGF0aCBpZD0iY2xpcDAiPjxyZWN0IHg9IjIzNSIgeT0iNTEiIHdpZHRoPSI1NiIgaGVpZ2h0PSI0OSIvPjwvY2xpcFBhdGg+PC9kZWZzPjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMCkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0yMzUgLTUxKSI+PHBhdGggZD0iTTI2My41MDYgNTFDMjY0LjcxNyA1MSAyNjUuODEzIDUxLjQ4MzcgMjY2LjYwNiA1Mi4yNjU4TDI2Ny4wNTIgNTIuNzk4NyAyNjcuNTM5IDUzLjYyODMgMjkwLjE4NSA5Mi4xODMxIDI5MC41NDUgOTIuNzk1IDI5MC42NTYgOTIuOTk2QzI5MC44NzcgOTMuNTEzIDI5MSA5NC4wODE1IDI5MSA5NC42NzgyIDI5MSA5Ny4wNjUxIDI4OS4wMzggOTkgMjg2LjYxNyA5OUwyNDAuMzgzIDk5QzIzNy45NjMgOTkgMjM2IDk3LjA2NTEgMjM2IDk0LjY3ODIgMjM2IDk0LjM3OTkgMjM2LjAzMSA5NC4wODg2IDIzNi4wODkgOTMuODA3MkwyMzYuMzM4IDkzLjAxNjIgMjM2Ljg1OCA5Mi4xMzE0IDI1OS40NzMgNTMuNjI5NCAyNTkuOTYxIDUyLjc5ODUgMjYwLjQwNyA1Mi4yNjU4QzI2MS4yIDUxLjQ4MzcgMjYyLjI5NiA1MSAyNjMuNTA2IDUxWk0yNjMuNTg2IDY2LjAxODNDMjYwLjczNyA2Ni4wMTgzIDI1OS4zMTMgNjcuMTI0NSAyNTkuMzEzIDY5LjMzNyAyNTkuMzEzIDY5LjYxMDIgMjU5LjMzMiA2OS44NjA4IDI1OS4zNzEgNzAuMDg4N0wyNjEuNzk1IDg0LjAxNjEgMjY1LjM4IDg0LjAxNjEgMjY3LjgyMSA2OS43NDc1QzI2Ny44NiA2OS43MzA5IDI2Ny44NzkgNjkuNTg3NyAyNjcuODc5IDY5LjMxNzkgMjY3Ljg3OSA2Ny4xMTgyIDI2Ni40NDggNjYuMDE4MyAyNjMuNTg2IDY2LjAxODNaTTI2My41NzYgODYuMDU0N0MyNjEuMDQ5IDg2LjA1NDcgMjU5Ljc4NiA4Ny4zMDA1IDI1OS43ODYgODkuNzkyMSAyNTkuNzg2IDkyLjI4MzcgMjYxLjA0OSA5My41Mjk1IDI2My41NzYgOTMuNTI5NSAyNjYuMTE2IDkzLjUyOTUgMjY3LjM4NyA5Mi4yODM3IDI2Ny4zODcgODkuNzkyMSAyNjcuMzg3IDg3LjMwMDUgMjY2LjExNiA4Ni4wNTQ3IDI2My41NzYgODYuMDU0N1oiIGZpbGw9IiNGRkU1MDAiIGZpbGwtcnVsZT0iZXZlbm9kZCIvPjwvZz48L3N2Zz4=) no-repeat 1rem/1.8rem, #b32121;
+    padding: 1rem 1rem 1rem 3.7rem;
+    color: white;
+}
+
+    .blazor-error-boundary::after {
+        content: "An error has occurred."
+    }
+
+/* ========== Media Queries ========== */
+@media print {
+    header [aria-label="Header"] {
+        height: 80px;
+    }
+}
+
+.btnAnswer.text-black {
+    color: black !important;
+}

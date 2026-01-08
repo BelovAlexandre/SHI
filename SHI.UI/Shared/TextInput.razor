@@ -1,0 +1,9 @@
+﻿@inherits Microsoft.AspNetCore.Components.Forms.InputText
+<input @attributes="@AdditionalAttributes" type="@InputType" pattern="@InputPattern" class="@CssClass" @bind="@CurrentValueAsString" @bind:event="oninput" />
+
+@code {
+    [Parameter]
+    public string? InputType { get; set; }
+    [Parameter]
+    public string? InputPattern { get; set; }
+}

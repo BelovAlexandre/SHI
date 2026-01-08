@@ -1,0 +1,67 @@
+﻿@page "/default/ResetRN"
+
+
+@using SHI.UI.Services.Base;
+@inject IClient httpClient
+@inject AuthenticationStateProvider AuthenticationStateProvider
+@inject NavigationManager navManager
+@inject IConfiguration Configuration
+@inject IHttpContextAccessor httpContextAccessor
+@inject IJSRuntime JSRuntime
+
+<h2 class="h3">Reset Reference Number</h2>
+
+<PageTitle>@title</PageTitle>
+
+@if (string.IsNullOrEmpty(message) == false)
+{
+    <div class="alert alert-danger">
+        @((MarkupString)message)
+    </div>
+}
+
+@if (string.IsNullOrEmpty(newRefNum) == false)
+{
+
+    <div class="alert alert-success">
+        <div>
+            <b>Your reference number has been reset and emailed to your team.</b>
+        </div>
+        <div>
+            Your new reference number for SHI is: <strong>@newRefNum</strong><br />
+            Please use the new reference number for future visits to this site.
+        </div>
+    </div>
+    <a href="/default/SHIHome" title="go back to login page" class="d-block mb-3">Return to SHI home</a>
+}
+else
+{
+    <div class="alert alert-danger align-items-start d-flex mb-4" role="alert">
+        <i class="fa-solid fa-triangle-exclamation me-2 text-war warning-color"></i>
+        <span>
+            <strong class="warning-color">Warning</strong><br />
+            The reference number is the unique code by which you and your team members can access your SHI assessment.
+            If you reset your reference number, the current number will no longer work and the new number will be emailed
+            to you and all team members. You will need to use the new reference number for future visits to the site.
+        </span>
+    </div>
+
+    <div class="">
+        <button type="submit" class="btn btn-primary text-decoration-none mr-2" @onclick="HandleUpdate">Reset Reference Number</button><span>&nbsp;&nbsp;</span>
+        <a href="/default/SHIHome" class="btn btn-outline-primary border-3 text-decoration-none text-gray-d1" title="go back to login page" style="width: 150px;border-color:#005eaa">Cancel</a>
+        <br />
+        <br />
+    </div>
+
+
+   
+}
+
+@code {
+
+    [Parameter]
+    public string? newRefNum { get; set; }
+    [Parameter]
+    public string TeamId { get; set; }
+
+}

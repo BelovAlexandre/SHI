@@ -1,0 +1,35 @@
+﻿@page "/default/Logout"
+@layout NoTopNavLayout
+@inject SHI.UI.Services.MetricsService  MetricsService
+
+
+
+<PageTitle>@title</PageTitle>
+
+<div class="position-relative">
+    <div class="align-items-center justify-content-center row mb-5 position-fixed noAccessWrapper z-10">
+        <div class="card shadow col-4">
+            <div class="card-body p-3 border rounded-bottom text-center">
+                <h2 class="card-title mb-3">You've been logged out</h2>
+                <p class="card-text">
+                    Please log back in
+                </p>
+                <a href="default/login" class="btn btn-primary mb-3 mt-2 text-decoration-none">Log In</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+@code {
+    private string title = "DASH SHI | Logout | CDC";
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            await MetricsService.InvokeMetricsAsync();
+        }
+
+    }
+}
+

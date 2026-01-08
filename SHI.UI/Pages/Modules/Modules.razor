@@ -1,0 +1,131 @@
+﻿@page "/Modules/Modules/{indexID:int?}"
+@using SHI.UI.Services.Base;
+@using AutoMapper;
+@using SHI.UI.Data;
+@inject AuthenticationStateProvider AuthenticationStateProvider
+@inject NavigationManager navManager
+@inject IConfiguration Configuration
+@inject IClient httpClient
+@inject IMapper mapper
+@inject AuthenticationStateProvider AuthenticationStateProvider
+@inject NavigationManager navManager
+@inject IConfiguration Configuration
+@inject IHttpContextAccessor httpContextAccessor
+@inject Blazored.SessionStorage.ISessionStorageService sessionStorage
+
+
+<PageTitle>@title</PageTitle>
+@if (string.IsNullOrEmpty(message) == false)
+{
+    <div class="alert alert-danger">
+        @((MarkupString)message)
+    </div>
+}
+
+<LoadingSpinner IsVisible="@isUpdatingQuestion" loaderMsg="@loaderMsg"></LoadingSpinner>
+<div class="row">
+    <ModuleNavigation indexID="@indexID"></ModuleNavigation>
+</div>
+
+<div class="row">
+    <section class="mt-4 module-main-wrapper">
+        <div class="mb-5 module-export-wrapper">
+            <span class="col-6 px-0 d-print-none">Select a Module and begin answering the Discussion Questions.</span>
+            <span class="col-12 mb-3 mt-5 px-0 d-print-none float-end">All Modules- Scorecard Summary</span>
+            <div class="col-12 px-0">
+                <button type="button" class="btn btn-primary me-3 text-decoration-none d-print-none" @onclick="ExportToExcel">
+                    <span class="txtExportExcel underline-on-hover">Export to Excel</span>
+                </button>
+                <button type="button" class="float-end btn btn-primary text-decoration-none d-print-none">
+                    <span class="txtExportPdf underline-on-hover" @onclick="SaveToPdf">Save as PDF</span>
+                </button>
+            </div>
+        </div>
+        @if (moduleViewDatas != null && moduleViewDatas.Any())
+        {
+            @foreach (ModuleViewData item in moduleViewDatas)
+            {
+                <div class="row mb-5 module-wrapper">
+                    <div class="card bt-5 bt-primary mb-3">
+                        <div class="card-body">
+                            <div class="row">
+                                <div class="col-9">
+                                    <h3>
+                                        Module @item.DispModule
+
+                                    </h3>
+                                </div>
+                                <div class="@item.ModuleWrapperStyle"><i class="@item.ModuleStatusStyle"></i>@item.ModuleStatus</div>
+
+                                @if (item.vMimages != null && item.vMimages.Any())
+                                {
+                                    <div class="mt-3">
+                                        <span class="fw-bold healthTopics float-start me-3">Health Topics: </span>
+
+                                        @foreach (VMimage vMimage in item.vMimages)
+                                        {
+
+                                            <span class="me-3"><img src="@vMimage.ImagePatch" class="me-1" alt="@vMimage.ImageTitle" /> @vMimage.ImageTitle</span>
+
+                                        }
+                                    </div>
+                                }
+
+                                @if (item.IsNoQuestionOrCompleted)
+                                {
+                                    <p class="mt-2">This module contains no Physical Activity, Tobacco Use or cross-cutting questions.</p>
+                                }
+                                else
+                                {
+                                    @if (isOldShiValue == "false")
+                                    {
+                                        <div class="col-12 mt-2">
+                                            <a class="underline-on-hover me-2" href="@item.DiscussionQuestionLink">Discussion Questions:</a><b>@item.DiscussionQuestionStatus</b>
+                                        </div>
+                                        <div class="my-3 col-9">
+                                            <a class="underline-on-hover me-2" href="@item.ScorecardLink">Scorecard and Planning Questions:</a><b>@item.ScoreCardQuestionsStatus</b>
+                                        </div>
+                                    }
+                                    else
+                                    {
+                                        <div class="col-12 mt-2">
+                                            <span class="me-2">Discussion Questions:</span><b>@item.DiscussionQuestionStatus</b>
+                                        </div>
+                                        <div class="my-3 col-9">
+                                            <span class="me-2">Scorecard and Planning Questions:</span><b>@item.ScoreCardQuestionsStatus</b>
+                                        </div>
+                                    }
+
+                                    <div class="col-3 text-end">
+                                        @if (isOldShiValue == "true" && item.ButtonText == "Review")
+                                        {
+                                            <a class="underline-on-hover btn btn-primary d-print-none me-0" href="@item.ButtonNavigateURL">@item.ButtonText</a>
+                                        }
+                                        else if (isOldShiValue != "true")
+                                        {
+                                            <a class="underline-on-hover btn btn-primary d-print-none me-0" href="@item.ButtonNavigateURL">@item.ButtonText</a>
+                                        }
+                                    </div>
+
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    </section>
+</div>
+@code {
+    [Parameter] public int? indexID { get; set; }
+    [Parameter] public string? shiName { get; set; }
+    [Parameter] public string? shiEdition { get; set; }
+    [Parameter] public string? shiCreatedOn { get; set; }
+    [Parameter] public string? shiLastActivity { get; set; }
+    [Parameter] public int editionId { get; set; }
+    [Parameter] public string strEditionData { get; set; }
+    [Parameter] public bool IsReadOnly { get; set; } = false;
+    protected bool isUpdatingQuestion = true;
+    protected string loaderMsg = "Loading";
+
+}

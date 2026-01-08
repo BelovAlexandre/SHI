@@ -1,0 +1,12 @@
+﻿.btnDelete {
+    color: #075290;
+}
+
+    .btnDelete:hover {
+        text-decoration: underline;
+    }
+
+    .close:focus, .btnDelete:focus {
+        outline: dashed 2px rgba(255,102,1,.9);
+        outline-offset: 3px;
+    }

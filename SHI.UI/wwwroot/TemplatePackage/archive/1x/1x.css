@@ -1,0 +1,56 @@
+#homeward,
+#branding-logo,
+#nav-container > div.related,
+#breadBox,
+.pageOptions-horizontal,
+#content-secondary,
+#siteinfo,
+.last-updated {
+    display:none;
+}
+
+#AZlist-container{
+    display:none;
+}
+
+/* For no recognized TP Versions */
+
+#generalWrapper {
+    position: relative;
+}
+
+/* Scope intended to pages like  https://www.cdc.gov/media/mmwrnews/2008/n080828.htm */
+#generalWrapper > #frame #cdcftrnavlist, #generalWrapper > #frame #ftraddressbar, #generalWrapper > #frame #date-modified {
+    display:none;
+}
+
+#generalWrapper > #frame > #header_wrapper {
+    display:none;
+}
+
+/* Scope intended to pages that are TP 0.2.0 */
+
+#generalWrapper > #cdcHeader {
+    display:none;
+}
+
+#generalWrapper > #skipMenu,
+#generalWrapper > #elearnbar,
+#generalWrapper > #courseTitle,
+#generalWrapper > #mainBody,
+#generalWrapper > #datestamp,
+#generalWrapper > #courseFooter,
+#generalWrapper > #metrics {
+    position: relative;
+    top:0;
+}
+
+/* Scope intended to pages that are like https://www.cdc.gov/media/mmwrnews/2000/n2k0310.htm */
+
+#generalWrapper > table:nth-of-type(1) {
+    display:none;
+}
+
+#nav ul ul {
+	display: none;
+}

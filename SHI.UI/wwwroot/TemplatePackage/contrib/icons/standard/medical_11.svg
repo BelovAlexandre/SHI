@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <title>medical_11</title>
+    <rect x="-0.35" y="33.94" width="11.91" height="0.99" transform="translate(-22.72 14.06) rotate(-45.02)" />
+    <path d="M16.17,30.35,9.69,23.87l14-14,6.48,6.48ZM11.1,23.87,16.17,29,28.75,16.37l-5.08-5.08Z" />
+    <path d="M11,32.08l-3-3,4.17-4.17,3,3Zm-1.61-3L11,30.68l2.76-2.76-1.6-1.61Z" />
+    <rect x="25.82" y="6.92" width="8.98" height="0.99" transform="translate(3.64 23.62) rotate(-45.02)" />
+    <rect x="34.15" y="-0.32" width="0.99" height="11.43" transform="translate(6.33 26.08) rotate(-45)" />
+    <rect x="28.13" y="9.23" width="8.98" height="0.99" transform="translate(2.68 25.93) rotate(-45.02)" />
+    <rect x="22.31" y="8.5" width="0.99" height="2.45" transform="translate(-0.2 18.98) rotate(-45)" />
+    <rect x="29.82" y="16.01" width="0.99" height="2.45" transform="translate(-3.31 26.48) rotate(-45)" />
+    <rect x="14.52" y="19.93" width="0.99" height="3.27" transform="translate(-10.85 16.93) rotate(-45)" />
+    <rect x="17.4" y="17.04" width="0.99" height="3.27" transform="translate(-7.96 18.13) rotate(-45)" />
+    <rect x="20.29" y="14.16" width="0.99" height="3.27" transform="translate(-5.08 19.33) rotate(-45.01)" />
+</svg>

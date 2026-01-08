@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40">
+	<defs>
+		<style>.cls-1{fill:#d2dbe0;}.cls-2{fill:#ec1f80;}.cls-3{fill:#3664ae;}</style>
+	</defs>
+	<title>flickr</title>
+	<rect class="cls-1" x="1" y="1" width="38" height="38" rx="6.23"/>
+	<path class="cls-2" d="M32.89,20a5.62,5.62,0,1,1-5.62-5.62A5.62,5.62,0,0,1,32.89,20Z"/>
+	<path class="cls-3" d="M18.35,20a5.62,5.62,0,1,1-5.62-5.62A5.62,5.62,0,0,1,18.35,20Z"/>
+</svg>

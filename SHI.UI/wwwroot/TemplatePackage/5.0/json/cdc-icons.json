@@ -1,0 +1,952 @@
+{
+	"alert-01": {
+		"src": "svgs/alert_01.svg",
+		"code": "f101",
+		"class": "cdc-icon-alert-01"
+	},
+	"alert-02": {
+		"src": "svgs/alert_02.svg",
+		"code": "f102",
+		"class": "cdc-icon-alert-02"
+	},
+	"alert-03": {
+		"src": "svgs/alert_03.svg",
+		"code": "f103",
+		"class": "cdc-icon-alert-03"
+	},
+	"alert-04": {
+		"src": "svgs/alert_04.svg",
+		"code": "f104",
+		"class": "cdc-icon-alert-04"
+	},
+	"alert-05": {
+		"src": "svgs/alert_05.svg",
+		"code": "f105",
+		"class": "cdc-icon-alert-05"
+	},
+	"alert-06": {
+		"src": "svgs/alert_06.svg",
+		"code": "f106",
+		"class": "cdc-icon-alert-06"
+	},
+	"badge-01": {
+		"src": "svgs/badge_01.svg",
+		"code": "f107",
+		"class": "cdc-icon-badge-01"
+	},
+	"badge-03": {
+		"src": "svgs/badge_03.svg",
+		"code": "f108",
+		"class": "cdc-icon-badge-03"
+	},
+	"badge-04": {
+		"src": "svgs/badge_04.svg",
+		"code": "f109",
+		"class": "cdc-icon-badge-04"
+	},
+	"badge-05": {
+		"src": "svgs/badge_05.svg",
+		"code": "f10a",
+		"class": "cdc-icon-badge-05"
+	},
+	"bag-01": {
+		"src": "svgs/bag_01.svg",
+		"code": "f10b",
+		"class": "cdc-icon-bag-01"
+	},
+	"book-01": {
+		"src": "svgs/book_01.svg",
+		"code": "f10c",
+		"class": "cdc-icon-book-01"
+	},
+	"book-02": {
+		"src": "svgs/book_02.svg",
+		"code": "f10d",
+		"class": "cdc-icon-book-02"
+	},
+	"bookmark-01": {
+		"src": "svgs/bookmark_01.svg",
+		"code": "f10e",
+		"class": "cdc-icon-bookmark-01"
+	},
+	"bookmark-data-fill": {
+		"src": "svgs/bootstrap/bookmark-data-fill.svg",
+		"code": "f1bc",
+		"class": "cdc-icon-bookmark-data-fill"
+	},
+	"bookmark-quote-fill": {
+		"src": "svgs/bootstrap/bookmark-quote-fill.svg",
+		"code": "f1bd",
+		"class": "cdc-icon-bookmark-quote-fill"
+	},
+	"bookmark-star": {
+		"src": "svgs/bootstrap/bookmark-star.svg",
+		"code": "f110",
+		"class": "cdc-icon-bookmark-star"
+	},
+	"bookmark-star-fill": {
+		"src": "svgs/bootstrap/bookmark-star-fill.svg",
+		"code": "f10f",
+		"class": "cdc-icon-bookmark-star-fill"
+	},
+	"bookmark-warning-fill": {
+		"src": "svgs/bootstrap/bookmark-warning-fill.svg",
+		"code": "f1be",
+		"class": "cdc-icon-bookmark-warning-fill"
+	},
+	"bookmarks": {
+		"src": "svgs/bootstrap/bookmarks.svg",
+		"code": "f112",
+		"class": "cdc-icon-bookmarks"
+	},
+	"bookmarks-fill": {
+		"src": "svgs/bootstrap/bookmarks-fill.svg",
+		"code": "f111",
+		"class": "cdc-icon-bookmarks-fill"
+	},
+	"brain-01": {
+		"src": "svgs/brain_01.svg",
+		"code": "f113",
+		"class": "cdc-icon-brain-01"
+	},
+	"building-01": {
+		"src": "svgs/building_01.svg",
+		"code": "f114",
+		"class": "cdc-icon-building-01"
+	},
+	"building-02": {
+		"src": "svgs/building_02.svg",
+		"code": "f115",
+		"class": "cdc-icon-building-02"
+	},
+	"building-03": {
+		"src": "svgs/building_03.svg",
+		"code": "f116",
+		"class": "cdc-icon-building-03"
+	},
+	"building-04": {
+		"src": "svgs/building_04.svg",
+		"code": "f117",
+		"class": "cdc-icon-building-04"
+	},
+	"calendar-01": {
+		"src": "svgs/calendar_01.svg",
+		"code": "f118",
+		"class": "cdc-icon-calendar-01"
+	},
+	"cancer-01": {
+		"src": "svgs/cancer_01.svg",
+		"code": "f119",
+		"class": "cdc-icon-cancer-01"
+	},
+	"candle-01": {
+		"src": "svgs/candle_01.svg",
+		"code": "f11a",
+		"class": "cdc-icon-candle-01"
+	},
+	"chart-01": {
+		"src": "svgs/chart_01.svg",
+		"code": "f11b",
+		"class": "cdc-icon-chart-01"
+	},
+	"chart-02": {
+		"src": "svgs/chart_02.svg",
+		"code": "f11c",
+		"class": "cdc-icon-chart-02"
+	},
+	"chart-03": {
+		"src": "svgs/chart_03.svg",
+		"code": "f11d",
+		"class": "cdc-icon-chart-03"
+	},
+	"chart-04": {
+		"src": "svgs/chart_04.svg",
+		"code": "f11e",
+		"class": "cdc-icon-chart-04"
+	},
+	"chat-01": {
+		"src": "svgs/chat_01.svg",
+		"code": "f11f",
+		"class": "cdc-icon-chat-01"
+	},
+	"cleaning-03": {
+		"src": "svgs/cleaning_03.svg",
+		"code": "f120",
+		"class": "cdc-icon-cleaning-03"
+	},
+	"clipboard-01": {
+		"src": "svgs/clipboard_01.svg",
+		"code": "f121",
+		"class": "cdc-icon-clipboard-01"
+	},
+	"close": {
+		"src": "svgs/close.svg",
+		"code": "f122",
+		"class": "cdc-icon-close"
+	},
+	"clothes-01": {
+		"src": "svgs/clothes_01.svg",
+		"code": "f123",
+		"class": "cdc-icon-clothes-01"
+	},
+	"comment3": {
+		"src": "svgs/comment3.svg",
+		"code": "f124",
+		"class": "cdc-icon-comment3"
+	},
+	"covid-report": {
+		"src": "svgs/covid_report.svg",
+		"code": "f125",
+		"class": "cdc-icon-covid-report"
+	},
+	"covid-test": {
+		"src": "svgs/covid_test.svg",
+		"code": "f126",
+		"class": "cdc-icon-covid-test"
+	},
+	"digital-thermometer": {
+		"src": "svgs/digital-thermometer.svg",
+		"code": "f127",
+		"class": "cdc-icon-digital-thermometer"
+	},
+	"direction-01": {
+		"src": "svgs/direction_01.svg",
+		"code": "f128",
+		"class": "cdc-icon-direction-01"
+	},
+	"double-arrow": {
+		"src": "svgs/double_arrow.svg",
+		"code": "f129",
+		"class": "cdc-icon-double-arrow"
+	},
+	"ecig-01": {
+		"src": "svgs/ecig_01.svg",
+		"code": "f12a",
+		"class": "cdc-icon-ecig-01"
+	},
+	"ecig-02": {
+		"src": "svgs/ecig_02.svg",
+		"code": "f12b",
+		"class": "cdc-icon-ecig-02"
+	},
+	"ecig-03": {
+		"src": "svgs/ecig_03.svg",
+		"code": "f12c",
+		"class": "cdc-icon-ecig-03"
+	},
+	"ecigs": {
+		"src": "svgs/ecigs.svg",
+		"code": "f12d",
+		"class": "cdc-icon-ecigs"
+	},
+	"email": {
+		"src": "svgs/email.svg",
+		"code": "f12e",
+		"class": "cdc-icon-email"
+	},
+	"epub": {
+		"src": "svgs/file-types/epub.svg",
+		"code": "f130",
+		"class": "cdc-icon-epub"
+	},
+	"excel": {
+		"src": "svgs/file-types/excel.svg",
+		"code": "f131",
+		"class": "cdc-icon-excel"
+	},
+	"external": {
+		"src": "svgs/file-types/external.svg",
+		"code": "f132",
+		"class": "cdc-icon-external"
+	},
+	"eye-01": {
+		"src": "svgs/eye_01.svg",
+		"code": "f12f",
+		"class": "cdc-icon-eye-01"
+	},
+	"facebook": {
+		"src": "svgs/social/facebook.svg",
+		"code": "f1b2",
+		"class": "cdc-icon-facebook"
+	},
+	"file": {
+		"src": "svgs/file-types/file.svg",
+		"code": "f133",
+		"class": "cdc-icon-file"
+	},
+	"food-01": {
+		"src": "svgs/food_01.svg",
+		"code": "f13f",
+		"class": "cdc-icon-food-01"
+	},
+	"food-02": {
+		"src": "svgs/food_02.svg",
+		"code": "f140",
+		"class": "cdc-icon-food-02"
+	},
+	"food-04": {
+		"src": "svgs/food_04.svg",
+		"code": "f141",
+		"class": "cdc-icon-food-04"
+	},
+	"food-05": {
+		"src": "svgs/food_05.svg",
+		"code": "f142",
+		"class": "cdc-icon-food-05"
+	},
+	"handwashing": {
+		"src": "svgs/handwashing.svg",
+		"code": "f143",
+		"class": "cdc-icon-handwashing"
+	},
+	"hazard-01": {
+		"src": "svgs/hazard_01.svg",
+		"code": "f144",
+		"class": "cdc-icon-hazard-01"
+	},
+	"hazard-02": {
+		"src": "svgs/hazard_02.svg",
+		"code": "f145",
+		"class": "cdc-icon-hazard-02"
+	},
+	"hazard-03": {
+		"src": "svgs/hazard_03.svg",
+		"code": "f146",
+		"class": "cdc-icon-hazard-03"
+	},
+	"hazard-04": {
+		"src": "svgs/hazard_04.svg",
+		"code": "f147",
+		"class": "cdc-icon-hazard-04"
+	},
+	"hazard-05": {
+		"src": "svgs/hazard_05.svg",
+		"code": "f148",
+		"class": "cdc-icon-hazard-05"
+	},
+	"heart-01": {
+		"src": "svgs/heart_01.svg",
+		"code": "f149",
+		"class": "cdc-icon-heart-01"
+	},
+	"hospital-01": {
+		"src": "svgs/hospital_01.svg",
+		"code": "f14a",
+		"class": "cdc-icon-hospital-01"
+	},
+	"html": {
+		"src": "svgs/file-types/html.svg",
+		"code": "f134",
+		"class": "cdc-icon-html"
+	},
+	"image": {
+		"src": "svgs/file-types/image.svg",
+		"code": "f135",
+		"class": "cdc-icon-image"
+	},
+	"instagram": {
+		"src": "svgs/social/instagram.svg",
+		"code": "f1b3",
+		"class": "cdc-icon-instagram"
+	},
+	"js": {
+		"src": "svgs/file-types/js.svg",
+		"code": "f136",
+		"class": "cdc-icon-js"
+	},
+	"kidney-01": {
+		"src": "svgs/kidney_01.svg",
+		"code": "f14b",
+		"class": "cdc-icon-kidney-01"
+	},
+	"lab-02": {
+		"src": "svgs/lab_02.svg",
+		"code": "f14c",
+		"class": "cdc-icon-lab-02"
+	},
+	"lab-03": {
+		"src": "svgs/lab_03.svg",
+		"code": "f14d",
+		"class": "cdc-icon-lab-03"
+	},
+	"lab-04": {
+		"src": "svgs/lab_04.svg",
+		"code": "f14e",
+		"class": "cdc-icon-lab-04"
+	},
+	"lab-05": {
+		"src": "svgs/lab_05.svg",
+		"code": "f14f",
+		"class": "cdc-icon-lab-05"
+	},
+	"lab-06": {
+		"src": "svgs/lab_06.svg",
+		"code": "f150",
+		"class": "cdc-icon-lab-06"
+	},
+	"lab-07": {
+		"src": "svgs/lab_07.svg",
+		"code": "f151",
+		"class": "cdc-icon-lab-07"
+	},
+	"link-01": {
+		"src": "svgs/link_01.svg",
+		"code": "f152",
+		"class": "cdc-icon-link-01"
+	},
+	"linkedin": {
+		"src": "svgs/social/linkedin.svg",
+		"code": "f1b4",
+		"class": "cdc-icon-linkedin"
+	},
+	"lock-01": {
+		"src": "svgs/lock_01.svg",
+		"code": "f153",
+		"class": "cdc-icon-lock-01"
+	},
+	"magnify": {
+		"src": "svgs/magnify.svg",
+		"code": "f154",
+		"class": "cdc-icon-magnify"
+	},
+	"map-01": {
+		"src": "svgs/map_01.svg",
+		"code": "f155",
+		"class": "cdc-icon-map-01"
+	},
+	"map-02": {
+		"src": "svgs/map_02.svg",
+		"code": "f156",
+		"class": "cdc-icon-map-02"
+	},
+	"map-marker-radius": {
+		"src": "svgs/map-marker-radius.svg",
+		"code": "f157",
+		"class": "cdc-icon-map-marker-radius"
+	},
+	"mask": {
+		"src": "svgs/mask.svg",
+		"code": "f158",
+		"class": "cdc-icon-mask"
+	},
+	"media": {
+		"src": "svgs/file-types/media.svg",
+		"code": "f137",
+		"class": "cdc-icon-media"
+	},
+	"medical-01": {
+		"src": "svgs/medical_01.svg",
+		"code": "f159",
+		"class": "cdc-icon-medical-01"
+	},
+	"medical-02": {
+		"src": "svgs/medical_02.svg",
+		"code": "f15a",
+		"class": "cdc-icon-medical-02"
+	},
+	"medical-03": {
+		"src": "svgs/medical_03.svg",
+		"code": "f15b",
+		"class": "cdc-icon-medical-03"
+	},
+	"medical-04": {
+		"src": "svgs/medical_04.svg",
+		"code": "f15c",
+		"class": "cdc-icon-medical-04"
+	},
+	"medical-05": {
+		"src": "svgs/medical_05.svg",
+		"code": "f15d",
+		"class": "cdc-icon-medical-05"
+	},
+	"medical-06": {
+		"src": "svgs/medical_06.svg",
+		"code": "f15e",
+		"class": "cdc-icon-medical-06"
+	},
+	"medical-07": {
+		"src": "svgs/medical_07.svg",
+		"code": "f15f",
+		"class": "cdc-icon-medical-07"
+	},
+	"medical-08": {
+		"src": "svgs/medical_08.svg",
+		"code": "f160",
+		"class": "cdc-icon-medical-08"
+	},
+	"medical-09": {
+		"src": "svgs/medical_09.svg",
+		"code": "f161",
+		"class": "cdc-icon-medical-09"
+	},
+	"medical-10": {
+		"src": "svgs/medical_10.svg",
+		"code": "f162",
+		"class": "cdc-icon-medical-10"
+	},
+	"medical-11": {
+		"src": "svgs/medical_11.svg",
+		"code": "f163",
+		"class": "cdc-icon-medical-11"
+	},
+	"minus": {
+		"src": "svgs/minus.svg",
+		"code": "f1ba",
+		"class": "cdc-icon-minus"
+	},
+	"money-01": {
+		"src": "svgs/money_01.svg",
+		"code": "f164",
+		"class": "cdc-icon-money-01"
+	},
+	"mpox-heavy": {
+		"src": "svgs/mpox-heavy.svg",
+		"code": "f166",
+		"class": "cdc-icon-mpox-heavy"
+	},
+	"mpox-heavy-strike": {
+		"src": "svgs/mpox-heavy-strike.svg",
+		"code": "f165",
+		"class": "cdc-icon-mpox-heavy-strike"
+	},
+	"mpox-light": {
+		"src": "svgs/mpox-light.svg",
+		"code": "f168",
+		"class": "cdc-icon-mpox-light"
+	},
+	"mpox-light-strike": {
+		"src": "svgs/mpox-light-strike.svg",
+		"code": "f167",
+		"class": "cdc-icon-mpox-light-strike"
+	},
+	"mpox-medium": {
+		"src": "svgs/mpox-medium.svg",
+		"code": "f16a",
+		"class": "cdc-icon-mpox-medium"
+	},
+	"mpox-medium-strike": {
+		"src": "svgs/mpox-medium-strike.svg",
+		"code": "f169",
+		"class": "cdc-icon-mpox-medium-strike"
+	},
+	"n95": {
+		"src": "svgs/n95.svg",
+		"code": "f16b",
+		"class": "cdc-icon-n95"
+	},
+	"no-01": {
+		"src": "svgs/no_01.svg",
+		"code": "f16c",
+		"class": "cdc-icon-no-01"
+	},
+	"paper-01": {
+		"src": "svgs/paper_01.svg",
+		"code": "f16d",
+		"class": "cdc-icon-paper-01"
+	},
+	"paper-02": {
+		"src": "svgs/paper_02.svg",
+		"code": "f16e",
+		"class": "cdc-icon-paper-02"
+	},
+	"paper-03": {
+		"src": "svgs/paper_03.svg",
+		"code": "f16f",
+		"class": "cdc-icon-paper-03"
+	},
+	"pdf": {
+		"src": "svgs/file-types/pdf.svg",
+		"code": "f138",
+		"class": "cdc-icon-pdf"
+	},
+	"people-01": {
+		"src": "svgs/people_01.svg",
+		"code": "f170",
+		"class": "cdc-icon-people-01"
+	},
+	"people-02": {
+		"src": "svgs/people_02.svg",
+		"code": "f171",
+		"class": "cdc-icon-people-02"
+	},
+	"people-03": {
+		"src": "svgs/people_03.svg",
+		"code": "f172",
+		"class": "cdc-icon-people-03"
+	},
+	"people-04": {
+		"src": "svgs/people_04.svg",
+		"code": "f173",
+		"class": "cdc-icon-people-04"
+	},
+	"people-05": {
+		"src": "svgs/people_05.svg",
+		"code": "f174",
+		"class": "cdc-icon-people-05"
+	},
+	"people-06": {
+		"src": "svgs/people_06.svg",
+		"code": "f175",
+		"class": "cdc-icon-people-06"
+	},
+	"people-08": {
+		"src": "svgs/people_08.svg",
+		"code": "f176",
+		"class": "cdc-icon-people-08"
+	},
+	"people-09": {
+		"src": "svgs/people_09.svg",
+		"code": "f177",
+		"class": "cdc-icon-people-09"
+	},
+	"photo-01": {
+		"src": "svgs/photo_01.svg",
+		"code": "f178",
+		"class": "cdc-icon-photo-01"
+	},
+	"photo-02": {
+		"src": "svgs/photo_02.svg",
+		"code": "f179",
+		"class": "cdc-icon-photo-02"
+	},
+	"photo-03": {
+		"src": "svgs/photo_03.svg",
+		"code": "f17a",
+		"class": "cdc-icon-photo-03"
+	},
+	"photo-04": {
+		"src": "svgs/photo_04.svg",
+		"code": "f17b",
+		"class": "cdc-icon-photo-04"
+	},
+	"photo-05": {
+		"src": "svgs/photo_05.svg",
+		"code": "f17c",
+		"class": "cdc-icon-photo-05"
+	},
+	"pinterest": {
+		"src": "svgs/social/pinterest.svg",
+		"code": "f1b5",
+		"class": "cdc-icon-pinterest"
+	},
+	"plus": {
+		"src": "svgs/plus.svg",
+		"code": "f1bb",
+		"class": "cdc-icon-plus"
+	},
+	"ppt": {
+		"src": "svgs/file-types/ppt.svg",
+		"code": "f139",
+		"class": "cdc-icon-ppt"
+	},
+	"preschool": {
+		"src": "svgs/preschool.svg",
+		"code": "f17d",
+		"class": "cdc-icon-preschool"
+	},
+	"presentation-01": {
+		"src": "svgs/presentation_01.svg",
+		"code": "f17e",
+		"class": "cdc-icon-presentation-01"
+	},
+	"question-01": {
+		"src": "svgs/question_01.svg",
+		"code": "f17f",
+		"class": "cdc-icon-question-01"
+	},
+	"repellent": {
+		"src": "svgs/repellent.svg",
+		"code": "f180",
+		"class": "cdc-icon-repellent"
+	},
+	"rss": {
+		"src": "svgs/social/rss.svg",
+		"code": "f1b6",
+		"class": "cdc-icon-rss"
+	},
+	"sas": {
+		"src": "svgs/file-types/sas.svg",
+		"code": "f13a",
+		"class": "cdc-icon-sas"
+	},
+	"scale-01": {
+		"src": "svgs/scale_01.svg",
+		"code": "f181",
+		"class": "cdc-icon-scale-01"
+	},
+	"scale-02": {
+		"src": "svgs/scale_02.svg",
+		"code": "f182",
+		"class": "cdc-icon-scale-02"
+	},
+	"scale-tilted": {
+		"src": "svgs/scale-tilted.svg",
+		"code": "f183",
+		"class": "cdc-icon-scale-tilted"
+	},
+	"search-01": {
+		"src": "svgs/search_01.svg",
+		"code": "f184",
+		"class": "cdc-icon-search-01"
+	},
+	"search-02": {
+		"src": "svgs/search_02.svg",
+		"code": "f185",
+		"class": "cdc-icon-search-02"
+	},
+	"search-03": {
+		"src": "svgs/search_03.svg",
+		"code": "f186",
+		"class": "cdc-icon-search-03"
+	},
+	"settings-01": {
+		"src": "svgs/settings_01.svg",
+		"code": "f187",
+		"class": "cdc-icon-settings-01"
+	},
+	"smoking-01": {
+		"src": "svgs/smoking_01.svg",
+		"code": "f188",
+		"class": "cdc-icon-smoking-01"
+	},
+	"smoking-02": {
+		"src": "svgs/smoking_02.svg",
+		"code": "f189",
+		"class": "cdc-icon-smoking-02"
+	},
+	"snapchat": {
+		"src": "svgs/social/snapchat.svg",
+		"code": "f1b7",
+		"class": "cdc-icon-snapchat"
+	},
+	"sports-01": {
+		"src": "svgs/sports_01.svg",
+		"code": "f18a",
+		"class": "cdc-icon-sports-01"
+	},
+	"spraybottle": {
+		"src": "svgs/spraybottle.svg",
+		"code": "f18b",
+		"class": "cdc-icon-spraybottle"
+	},
+	"stack-01": {
+		"src": "svgs/stack_01.svg",
+		"code": "f18c",
+		"class": "cdc-icon-stack-01"
+	},
+	"stack-02": {
+		"src": "svgs/stack_02.svg",
+		"code": "f18d",
+		"class": "cdc-icon-stack-02"
+	},
+	"stack-03": {
+		"src": "svgs/stack_03.svg",
+		"code": "f18e",
+		"class": "cdc-icon-stack-03"
+	},
+	"stack-04": {
+		"src": "svgs/stack_04.svg",
+		"code": "f18f",
+		"class": "cdc-icon-stack-04"
+	},
+	"stats": {
+		"src": "svgs/file-types/stats.svg",
+		"code": "f13b",
+		"class": "cdc-icon-stats"
+	},
+	"swab": {
+		"src": "svgs/swab.svg",
+		"code": "f190",
+		"class": "cdc-icon-swab"
+	},
+	"symbol-01": {
+		"src": "svgs/symbol_01.svg",
+		"code": "f191",
+		"class": "cdc-icon-symbol-01"
+	},
+	"symptom1": {
+		"src": "svgs/symptom1.svg",
+		"code": "f192",
+		"class": "cdc-icon-symptom1"
+	},
+	"symptom2": {
+		"src": "svgs/symptom2.svg",
+		"code": "f193",
+		"class": "cdc-icon-symptom2"
+	},
+	"symptom3": {
+		"src": "svgs/symptom3.svg",
+		"code": "f194",
+		"class": "cdc-icon-symptom3"
+	},
+	"test-vial": {
+		"src": "svgs/test_vial.svg",
+		"code": "f195",
+		"class": "cdc-icon-test-vial"
+	},
+	"test-vials": {
+		"src": "svgs/test_vials.svg",
+		"code": "f196",
+		"class": "cdc-icon-test-vials"
+	},
+	"tick": {
+		"src": "svgs/tick.svg",
+		"code": "f197",
+		"class": "cdc-icon-tick"
+	},
+	"tools-01": {
+		"src": "svgs/tools_01.svg",
+		"code": "f198",
+		"class": "cdc-icon-tools-01"
+	},
+	"tools-02": {
+		"src": "svgs/tools_02.svg",
+		"code": "f199",
+		"class": "cdc-icon-tools-02"
+	},
+	"tools-03": {
+		"src": "svgs/tools_03.svg",
+		"code": "f19a",
+		"class": "cdc-icon-tools-03"
+	},
+	"tools-04": {
+		"src": "svgs/tools_04.svg",
+		"code": "f19b",
+		"class": "cdc-icon-tools-04"
+	},
+	"travel-01": {
+		"src": "svgs/travel_01.svg",
+		"code": "f19c",
+		"class": "cdc-icon-travel-01"
+	},
+	"travel-02": {
+		"src": "svgs/travel_02.svg",
+		"code": "f19d",
+		"class": "cdc-icon-travel-02"
+	},
+	"tweezers": {
+		"src": "svgs/tweezers.svg",
+		"code": "f19e",
+		"class": "cdc-icon-tweezers"
+	},
+	"twitter": {
+		"src": "svgs/social/twitter.svg",
+		"code": "f1b8",
+		"class": "cdc-icon-twitter"
+	},
+	"txt": {
+		"src": "svgs/file-types/txt.svg",
+		"code": "f13c",
+		"class": "cdc-icon-txt"
+	},
+	"ventilation": {
+		"src": "svgs/ventilation.svg",
+		"code": "f19f",
+		"class": "cdc-icon-ventilation"
+	},
+	"vial-neg": {
+		"src": "svgs/vial_neg.svg",
+		"code": "f1a0",
+		"class": "cdc-icon-vial-neg"
+	},
+	"vial-pos": {
+		"src": "svgs/vial_pos.svg",
+		"code": "f1a1",
+		"class": "cdc-icon-vial-pos"
+	},
+	"video-01": {
+		"src": "svgs/video_01.svg",
+		"code": "f1a2",
+		"class": "cdc-icon-video-01"
+	},
+	"video-02": {
+		"src": "svgs/video_02.svg",
+		"code": "f1a3",
+		"class": "cdc-icon-video-02"
+	},
+	"video-03": {
+		"src": "svgs/video_03.svg",
+		"code": "f1a4",
+		"class": "cdc-icon-video-03"
+	},
+	"video-04": {
+		"src": "svgs/video_04.svg",
+		"code": "f1a5",
+		"class": "cdc-icon-video-04"
+	},
+	"weather-01": {
+		"src": "svgs/weather_01.svg",
+		"code": "f1a6",
+		"class": "cdc-icon-weather-01"
+	},
+	"weather-02": {
+		"src": "svgs/weather_02.svg",
+		"code": "f1a7",
+		"class": "cdc-icon-weather-02"
+	},
+	"weather-03": {
+		"src": "svgs/weather_03.svg",
+		"code": "f1a8",
+		"class": "cdc-icon-weather-03"
+	},
+	"weather-04": {
+		"src": "svgs/weather_04.svg",
+		"code": "f1a9",
+		"class": "cdc-icon-weather-04"
+	},
+	"weather-05": {
+		"src": "svgs/weather_05.svg",
+		"code": "f1aa",
+		"class": "cdc-icon-weather-05"
+	},
+	"weather-06": {
+		"src": "svgs/weather_06.svg",
+		"code": "f1ab",
+		"class": "cdc-icon-weather-06"
+	},
+	"weather-07": {
+		"src": "svgs/weather_07.svg",
+		"code": "f1ac",
+		"class": "cdc-icon-weather-07"
+	},
+	"weather-08": {
+		"src": "svgs/weather_08.svg",
+		"code": "f1ad",
+		"class": "cdc-icon-weather-08"
+	},
+	"weather-10": {
+		"src": "svgs/weather_10.svg",
+		"code": "f1ae",
+		"class": "cdc-icon-weather-10"
+	},
+	"weather-11": {
+		"src": "svgs/weather_11.svg",
+		"code": "f1af",
+		"class": "cdc-icon-weather-11"
+	},
+	"word": {
+		"src": "svgs/file-types/word.svg",
+		"code": "f13d",
+		"class": "cdc-icon-word"
+	},
+	"worker-health": {
+		"src": "svgs/worker-health.svg",
+		"code": "f1b0",
+		"class": "cdc-icon-worker-health"
+	},
+	"wreath-01": {
+		"src": "svgs/wreath_01.svg",
+		"code": "f1b1",
+		"class": "cdc-icon-wreath-01"
+	},
+	"youtube": {
+		"src": "svgs/social/youtube.svg",
+		"code": "f1b9",
+		"class": "cdc-icon-youtube"
+	},
+	"zip": {
+		"src": "svgs/file-types/zip.svg",
+		"code": "f13e",
+		"class": "cdc-icon-zip"
+	}
+}

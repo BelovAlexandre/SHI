@@ -1,0 +1,38 @@
+﻿@page "/SHIOptions/NewSHIConfirm"
+
+@inject NavigationManager navManager
+@inject IConfiguration Configuration
+
+<h3>Create a New SHI</h3>
+
+
+<PageTitle>@title</PageTitle>
+
+<div class="row mb-4" style="background-color:lightgrey">
+    <p>
+
+        <span class="cdc-icon-alert_02 tex text-primary x32"></span>
+
+        There is only one active editable SHI allowed at any one time for each team.
+        When a new SHI is created, the current SHI is archived.
+        The team can still access the previous SHI by going to Manage Assessments. Archived SHIs are read-only. This means you will not be able to make any changes.
+    </p>
+    <p>
+        Note: No comments, scores, or answers are copied to the new SHI.
+    </p>
+</div>
+<div class="row mb-6">
+    <button class="btn btn-primary mr-3" style="width: 250px;" @onclick="@(()=>navManager.NavigateTo("SHIOptions/NewSHI"))">
+        Continue to Create New SHI
+    </button>
+    <a href="default/SHIHome/" class="btn btn-outline-primary border-2 text-decoration-none text-gray-d1" title="cancel" style="width: 150px;">Cancel</a>
+   
+</div>
+
+
+
+
+
+@code {
+
+}

@@ -1,0 +1,181 @@
+/**
+ * @version 4.25.3
+ * Date: 2025-03-28T00:43:23.059Z
+ */
+
+/* Custom CSS for the WCMS RWD Module Gallery */
+
+/*div#content h1 {
+	margin: 0;
+	line-height: 24px!important;
+}
+*/
+body {
+	margin: 0;
+	padding: 0;
+}
+
+#nav-container .module-typeC.view-options {
+	display: none;	/* Off by default */
+	margin-right: 5px;
+	margin-left: 5px;
+}
+
+#nav-container .module-typeC.theme-options {
+	margin-right: 5px;
+	margin-left: 5px;
+}
+
+.view-options fieldset,
+.theme-options fieldset {
+	padding-top: 9px!important;
+}
+
+.view-options fieldset legend,
+.theme-options fieldset legend {
+	visibility: hidden;
+	height: 0;
+	margin: 0;
+	padding: 0;
+}
+
+.view-options fieldset label,
+.theme-options fieldset label {
+	display: inline;
+}
+
+.view-options fieldset input,
+.theme-options fieldset input {
+}
+
+.theme-options input[type='radio'] {
+	float: none !important;
+	margin: -4px 0px 0px 0px;
+}
+
+.view-options #show_header_options,
+.view-options #show_title_options {
+	margin-left: 24px;
+}
+
+.view-options #show_images_options {
+	display: none;
+	margin-left: 24px;
+}
+
+.view-options input[type='radio'],
+.view-options input[type='checkbox'] {
+	float: none !important;
+	margin: -4px 0px 0px 0px;
+}
+
+.view-options #show_headers {
+	margin-left: -24px;
+}
+
+.module-tools {
+	margin: 1em 0 0.75em;
+	overflow: visible!important;
+	display: block;
+}
+.module-tools a {
+	display:block;
+	float:left;
+	position:relative;
+	color:white;
+	height:23px;
+}
+.module-tools a.copy-to-clipboard {width:145px;}
+
+a.copy-to-clipboard span {
+	background:url(/TemplatePackage/3.0/modules/local/images/copy.gif) no-repeat;
+	cursor:pointer;
+	position:absolute;
+	width:100%;
+	height:100%;
+}
+
+a.view-source {
+	display:none;
+	width:109px;
+}
+a.view-source span {
+	background:url(/TemplatePackage/3.0/modules/local/images/view.gif) no-repeat;
+	cursor:pointer;
+	position:absolute;
+	width:100%;
+	height:100%;
+	display:none;
+}
+
+[class*="module"] div.list-sub h4.label {
+	display: none;
+}
+
+#show_images_options #image_location {
+	width: auto;
+}
+
+#content [class*="module"] > ul.bullets {
+	margin-left:10px;
+}
+
+#image_location,
+#image_location_label,
+#contentArea [class*="module"]:not(.non-clipboard):not(.module-typeD):not(.module-typeJ):not(.module-typeK):not(.no-style) img,
+#contentArea [class*="module"]:not(.non-clipboard):not(.module-typeL):not(.module-typeG):not(.module-typeN) p,
+#contentArea [class*="module"]:not(.non-clipboard):not(.module-typeL):not(.module-typeH) span[class^="sprite"],
+#content #contentArea [class*="module"]:not(.non-clipboard) ul li span.link-title,
+#content #contentArea [class*="module"]:not(.non-clipboard) ol li span.link-title,
+#contentArea [class*="module"]:not(.non-clipboard) ul.list-block li p:not(.somemore),
+#contentArea [class*="module"]:not(.non-clipboard) p.somemore,
+#contentArea [class*="module"]:not(.non-clipboard):not(.module-typeN) p.morelink {
+	display: none;
+}
+
+#contentArea [class*="module"]:not(.non-clipboard) p.cdc-caption-text,
+#contentArea .module-typeG.emailupdates span[class^="sprite"],
+#contentArea .module-typeA.topicmedia span[class^="sprite"] {
+	display: inline-block!important;
+}
+
+#contentArea .nav-related div[class*="module"]:not(.non-clipboard) p.morelink {
+	display: inline-block;
+}
+
+#contentArea [class^="module"]:not(.non-clipboard) a.external span[class^="sprite"],
+#contentArea [class^="module"]:not(.non-clipboard) a.nonHtml span[class^="sprite"] {
+	display: inline;
+}
+#contentArea .module-typeA > p:not(.somemore),
+#contentArea .module-typeB > p:not(.somemore),
+#contentArea .module-typeC > p:not(.somemore),
+#contentArea .module-typeD > p:not(.somemore),
+#contentArea .module-typeE > p:not(.somemore),
+#contentArea .module-typeF > p:not(.somemore) {
+	display: inherit;
+}
+
+#emailupdates~.module-tools,
+#socialMediaFeeds .module-tools {
+	float: left;
+	clear: both;
+}
+#emailupdates~.module-tools {
+	margin-top: 0px;
+}
+
+.pageIndicator.hidden-two.hidden-three.hidden-four {
+	min-width: 100px;
+}
+
+html.lt-ie9 #wrapper #contentArea [class^="module"] .sprite-24-gadgets,
+html.lt-ie9 #wrapper #contentArea [class^="module"] .somemore,
+html.lt-ie9 #wrapper #contentArea [class*="module-typeA"] .morelink,
+html.lt-ie9 #wrapper #contentArea [class^="module"] ul.list-bullet img,
+html.lt-ie9 #wrapper #contentArea [class^="module"] ul[class^="list"] .link-title,
+html.lt-ie9 #wrapper #contentArea [class^="module"] ul[class^="list"] li p {
+	display: none;
+}
+
+

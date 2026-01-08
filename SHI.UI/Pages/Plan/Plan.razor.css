@@ -1,0 +1,26 @@
+﻿.disabled-link {
+    pointer-events: none;
+    cursor: default;
+}
+
+.saveBtn:disabled {
+    background: darkgray;
+    border-color: darkgrey;
+}
+
+.btnDelete {
+    color: #075290;
+}
+
+.btnDelete:hover {
+    text-decoration: underline;
+}
+
+    .close:focus, .btnDelete:focus {
+        outline: dashed 2px rgba(255,102,1,.9);
+        outline-offset: 3px;
+    }
+
+.custom125Width {
+    width: 125px !important;
+}

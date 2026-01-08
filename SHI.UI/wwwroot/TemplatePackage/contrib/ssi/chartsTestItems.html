@@ -1,0 +1,56 @@
+
+<p>In testing, please look for the following:</p>
+
+<h3>Initial &amp; Responsive Testing</h3>
+<ul>
+	<li>Is the chart sizing correctly to the container element?</li>
+	<li>Is the chart properly displaying all contents inside? (Title, X &amp; Y Axis Titles, Chart Legend, Data Table, etc.)</li>
+	<li>As the chart responds to click or touch events
+		<ul>
+			<li>Are the tooltips displaying for the touched or moused over areas?</li>
+			<li>Are the tooltips contents legible and fully in view?</li>
+		</ul>
+	</li>
+	<li>As the chart responds to its container size or screen size:
+		<ul>
+			<li>Are the charts X Axis labels rotating appropriately?</li>
+			<li>Are there any element/text collisions in the X Axis labels or legend elements?</li>
+			<li>Is the data table visible and scrollable horizontally? (if number of columns exceeds container width)</li>
+		</ul>
+	</li>
+	<li><em>Once completed, please resize the browser or rotate your mobile device, and re-test the above items.</em></li>
+</ul>
+
+<h3>Desktop Specific Functionality Testing </h3>
+<ul>
+	<li>
+		<em>Tab through the screen until a chart is focused:</em>
+		<ul>
+			<li>Is the chart highlighted with the appropriate orange border?</li>
+			<li>
+				<em>Use the Left and Right Arrow Keys on your keyboard to navigate the chart data:</em>
+				<ul>
+					<li>Does the right arrow select the Next data point on the X Axis (Showing the approroate tooltip data?)</li>
+					<li>If at the last data point, does the right cycle through to the first data point on the X Axis?</li>
+					<li>Does the left arrow select the Previous data point on the X Axis (Showing the approroate tooltip data?)</li>
+					<li>If at the first data point, does the right cycle through to the last data point on the X Axis?</li>
+				</ul>
+			</li>
+			<li>
+				<em>Use the Up and Down Arrow Keys on your keyboard to navigate the chart data:</em>
+				<ul>
+					<li>Does the down arrow highlight the Next data series / line (Highlighting it in the chart and in the chart legend if applicable?)</li>
+					<li>If at the last data series / line, does the down remove all chart series/line highlighting?</li>
+					<li>Does the up arrow highlight the Previous data series / line (Highlighting it in the chart and in the chart legend if applicable?)</li>
+					<li>If at the first data series / line, does the down remove all chart series/line highlighting?</li>
+				</ul>
+			</li>
+		</ul>
+		<em>Tab again until a chart is un-focused</em>
+		<ul>
+			<li>Does the chart focus highlight (oange border) disappear?</li>
+		</ul>
+		<li><em>Once completed, please click directly on the chart with the mouse, and re-test the above items, clicking out to blur.</em></li>
+	</li>
+</ul>
+

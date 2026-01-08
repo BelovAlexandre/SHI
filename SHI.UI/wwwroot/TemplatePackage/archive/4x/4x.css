@@ -1,0 +1,6 @@
+body {border:0;}
+
+#archive-header .h4{ margin-top:0;}
+#archive-header .content { padding-left: 0;}
+
+header[role="banner"], .container.breadcrumb-share, footer, mobile-section-nav, nav[aria-label="Social Media"] {display:none;}

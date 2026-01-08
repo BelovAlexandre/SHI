@@ -1,0 +1,331 @@
+{
+	"ccindex": {
+		"title": "Clear Communication Index Widget",
+		"folder": "/TemplatePackage/contrib/widgets/ccindex/dist/",
+		"loadTarget": "widget.html",
+		"type": "iframe",
+		"resizer": {
+			"autoResize": true,
+			"enablePublicMethods": true,
+			"heightCalculationMethod": "bodyOffset"
+		},
+		"config": {
+			"allowedHostOverrides": "*"
+		},
+		"host": ""
+	},
+	"cdccharts": {
+		"folder": "/TemplatePackage/contrib/widgets/cdcCharts/",
+		"loadTarget": "iframe.html",
+		"title": "CDC Charts",
+		"type": "iframe",
+		"resizer": {
+			"autoResize": false,
+			"enablePublicMethods": true,
+			"heightCalculationMethod": "taggedElement"
+		},
+		"config": {
+			"allowedHostOverrides": "*"
+		},
+		"host": ""
+	},
+	"cdcchartcreator": {
+		"folder": "/TemplatePackage/contrib/widgets/cdcChartCreator/",
+		"loadTarget": "iframe.html",
+		"title": "CDC Charts Creator",
+		"type": "iframe",
+		"resizer": {
+			"autoResize": false,
+			"enablePublicMethods": true,
+			"heightCalculationMethod": "taggedElement"
+		},
+		"config": {
+			"allowedHostOverrides": "*"
+		},
+		"host": ""
+	},
+	"cdcmaps": {
+		"folder": "/TemplatePackage/contrib/widgets/openVizWrapper/dist/",
+		"title": "CDC Maps",
+		"type": "iframe",
+		"config": {
+			"allowExternalCss": true,
+			"allowedHostOverrides": "*"
+		},
+		"host": ""
+	},
+	"cdcviz": {
+		"folder": "/TemplatePackage/contrib/widgets/openVizWrapper/dist/",
+		"title": "CDC Visualization",
+		"type": "iframe",
+		"config": {
+			"allowExternalCss": true,
+			"allowedHostOverrides": "*"
+		},
+		"host": ""
+	},
+	"cdcquizwidget": {
+		"title": "CDC Quiz Widget",
+		"folder": "/TemplatePackage/contrib/widgets/tp-lms/",
+		"type": "iframe",
+		"resizer": {
+			"enablePublicMethods": true
+		},
+		"config": {
+			"allowExternalCss": true,
+			"allowedHostOverrides": "*"
+		},
+		"host": ""
+	},
+	"chatbotsyndicationwidget": {
+		"folder": "/TemplatePackage/contrib/widgets/decision-tree-bot/chatBotSyndicationWidget/",
+		"type": "injection",
+		"loadTarget": "widget.js",
+		"host": ""
+	},
+	"countymaps": {
+		"folder": "/TemplatePackage/contrib/widgets/CountyMaps/",
+		"loadTarget": "iframe.html",
+		"host": ""
+	},
+	"countymapstemplate": {
+		"folder": "/TemplatePackage/contrib/widgets/CountyMaps/",
+		"loadTarget": "iframe.html",
+		"host": ""
+	},
+	"datamaps": {
+		"folder": "/TemplatePackage/contrib/widgets/DataMaps/",
+		"type": "iframe",
+		"loadTarget": "iframe.html",
+		"external": true,
+		"host": ""
+	},
+	"dogbot": {
+		"folder": "/TemplatePackage/contrib/widgets/decision-tree-bot/syndicateDogBot/",
+		"type": "injection",
+		"loadTarget": "widget.js",
+		"host": ""
+	},
+	"dynwidgets": {
+		"title": "Dynamic Widgets",
+		"folder": "/DynWidgets/",
+		"host": "t-npin.cdc.gov"
+	},
+	"dyngettested": {
+		"title": "Dynamic GetTested Widgets",
+		"folder": "/DynGetTested/",
+		"host": "t-npin.cdc.gov"
+	},
+	"dyncombinedwidgets": {
+		"title": "Dynamic Combined Widgets",
+		"folder": "/DynCombinedWidgets/",
+		"resizer": {
+			"autoResize": false,
+			"enablePublicMethods": true
+		},
+		"host": "t-npin.cdc.gov"
+	},
+	"fluvaccination": {
+		"folder": "/widgets/FluVaccination/",
+		"type": "iframe",
+		"loadTarget": "iframe.html",
+		"dimensions": {
+			"width": "230px",
+			"height": "383px"
+		},
+		"host": "www.cdc.gov"
+	},
+	"foodrecall": {
+		"folder": "/foodsafety/recalls/",
+		"title": "Food Recall Widget",
+		"type": "iframe",
+		"resizer": {
+			"autoResize": false,
+			"enablePublicMethods": true,
+			"heightCalculationMethod": "taggedElement"
+		},
+		"config": {
+			"allowExternalCss": true
+		},
+		"host": "www.cdc.gov"
+	},
+	"iandebot": {
+		"folder": "/TemplatePackage/contrib/widgets/decision-tree-bot/syndicateIandE/",
+		"type": "injection",
+		"loadTarget": "widget.js",
+		"host": ""
+	},
+	"imageshare": {
+		"folder": "/TemplatePackage/contrib/widgets/imageShare/",
+		"title": "CDC Image Share Widget",
+		"config": {
+			"allowedHostOverrides": "*"
+		},
+		"host": ""
+	},
+	"informational": {
+		"title": "CDC Informational Widget",
+		"folder": "/TemplatePackage/contrib/widgets/informational/build/",
+		"type": "iframe",
+		"resizer": {
+			"autoResize": true,
+			"enablePublicMethods": true,
+			"heightCalculationMethod": "min"
+		},
+		"config": {
+			"allowExternalCss": true
+		},
+		"host": ""
+	},
+	"micrositecollectionviewer": {
+		"folder": "/TemplatePackage/contrib/widgets/microsite-collection-viewer/",
+		"type": "iframe",
+		"loadTarget": "index.html",
+		"config": {
+			"enableRemoteHashChange": true,
+			"hashOptMode": "out",
+			"hashUrlAppend": true
+		},
+		"resizer": {
+			"enablePublicMethods": true
+		},
+		"host": ""
+	},
+	"micrositecollectionviewermed": {
+		"folder": "/TemplatePackage/contrib/widgets/microsite-collection-viewer/",
+		"type": "iframe",
+		"loadTarget": "index.html",
+		"config": {
+			"enableRemoteHashChange": true,
+			"hashOptMode": "out",
+			"hashUrlAppend": true
+		},
+		"resizer": {
+			"enablePublicMethods": true
+		},
+		"host": ""
+	},
+	"micrositeconcussion": {
+		"folder": "/TemplatePackage/contrib/widgets/micrositeConcussion/",
+		"type": "iframe",
+		"loadTarget": "index.html",
+		"config": {
+			"enableRemoteHashChange": true,
+			"hashOptMode": "out",
+			"hashUrlAppend": true
+		},
+		"resizer": {
+			"enablePublicMethods": true
+		},
+		"host": ""
+	},
+	"micrositehealthwellness": {
+		"folder": "/TemplatePackage/contrib/widgets/micrositeHealthWellness/",
+		"type": "iframe",
+		"loadTarget": "index.html",
+		"config": {
+			"enableRemoteHashChange": true,
+			"hashOptMode": "out",
+			"hashUrlAppend": true
+		},
+		"resizer": {
+			"enablePublicMethods": true
+		},
+		"host": ""
+	},
+	"newsandphotos": {
+		"folder": "/TemplatePackage/contrib/widgets/newsAndPhotos/",
+		"title": "News And Photos",
+		"type": "iframe",
+		"resizer": {
+			"autoResize": false,
+			"enablePublicMethods": true,
+			"heightCalculationMethod": "taggedElement"
+		},
+		"config": {
+			"allowExternalCss": true
+		},
+		"host": ""
+	},
+	"newsandphotosmini": {
+		"title": "News And Photos",
+		"folder": "/TemplatePackage/contrib/widgets/NewsAndPhotosMini/",
+		"type": "iframe",
+		"resizer": {
+			"autoResize": false,
+			"enablePublicMethods": true,
+			"heightCalculationMethod": "taggedElement"
+		},
+		"dimensions": {
+			"minWidth": "175px",
+			"height": "510px"
+		},
+		"config": {
+			"allowExternalCss": true
+		},
+		"host": ""
+	},
+	"qandibot": {
+		"folder": "/TemplatePackage/contrib/widgets/decision-tree-bot/syndicateIandE/",
+		"type": "injection",
+		"loadTarget": "widget.js",
+		"host": ""
+	},
+	"syndicationiframe": {
+		"folder": "/TemplatePackage/contrib/widgets/tp-syndication/",
+		"type": "iframe",
+		"loadTarget": "index.html",
+		"host": ""
+	},
+	"tickbitebot": {
+		"folder": "/TemplatePackage/contrib/widgets/decision-tree-bot/syndicateTickbite/",
+		"type": "injection",
+		"loadTarget": "widget.js",
+		"host": ""
+	},
+	"tpsyndication": {
+		"folder": "/TemplatePackage/contrib/widgets/tp-syndication/",
+		"type": "iframe",
+		"loadTarget": "index.html",
+		"host": ""
+	},
+	"tplms": {
+		"title": "CDC Quiz Module",
+		"folder": "/TemplatePackage/contrib/widgets/tp-lms/",
+		"type": "iframe",
+		"config": {
+			"enableRemoteHashChange": false,
+			"hashOptMode": "in",
+			"hashUrlAppend": true,
+			"allowExternalCss": true,
+			"allowedHostOverrides": "*"
+		},
+		"resizer": {
+			"enablePublicMethods": true
+		},
+		"metrics": {
+			"mode": "module"
+		},
+		"host": ""
+	},
+	"vitalsigns": {
+		"title": "CDC VitalSigns",
+		"type": "iframe",
+		"folder": "/TemplatePackage/contrib/widgets/newsAndPhotos/",
+		"resizer": {
+			"autoResize": false,
+			"enablePublicMethods": true,
+			"heightCalculationMethod": "min"
+		},
+		"config": {
+			"allowExternalCss": true
+		},
+		"host": ""
+	},
+	"vttbot": {
+		"folder": "/TemplatePackage/contrib/widgets/decision-tree-bot/syndicateVTT/",
+		"type": "injection",
+		"loadTarget": "widget.js",
+		"host": ""
+	}
+}

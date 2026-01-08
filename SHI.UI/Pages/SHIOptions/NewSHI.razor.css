@@ -1,0 +1,102 @@
+﻿/* Ensure disabled controls maintain full opacity for 508 compliance */
+fieldset[disabled] input[type="radio"],
+fieldset[disabled] input[type="checkbox"],
+fieldset[disabled] label,
+input[type="radio"]:disabled,
+input[type="checkbox"]:disabled,
+input[type="radio"]:disabled + label,
+input[type="checkbox"]:disabled + label {
+    opacity: 1 !important;
+    cursor: not-allowed;
+}
+
+/* Style for disabled checkboxes and radio buttons */
+fieldset[disabled] input[type="checkbox"],
+fieldset[disabled] input[type="radio"],
+input[type="checkbox"]:disabled,
+input[type="radio"]:disabled {
+    background-color: #F0F0F0 !important;
+    border-color: #797979 !important;
+}
+
+    /* Style for disabled checked checkboxes */
+    fieldset[disabled] input[type="checkbox"]:checked,
+    input[type="checkbox"]:disabled:checked {
+        background-color: #F0F0F0 !important;
+        border-color: #797979 !important;
+    }
+
+    /* Style for disabled checked radio buttons */
+    fieldset[disabled] input[type="radio"]:checked,
+    input[type="radio"]:disabled:checked {
+        background-color: #F0F0F0 !important;
+        border-color: #797979 !important;
+    }
+
+    /* Override Bootstrap's check mark color for disabled state */
+    fieldset[disabled] input[type="checkbox"]:checked::before,
+    input[type="checkbox"]:disabled:checked::before {
+        color: #797979 !important;
+    }
+
+/* For Bootstrap form-check-input disabled state */
+fieldset[disabled] .form-check-input:checked,
+.form-check-input:disabled:checked {
+    background-color: #F0F0F0 !important;
+    border-color: #797979 !important;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23797979' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='M6 10l3 3l6-6'/%3e%3c/svg%3e") !important;
+}
+
+/* Style for disabled fieldsets */
+fieldset[disabled] {
+    opacity: 1 !important;
+}
+
+    /* Ensure labels in disabled fieldsets are clearly visible */
+    fieldset[disabled] .form-check-label {
+        color: #6c757d;
+        opacity: 1 !important;
+    }
+
+/* Focus indicators for accessibility */
+.form-check-input:focus {
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25);
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    fieldset[disabled] .form-check-label {
+        color: GrayText;
+    }
+}
+
+/* Use ::deep to break out of scoped CSS isolation for Bootstrap overrides */
+::deep fieldset[disabled] .form-check-input[type="radio"] {
+    --bs-form-check-bg: #F0F0F0 !important;
+    background-color: #F0F0F0 !important;
+    border-color: #797979 !important;
+    opacity: 1 !important;
+}
+
+    ::deep fieldset[disabled] .form-check-input[type="radio"]:checked {
+        background-color: #F0F0F0 !important;
+        border-color: #797979 !important;
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='2' fill='%23797979'/%3e%3c/svg%3e") !important;
+    }
+
+::deep fieldset[disabled] .form-check-input[type="checkbox"] {
+    background-color: #F0F0F0 !important;
+    border-color: #797979 !important;
+    opacity: 1 !important;
+}
+
+    ::deep fieldset[disabled] .form-check-input[type="checkbox"]:checked {
+        background-color: #F0F0F0 !important;
+        border-color: #797979 !important;
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='%23797979' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='M6 10l3 3l6-6'/%3e%3c/svg%3e") !important;
+    }
+
+/* Remove focus shadow for disabled inputs */
+::deep fieldset[disabled] .form-check-input:focus {
+    box-shadow: none !important;
+}

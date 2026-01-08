@@ -1,0 +1,24 @@
+﻿.nav-link, .nav-link:hover {
+    color: #075290;
+    text-decoration: none;
+}
+
+.fa-circle-question {
+    font-size: 22px;
+    margin-right: 3px !important;
+}
+
+.btnExportAllMod {
+    font-size: 18px;
+    font-weight: normal;
+    margin-left: 3px;
+    margin-top: -5px;
+}
+
+.btn.btn-outline-secondary {
+    border-color: #075290 !important;
+}
+
+.btn.btn-primary:hover {
+    background-color: #1161d5 !important;
+}

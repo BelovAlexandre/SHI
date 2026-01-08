@@ -1,0 +1,197 @@
+﻿@page "/default/JoinExisting"
+@layout NoTopNavLayout
+
+@using SHI.UI.Services.Base;
+@inject AuthenticationStateProvider AuthenticationStateProvider
+@inject NavigationManager navManager
+@inject IConfiguration Configuration
+@inject IClient httpClient
+@inject IJSRuntime JSRuntime
+
+<h2 class="h3">Request to Join Existing Team</h2>
+<PageTitle>@title</PageTitle>
+
+@if (showConformation == true)
+{
+    <p class="alert alert-success">
+        <b>An Email was sent to the team members with your request to join this team.</b><br />
+        <a href="/default/login">Return to SHI Log In. </a>
+    </p>
+}
+
+@if (string.IsNullOrEmpty(message) == false)
+{
+    <div class="alert alert-danger">
+        @((MarkupString)message)
+    </div>
+}
+
+@if (showSearchTeam)
+{
+    <div class="col-11 ps-0">
+        <div class="card mb-3">
+            <div class="card-header bg-primary text-white">
+                <h4 class="my-0">Search for SHI Team</h4>
+            </div>
+            <div class="card-body p-3 border rounded-bottom">
+                <EditForm Model="SerarchModel" OnValidSubmit="HandleSearch">
+                    @if (assessments != null)
+                    {
+                        <div class="row mb-4">
+                            <div class="col-4 text-start fw-bold">*Assessment Type</div>
+                            <div class="col-7 ms-2 ps-0">
+                                <fieldset>
+                                    <legend id="ariaLblSchoolLevel" class="visually-hidden">*SHI Assessment Type:</legend>
+                                    <InputRadioGroup @bind-Value="@SerarchModel.AssessmentTypeId">
+                                        @foreach (var assessment in assessments)
+                                        {
+                                            <div class="form-check">
+                                                <label class="form-check-label">
+                                                    <InputRadio Value="@assessment.AssessmentTypeId" class="form-check-input me-2" />
+                                                    @assessment.AssessmentTypeText
+                                                </label>
+                                            </div>
+                                        }
+                                    </InputRadioGroup>
+                                </fieldset>
+                            </div>
+                        </div>
+                    }
+
+                    @if (states != null)
+                    {
+                        <div class="form-group d-flex align-items-center mb-3">
+                            <label for="ddlState" class="col-4 text-start fw-bold ps-0 mb-0">*State</label>
+                            <div class="col-5">
+                                <InputSelect id="ddlState" aria-label="select state" class="form-select" @bind-Value="SerarchModel.StateCode" aria-required="true" disabled="@SerarchModel.StateDdisabled">
+                                    <option value="0">Select State</option>
+                                    @foreach (var state in states)
+                                    {
+                                        <option value="@state.StateCode"> @state.StateName </option>
+                                    }
+                                </InputSelect>
+                            </div>
+                        </div>
+                    }
+
+                    <div class="form-group d-flex align-items-center">
+                        <label for="SchoolID" class="col-4 text-start fw-bold ps-0 mb-0">*State School ID</label>
+                        <div class="col-5">
+                            <InputText id="SchoolID" autocomplete="off" aria-required="true" class="form-control" @bind-Value="@SerarchModel.SchoolId" disabled="@SerarchModel.SchoolIDdisabled" />
+                        </div>
+                    </div>
+                    <div class="form-group mb-3">
+                        <div class="col-5 offset-4 mt-1 ps-0 text-end">
+                            <a href="https://nces.ed.gov/ccd/schoolsearch/" target="_blank">Look up School ID</a>
+                        </div>
+                    </div>
+
+                    <div class="form-group d-flex align-items-center">
+                        <label for="DistrictId" class="col-4 text-start fw-bold ps-0 mb-0">*State District ID</label>
+                        <div class="col-5">
+                            <InputText id="DistrictId" autocomplete="off" aria-required="true" class="form-control" @bind-Value="SerarchModel.DistrictId" disabled="@SerarchModel.DistrictIdDdisabled" />
+                        </div>
+                    </div>
+                    <div class="form-group mb-3">
+                        <div class="col-5 offset-4 mt-1 ps-0 text-end">
+                            <a href="https://nces.ed.gov/ccd/schoolsearch/" target="_blank">Look up District ID</a>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-center mt-4 gap-3">
+                        <button type="submit" class="btn btn-primary" style="width: 250px;">Search for Team</button>
+                        <a href="default/login" class="btn btn-outline-primary text-decoration-none" style="width: 150px;">Cancel</a>
+                    </div>
+                </EditForm>
+            </div>
+        </div>
+    </div>
+}
+
+@* end of the search *@
+@if (hasResults)
+{
+    <div class="col-11 ps-0">
+        <div class="card">
+            <div class="card-header h4 bg-primary text-white mb-0">Send Email Request to Team Members</div>
+            <div class="card-body p-3 border rounded-bottom">
+                <div class="row">
+                    <div class="col-12">
+                        <div class="form-group d-flex align-items-center mb-3">
+                            <label for="assessmentTypeName" class="col-3 fw-bold mb-0">SHI Assessment Type:</label>
+                            <div class="col">
+                                <span id="assessmentTypeName">@emailViewModel.Assessment</span>
+                            </div>
+                        </div>
+
+                        <!-- State Code -->
+                        <!--<div class="form-group d-flex align-items-center mb-3">
+                            <label for="StateCode" class="col-3 fw-bold mb-0">State Code:</label>
+                            <div class="col">
+                                <span id="StateCode">@emailViewModel.StateCode</span>
+                            </div>
+                        </div>-->
+                        <!-- School ID -->
+                        <!--<div class="form-group d-flex align-items-center mb-3">
+                            <label for="SchoolId" class="col-3 fw-bold mb-0">School ID:</label>
+                            <div class="col">
+                                <span id="SchoolId">@emailViewModel.SchoolId</span>
+                            </div>
+                        </div>-->
+                        <!-- District ID -->
+                        <!--<div class="form-group d-flex align-items-center mb-3">
+                            <label for="DistrictId" class="col-3 fw-bold mb-0">District ID:</label>
+                            <div class="col">
+                                <span id="DistrictId">@emailViewModel.DistrictId</span>
+                            </div>
+                        </div>-->
+                        <!-- Dropdown -->
+                        <div class="form-group d-flex align-items-center mb-3">
+                            <label for="ddlTeamList" class="col-3 fw-bold mb-0">Team Name:</label>
+                            <div class="col">
+                                <InputSelect id="ddlTeamList" class="form-select" @bind-Value="emailViewModel.SelectedTeamId" aria-required="true">
+                                    <option value="0">Select Team</option>
+                                    @foreach (var team in emailViewModel.TeamsList)
+                                    {
+                                        <option value="@team.TeamId">@team.TeamName</option>
+                                    }
+                                </InputSelect>
+                            </div>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="form-group d-flex align-items-center mb-3">
+                            <label for="emailAddress" class="col-3 fw-bold mb-0">Email Address</label>
+                            <div class="col-4">
+                                <input id="emailAddress" class="form-control" @bind-value="emailViewModel.EmailAddress" />
+                            </div>
+                        </div>
+
+                        <!-- Message -->
+                        <div class="form-group d-flex align-items-start mb-3">
+                            <label for="message" class="col-3 fw-bold mb-0">Message</label>
+                            <div class="col">
+                                <InputTextArea id="message" class="form-control" @bind-value="emailViewModel.Message" />
+                                <div class="mt-2">
+                                    <button class="btn btn-primary me-3" @onclick="HandleSendEmail" disabled="@showConformation">Continue</button>
+                                    <button class="btn btn-outline-secondary" @onclick="CanacelEmail">Cancel</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}
+
+@code
+{
+    [Parameter]
+    public bool showConformation { get; set; } = false;
+    [Parameter]
+    public bool showSearchTeam { get; set; } = true;
+    [Parameter]
+    public bool showSendEmailTeam { get; set; } = false;
+    public bool hasResults { get; set; } = false;
+}

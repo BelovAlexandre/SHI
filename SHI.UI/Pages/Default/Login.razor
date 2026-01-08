@@ -1,0 +1,136 @@
+﻿@page "/default/login"
+@layout NoTopNavLayout
+@using SHI.UI.Services.Base;
+@using SHI.UI.Shared;
+@inject IClient httpClient;
+@inject AuthenticationStateProvider AuthenticationStateProvider
+@inject NavigationManager navManager
+@inject IConfiguration Configuration
+@inject SHI.UI.Services.MetricsService  MetricsService
+
+<PageTitle>@title</PageTitle>
+@if (string.IsNullOrEmpty(message) == false)
+{
+    <div class="alert alert-danger">
+        @((MarkupString)message)
+    </div>
+}
+
+<div class="row mb-4">
+    <h2>Get Started</h2>
+    <div class="col-9">
+        <p>
+            This online SHI will guide you through completing the entire SHI, allow you to enter
+            your scores for all SHI analyses, calculate your overall scores, help you identify
+            strengths and weaknesses of the curriculum being considered, and guide you through
+            establishing a curriculum improvement plan.
+        </p>
+        <p>
+            Once you are ready to begin using the online SHI, you will need to register your
+            team or committee. If your team has participated before and you have an existing
+            assessment, enter your reference number, or
+            <a style="text-decoration: underline" href="/default/JoinExisting" class="lnk">request to join an existing team</a>.
+        </p>
+        <p>
+             If you have questions about using the SHI, you can view the <a href="@FAQPage" target="_blank" title="shi faq help link">Frequently Asked Questions</a>  or <a href="@OnlineHelpPage" target="_blank" title="shi online help link">Online Help.</a> 
+        </p>
+    </div>
+
+</div>
+
+
+<div class="row">
+    <!-- Login Card -->
+    <div class="col-12 col-md-6">
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white h5">Access the SHI</div>
+            <div class="card-body p-3 border rounded-bottom" style="height: 175px;">
+                <EditForm Model="loginModel" OnValidSubmit="HandleLogin">
+                    <DataAnnotationsValidator />
+
+                    <div class="mb-2">
+                        <label for="ReferenceNumber" class="form-label">Reference Number</label>
+                    </div>
+
+                    <div class="row g-2 align-items-center">
+                        <div class="col-8 mb-1 mt-0">
+                            <p for="ReferenceNumber" class="visually-hidden">SHI Team Reference Number</p>
+                            <InputText id="ReferenceNumber" class="form-control" @bind-Value="loginModel.ReferenceNumber" />
+                        </div>
+
+                        <div class="col-auto">
+                            <button class="btn btn-primary" type="submit">
+                                @if (isLoading)
+                                {
+                                    <span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>
+                                    <span class="ms-1">Logging In..</span>
+                                }
+                                else
+                                {
+                                    <span>Go</span>
+                                }
+                            </button>
+                        </div>
+
+                        <div class="col-12">
+                            <ValidationMessage For="@(() => loginModel.ReferenceNumber)" class="text-danger" />
+                        </div>
+
+                        <div class="col-12 mt-2">
+                            <a href="/default/ForgetRN" title="reference number">Forgot your reference number?</a>
+                        </div>
+                    </div>
+                </EditForm>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Card -->
+    <div class="col-12 col-md-6">
+        <div class="card mb-4">
+            <div class="card-header bg-primary text-white h5">Register a New Team</div>
+            <div class="card-body p-3 border rounded-bottom" style="height: 175px;">
+                <p>Register your team to start a new SHI for your school.</p>
+                <a class="btn btn-primary me-2" href="/default/RegisterNew" title="register">Register</a>
+                <a href="/default/JoinExisting" class="d-block mt-3 text-decoration-underline">Request to join an existing team</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="mt-5">
+    <p class="bold h4">Conditions of Use</p>
+    <ul class="pl-5">
+        <li>
+            This warning banner provides privacy and security notices consistent with applicable federal laws, directives,
+            and other federal guidance for accessing this Government system, which includes (1) this computer network, (2) all
+            computers connected to this network, and (3) all devices and storage media attached to this network or to a computer on this network.
+        </li>
+        <li>
+            This system is provided for Government-authorized use only.
+        </li>
+        <li>
+            Unauthorized or improper use of this system is prohibited and may result in disciplinary action and/or civil and criminal penalties.
+        </li>
+        <li>
+            Personal use of social media and networking sites on this system is limited as to not interfere with official work duties and is subject to monitoring.
+        </li>
+        <li>
+            By using this system, you understand and consent to the following:
+
+            <ul>
+                <li>
+                    The Government may monitor, record, and audit your system usage, including usage of personal devices and email systems
+                    for official duties or to conduct HHS business. Therefore, you have no reasonable expectation of privacy regarding any communication
+                    or data transiting or stored on this system. At any time, and for any lawful Government purpose, the government may monitor, intercept,
+                    and search and seize any communication or data transiting or stored on this system.
+                </li>
+                <li>
+                    Any communication or data transiting or stored on this system may be disclosed or used for any lawful Government purpose.
+                </li>
+            </ul>
+        </li>
+    </ul>
+</div>
+
